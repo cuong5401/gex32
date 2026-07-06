@@ -1,0 +1,119 @@
+* RX FAMILY ASSEMBLER V2.03.00.01 [24 Oct 2014] *  SOURCE LIST  Wed Aug 31 16:26:04 2016
+
+LOC.     OBJ.              0XMDA SOURCE STATEMENT
+
+                                 ;RX Family C/C++ Compiler (V2.03.00.03 [04 Dec 2014])  31-Aug-2016 16:26:04
+                                 
+                                 ;*** CPU TYPE ***
+                                 
+                                 ;-ISA=RXV2
+                                 
+                                 ;*** COMMAND PARAMETER ***
+                                 
+                                 ;-output=src=error.src
+                                 ;-isa=rxv2
+                                 ;-nofpu
+                                 ;-lang=c
+                                 ;-include=.
+                                 ;-obj_path=DefaultBuild
+                                 ;-debug
+                                 ;-listfile=DefaultBuild
+                                 ;-optimize=0
+                                 ;-nologo
+                                 ;error.c
+                                 
+                                 		.glb	__gErrStatus
+                                 		.glb	_gError
+                                 		.glb	_tErrorCode
+                                 		.glb	_mError
+                                 		.SECTION	P,CODE
+00000000                         _mError:
+                                 		.STACK	_mError=8
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\error.c",34
+00000000 6040                    		SUB #04H, R0
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\error.c",40
+00000002 FBE2rrrrrrrr            		MOV.L #__gErrStatus, R14
+00000008 5CEE                    		MOVU.W [R14], R14
+0000000A 610E                    		CMP #00H, R14
+0000000C 20rr                    		BEQ L19
+0000000E                         L11:	; bb3
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\error.c",43
+0000000E F80501                  		MOV.W #0001H, [R0]
+00000011                         L12:	; bb3.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\error.c",44
+00000011 3C0300                  		MOV.B #00H, 03H[R0]
+00000014 2Err                 B  		BRA L18
+00000016                         L13:	; bb5
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\error.c",47
+00000016 FBE2rrrrrrrr            		MOV.L #__gErrStatus, R14
+0000001C DCEE                    		MOV.W [R14], R14
+0000001E 06500E                  		AND [R0].W, R14
+00000021 5FEE                    		MOVU.W R14, R14
+00000023 610E                    		CMP #00H, R14
+00000025 20rr                    		BEQ L16
+00000027                         L14:	; bb6
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\error.c",49
+00000027 B089                    		MOVU.B 03H[R0], R1
+00000029 FBE2rrrrrrrr            		MOV.L #_tErrorCode, R14
+0000002F FECE1E                  		MOVU.B [R14,R1], R14
+00000032 FBF2rrrrrrrr            		MOV.L #_gError, R15
+00000038 C3FE                    		MOV.B R14, [R15]
+0000003A                         L15:	; bb6.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\error.c",50
+0000003A 6701                    		RTSD #04H
+0000003C                         L16:	; bb18
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\error.c",52
+0000003C DC01                    		MOV.W [R0], R1
+0000003E 6C11                    		SHLL #01H, R1
+00000040 D301                    		MOV.W R1, [R0]
+00000042                         L17:	; bb18.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\error.c",53
+00000042 FBE2rrrrrrrr            		MOV.L #_gError, R14
+00000048 F8E400                  		MOV.B #00H, [R14]
+0000004B B089                    		MOVU.B 03H[R0], R1
+0000004D 6211                    		ADD #01H, R1
+0000004F 8089                    		MOV.B R1, 03H[R0]
+00000051                         L18:	; bb25
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\error.c",44
+00000051 B089                    		MOVU.B 03H[R0], R1
+00000053 755110                  		CMP #10H, R1
+00000056 29rr                    		BLT L13
+00000058                         L19:	; return
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\error.c",56
+00000058 6701                    		RTSD #04H
+                                 		.SECTION	C_1,ROMDATA
+00000000                         _tErrorCode:
+00000000 01020304                		.byte	01H,02H,03H,04H,05H,06H,07H,08H,09H,10H,11H,12H,13H,00H,00H,00H
+         05060708                
+         09101112                
+         13000000                
+                                 		.END
+
+Information List
+
+TOTAL ERROR(S)    00000
+TOTAL WARNING(S)  00000
+TOTAL LINE(S)     00083   LINES
+
+Section List
+
+Attr         Size               Name
+CODE     0000000090(0000005AH)  P
+ROMDATA  0000000016(00000010H)  C_1
+
+Cpu Type
+
+-ISA=RXV2 -NOFPU
+
+Command Parameter
+
+-subcommand=C:\Users\user\AppData\Local\Temp\$ccrx\$ccrx\error.src.cmd
+    -nologo
+    -isa=rxv2
+    -nofpu
+    -define=__RXV2=1
+    -fint_register=0
+    -debug
+    -endian=little
+-listfile=C:\work\program\GEX32\GEX32_A1.03\DefaultBuild\error.lst
+-output=C:\work\program\GEX32\GEX32_A1.03\DefaultBuild\error.obj

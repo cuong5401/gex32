@@ -1,0 +1,613 @@
+* RX FAMILY ASSEMBLER V2.03.00.01 [24 Oct 2014] *  SOURCE LIST  Wed Aug 31 16:26:06 2016
+
+LOC.     OBJ.              0XMDA SOURCE STATEMENT
+
+                                 ;RX Family C/C++ Compiler (V2.03.00.03 [04 Dec 2014])  31-Aug-2016 16:26:06
+                                 
+                                 ;*** CPU TYPE ***
+                                 
+                                 ;-ISA=RXV2
+                                 
+                                 ;*** COMMAND PARAMETER ***
+                                 
+                                 ;-output=src=standby.src
+                                 ;-isa=rxv2
+                                 ;-nofpu
+                                 ;-lang=c
+                                 ;-include=.
+                                 ;-obj_path=DefaultBuild
+                                 ;-debug
+                                 ;-listfile=DefaultBuild
+                                 ;-optimize=0
+                                 ;-nologo
+                                 ;standby.c
+                                 
+                                 		.glb	__gMainStatus
+                                 		.glb	__gStandbyInput
+                                 		.glb	_gHopperCtrl
+                                 		.glb	_gCoinOutRam
+                                 		.glb	__gHopperStatus
+                                 		.glb	_gBillCom
+                                 		.glb	_gItemCtrl
+                                 		.glb	_gEepromCtrl
+                                 		.glb	_gEepromReqNo
+                                 		.glb	__gEepromWriteReq
+                                 		.glb	_gBill1000Counter
+                                 		.glb	_gCoin100OutCounter
+                                 		.glb	_mStandby
+                                 		.glb	_mHopper
+                                 		.glb	_mEeprom
+                                 		.SECTION	P,CODE
+00000000                         _mStandby:
+                                 		.STACK	_mStandby=12
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",14
+00000000 6080                    		SUB #08H, R0
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",19
+00000002 FBE2rrrrrrrr            		MOV.L #__gStandbyInput, R14
+00000008 58EE                    		MOVU.B [R14], R14
+0000000A 681E                    		SHLR #01H, R14
+0000000C 7C0E                    		BTST #00H, R14
+0000000E 3Arrrr               W  		BEQ L129
+00000011 38rrrr               W  		BRA L131
+00000014                         L11:	; bb2
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",21
+00000014 FBE2rrrrrrrr            		MOV.L #__gStandbyInput, R14
+0000001A F0E0                    		BSET #00H, [R14].B
+0000001C                         L12:	; bb2.split
+0000001C 754E80                  		MOV.L #00000080H, R14
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",24
+0000001F FBFE0C0008              		MOV.L #0008000CH, R15
+00000024 52FE84C2                		AND 0C284H[R15].UB, R14
+00000028 687E                    		SHLR #07H, R14
+0000002A 610E                    		CMP #00H, R14
+0000002C 3Brrrr               W  		BNE L133
+0000002F                         L13:	; bb6
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",27
+0000002F FBEE0CC008              		MOV.L #0008C00CH, R14
+00000034 F1ED20                  		BCLR #05H, 20H[R14].B
+00000037                         L14:	; bb6.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",28
+00000037 FBEE0CC008              		MOV.L #0008C00CH, R14
+0000003C F1EE20                  		BCLR #06H, 20H[R14].B
+0000003F 2Err                 B  		BRA L16
+00000041                         L15:	; bb13
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",33
+00000041 03                      		NOP
+00000042                         L16:	; bb14
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",31
+00000042 FBE2rrrrrrrr            		MOV.L #_gBillCom, R14
+00000048 59EE8B                  		MOVU.B 8BH[R14], R14
+0000004B 610E                    		CMP #00H, R14
+0000004D 21rr                    		BNE L15
+0000004F                         L17:	; bb19
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",37
+0000004F FBEE0C0008              		MOV.L #0008000CH, R14
+00000054 FAE9F90102A5            		MOV.W #0A502H, 03F2H[R14]
+0000005A                         L18:	; bb19.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",38
+0000005A FB1E0C0008              		MOV.L #0008000CH, R1
+0000005F A81A                    		MOV.L 04H[R1], R2
+00000061 7AF2                    		BCLR #0FH, R2
+00000063 A01A                    		MOV.L R2, 04H[R1]
+00000065                         L19:	; bb19.split1
+00000065 FBEE008008              		MOV.L #00088000H, R14
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",39
+0000006A 5CEF                    		MOVU.W [R14], R15
+0000006C 772FFDFF00              		AND #0FFFDH, R15
+00000071 D3EF                    		MOV.W R15, [R14]
+00000073                         L20:	; bb19.split2
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",40
+00000073 FBEE0C0008              		MOV.L #0008000CH, R14
+00000078 FAE9F90100A5            		MOV.W #0A500H, 03F2H[R14]
+0000007E                         L21:	; bb19.split3
+0000007E FBEE1B7208              		MOV.L #0008721BH, R14
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",43
+00000083 F0EE                    		BCLR #06H, [R14].B
+00000085                         L22:	; bb19.split4
+00000085 FBEE1B7208              		MOV.L #0008721BH, R14
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",44
+0000008A F0EF                    		BCLR #07H, [R14].B
+0000008C                         L23:	; bb19.split5
+0000008C FBEE1C7208              		MOV.L #0008721CH, R14
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",45
+00000091 F0E8                    		BCLR #00H, [R14].B
+00000093                         L24:	; bb19.split6
+00000093 FBEE1C7208              		MOV.L #0008721CH, R14
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",46
+00000098 F0E9                    		BCLR #01H, [R14].B
+0000009A                         L25:	; bb19.split7
+0000009A FBEE1C7208              		MOV.L #0008721CH, R14
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",49
+0000009F F0EA                    		BCLR #02H, [R14].B
+000000A1                         L26:	; bb19.split8
+000000A1 FBEE1C7208              		MOV.L #0008721CH, R14
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",50
+000000A6 F0EB                    		BCLR #03H, [R14].B
+000000A8                         L27:	; bb19.split9
+000000A8 FBEE1C7208              		MOV.L #0008721CH, R14
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",51
+000000AD F0EC                    		BCLR #04H, [R14].B
+000000AF                         L28:	; bb19.split10
+000000AF FBEE1C7208              		MOV.L #0008721CH, R14
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",52
+000000B4 F0ED                    		BCLR #05H, [R14].B
+000000B6                         L29:	; bb19.split11
+000000B6 FBEE1D7208              		MOV.L #0008721DH, R14
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",55
+000000BB F0EE                    		BCLR #06H, [R14].B
+000000BD                         L30:	; bb19.split12
+000000BD FBEE1D7208              		MOV.L #0008721DH, R14
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",56
+000000C2 F0EF                    		BCLR #07H, [R14].B
+000000C4                         L31:	; bb19.split13
+000000C4 FBEE1E7208              		MOV.L #0008721EH, R14
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",57
+000000C9 F0E8                    		BCLR #00H, [R14].B
+000000CB                         L32:	; bb19.split14
+000000CB FBEE1E7208              		MOV.L #0008721EH, R14
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",58
+000000D0 F0E9                    		BCLR #01H, [R14].B
+000000D2                         L33:	; bb19.split15
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",61
+000000D2 FBE2rrrrrrrr            		MOV.L #_gItemCtrl, R14
+000000D8 ECEE                    		MOV.L [R14], R14
+000000DA 610E                    		CMP #00H, R14
+000000DC 20rr                    		BEQ L36
+000000DE                         L34:	; bb63
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",63
+000000DE FBEE0BC008              		MOV.L #0008C00BH, R14
+000000E3 F1EE20                  		BCLR #06H, 20H[R14].B
+000000E6                         L35:	; bb63.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",64
+000000E6 FBE2rrrrrrrr            		MOV.L #_gItemCtrl, R14
+000000EC F8E600                  		MOV.L #00000000H, [R14]
+000000EF                         L36:	; bb72
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",68
+000000EF FBE2rrrrrrrr            		MOV.L #_gHopperCtrl, R14
+000000F5 ECEE                    		MOV.L [R14], R14
+000000F7 610E                    		CMP #00H, R14
+000000F9 20rr                    		BEQ L41
+000000FB                         L37:	; bb73
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",70
+000000FB FBE2rrrrrrrr            		MOV.L #__gHopperStatus, R14
+00000101 F0E1                    		BSET #01H, [R14].B
+00000103 08                   S  		BRA L39
+00000104                         L38:	; bb77
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",75
+00000104 05rrrrrr             A  		BSR _mHopper
+00000108                         L39:	; bb78
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",73
+00000108 FBE2rrrrrrrr            		MOV.L #_gHopperCtrl, R14
+0000010E ECEE                    		MOV.L [R14], R14
+00000110 610E                    		CMP #00H, R14
+00000112 21rr                    		BNE L38
+00000114 08                   S  		BRA L41
+00000115                         L40:	; bb89
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",82
+00000115 05rrrrrr             A  		BSR _mEeprom
+00000119                         L41:	; bb90
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",80
+00000119 FBE2rrrrrrrr            		MOV.L #_gEepromCtrl, R14
+0000011F ECEE                    		MOV.L [R14], R14
+00000121 610E                    		CMP #00H, R14
+00000123 21rr                    		BNE L40
+00000125                         L42:	; bb96
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",86
+00000125 FBE2rrrrrrrr            		MOV.L #_gCoinOutRam, R14
+0000012B 5CEE                    		MOVU.W [R14], R14
+0000012D 610E                    		CMP #00H, R14
+0000012F 2Brr                    		BLE L48
+00000131                         L43:	; bb97
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",89
+00000131 FBE2rrrrrrrr            		MOV.L #_gCoin100OutCounter, R14
+00000137 5CEF                    		MOVU.W [R14], R15
+00000139 FB52rrrrrrrr            		MOV.L #_gCoinOutRam, R5
+0000013F 06C85F                  		ADD [R5].UW, R15
+00000142 D3EF                    		MOV.W R15, [R14]
+00000144                         L44:	; bb97.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",91
+00000144 FBE2rrrrrrrr            		MOV.L #_gCoin100OutCounter, R14
+0000014A 5CEE                    		MOVU.W [R14], R14
+0000014C 760E1027                		CMP #2710H, R14
+00000150 29rr                    		BLT L46
+00000152                         L45:	; bb105
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",93
+00000152 FBE2rrrrrrrr            		MOV.L #_gCoin100OutCounter, R14
+00000158 5CEF                    		MOVU.W [R14], R15
+0000015A 72FFF0D8                		ADD #0FFFFD8F0H, R15
+0000015E D3EF                    		MOV.W R15, [R14]
+00000160                         L46:	; bb115
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",95
+00000160 FBE2rrrrrrrr            		MOV.L #__gEepromWriteReq, R14
+00000166 F1E101                  		BSET #01H, 01H[R14].B
+00000169                         L47:	; bb115.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",97
+00000169 FBE2rrrrrrrr            		MOV.L #_gCoinOutRam, R14
+0000016F F8E500                  		MOV.W #0000H, [R14]
+00000172                         L48:	; bb125
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",101
+00000172 FBE2rrrrrrrr            		MOV.L #__gMainStatus, R14
+00000178 58EE                    		MOVU.B [R14], R14
+0000017A 682E                    		SHLR #02H, R14
+0000017C 641E                    		AND #01H, R14
+0000017E 611E                    		CMP #01H, R14
+00000180 21rr                    		BNE L55
+00000182                         L49:	; bb126
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",103
+00000182 FBE2rrrrrrrr            		MOV.L #__gMainStatus, R14
+00000188 F0EA                    		BCLR #02H, [R14].B
+0000018A                         L50:	; bb126.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",105
+0000018A FBE2rrrrrrrr            		MOV.L #_gBill1000Counter, R14
+00000190 DCEF                    		MOV.W [R14], R15
+00000192 621F                    		ADD #01H, R15
+00000194 D3EF                    		MOV.W R15, [R14]
+00000196                         L51:	; bb126.split16
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",107
+00000196 FBE2rrrrrrrr            		MOV.L #_gBill1000Counter, R14
+0000019C 5CEE                    		MOVU.W [R14], R14
+0000019E 760E1027                		CMP #2710H, R14
+000001A2 29rr                    		BLT L53
+000001A4                         L52:	; bb133
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",109
+000001A4 FBE2rrrrrrrr            		MOV.L #_gBill1000Counter, R14
+000001AA 5CEF                    		MOVU.W [R14], R15
+000001AC 72FFF0D8                		ADD #0FFFFD8F0H, R15
+000001B0 D3EF                    		MOV.W R15, [R14]
+000001B2                         L53:	; bb143
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",111
+000001B2 FBE2rrrrrrrr            		MOV.L #__gEepromWriteReq, R14
+000001B8 F1E001                  		BSET #00H, 01H[R14].B
+000001BB 08                   S  		BRA L55
+000001BC                         L54:	; bb155
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",117
+000001BC 05rrrrrr             A  		BSR _mEeprom
+000001C0                         L55:	; bb156
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",115
+000001C0 FBE2rrrrrrrr            		MOV.L #_gEepromCtrl, R14
+000001C6 ECEE                    		MOV.L [R14], R14
+000001C8 610E                    		CMP #00H, R14
+000001CA 21rr                    		BNE L57
+000001CC                         L56:	; bb160
+000001CC FBE2rrrrrrrr            		MOV.L #__gEepromWriteReq, R14
+000001D2 ECEE                    		MOV.L [R14], R14
+000001D4 610E                    		CMP #00H, R14
+000001D6 10                   S  		BEQ L58
+000001D7                         L57:	; bb164
+000001D7 F80601                  		MOV.L #00000001H, [R0]
+000001DA 08                   S  		BRA L59
+000001DB                         L58:	; bb165
+000001DB F80600                  		MOV.L #00000000H, [R0]
+000001DE                         L59:	; bb166
+000001DE EC01                    		MOV.L [R0], R1
+000001E0 6101                    		CMP #00H, R1
+000001E2 21rr                    		BNE L61
+000001E4                         L60:	; bb170
+000001E4 FBE2rrrrrrrr            		MOV.L #_gEepromReqNo, R14
+000001EA 58EE                    		MOVU.B [R14], R14
+000001EC 610E                    		CMP #00H, R14
+000001EE 10                   S  		BEQ L62
+000001EF                         L61:	; bb175
+000001EF F80601                  		MOV.L #00000001H, [R0]
+000001F2 08                   S  		BRA L63
+000001F3                         L62:	; bb176
+000001F3 F80600                  		MOV.L #00000000H, [R0]
+000001F6                         L63:	; bb177
+000001F6 EC01                    		MOV.L [R0], R1
+000001F8 6101                    		CMP #00H, R1
+000001FA 21rr                    		BNE L54
+000001FC                         L64:	; bb182
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",121
+000001FC FBEE0C0008              		MOV.L #0008000CH, R14
+00000201 FAE9F90102A5            		MOV.W #0A502H, 03F2H[R14]
+00000207                         L65:	; bb182.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",122
+00000207 FB1E0C0008              		MOV.L #0008000CH, R1
+0000020C A81A                    		MOV.L 04H[R1], R2
+0000020E 7AF2                    		BCLR #0FH, R2
+00000210 A01A                    		MOV.L R2, 04H[R1]
+00000212                         L66:	; bb182.split17
+00000212 FBEE008008              		MOV.L #00088000H, R14
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",123
+00000217 5CEF                    		MOVU.W [R14], R15
+00000219 772FFEFF00              		AND #0FFFEH, R15
+0000021E D3EF                    		MOV.W R15, [R14]
+00000220                         L67:	; bb182.split18
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",124
+00000220 FBEE0C0008              		MOV.L #0008000CH, R14
+00000225 FAE9F90100A5            		MOV.W #0A500H, 03F2H[R14]
+0000022B                         L68:	; bb182.split19
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",128
+0000022B FBEE00C008              		MOV.L #0008C000H, R14
+00000230 F8E400                  		MOV.B #00H, [R14]
+00000233                         L69:	; bb182.split20
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",129
+00000233 FBEE00C008              		MOV.L #0008C000H, R14
+00000238 F9E42000                		MOV.B #00H, 20H[R14]
+0000023C                         L70:	; bb182.split21
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",130
+0000023C FBEE00C008              		MOV.L #0008C000H, R14
+00000241 F9E44000                		MOV.B #00H, 40H[R14]
+00000245                         L71:	; bb182.split22
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",133
+00000245 FBEE01C008              		MOV.L #0008C001H, R14
+0000024A F8E400                  		MOV.B #00H, [R14]
+0000024D                         L72:	; bb182.split23
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",134
+0000024D FBEE01C008              		MOV.L #0008C001H, R14
+00000252 F9E42000                		MOV.B #00H, 20H[R14]
+00000256                         L73:	; bb182.split24
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",135
+00000256 FBEE01C008              		MOV.L #0008C001H, R14
+0000025B F9E44000                		MOV.B #00H, 40H[R14]
+0000025F                         L74:	; bb182.split25
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",138
+0000025F FBEE02C008              		MOV.L #0008C002H, R14
+00000264 F8E400                  		MOV.B #00H, [R14]
+00000267                         L75:	; bb182.split26
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",139
+00000267 FBEE02C008              		MOV.L #0008C002H, R14
+0000026C F9E42000                		MOV.B #00H, 20H[R14]
+00000270                         L76:	; bb182.split27
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",140
+00000270 FBEE02C008              		MOV.L #0008C002H, R14
+00000275 F9E44000                		MOV.B #00H, 40H[R14]
+00000279                         L77:	; bb182.split28
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",143
+00000279 FBEE03C008              		MOV.L #0008C003H, R14
+0000027E F8E400                  		MOV.B #00H, [R14]
+00000281                         L78:	; bb182.split29
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",144
+00000281 FBEE03C008              		MOV.L #0008C003H, R14
+00000286 F9E42000                		MOV.B #00H, 20H[R14]
+0000028A                         L79:	; bb182.split30
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",145
+0000028A FBEE03C008              		MOV.L #0008C003H, R14
+0000028F F9E44000                		MOV.B #00H, 40H[R14]
+00000293                         L80:	; bb182.split31
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",148
+00000293 FBEE04C008              		MOV.L #0008C004H, R14
+00000298 F8E400                  		MOV.B #00H, [R14]
+0000029B                         L81:	; bb182.split32
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",149
+0000029B FBEE04C008              		MOV.L #0008C004H, R14
+000002A0 F9E42000                		MOV.B #00H, 20H[R14]
+000002A4                         L82:	; bb182.split33
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",150
+000002A4 FBEE04C008              		MOV.L #0008C004H, R14
+000002A9 F9E44000                		MOV.B #00H, 40H[R14]
+000002AD                         L83:	; bb182.split34
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",153
+000002AD FBEE05C008              		MOV.L #0008C005H, R14
+000002B2 F8E400                  		MOV.B #00H, [R14]
+000002B5                         L84:	; bb182.split35
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",154
+000002B5 FBEE05C008              		MOV.L #0008C005H, R14
+000002BA F9E42000                		MOV.B #00H, 20H[R14]
+000002BE                         L85:	; bb182.split36
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",155
+000002BE FBEE05C008              		MOV.L #0008C005H, R14
+000002C3 F9E44000                		MOV.B #00H, 40H[R14]
+000002C7                         L86:	; bb182.split37
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",158
+000002C7 FBEE0AC008              		MOV.L #0008C00AH, R14
+000002CC F8E400                  		MOV.B #00H, [R14]
+000002CF                         L87:	; bb182.split38
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",159
+000002CF FBEE0AC008              		MOV.L #0008C00AH, R14
+000002D4 F9E42000                		MOV.B #00H, 20H[R14]
+000002D8                         L88:	; bb182.split39
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",160
+000002D8 FBEE0AC008              		MOV.L #0008C00AH, R14
+000002DD F9E44000                		MOV.B #00H, 40H[R14]
+000002E1                         L89:	; bb182.split40
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",163
+000002E1 FBEE0BC008              		MOV.L #0008C00BH, R14
+000002E6 F8E400                  		MOV.B #00H, [R14]
+000002E9                         L90:	; bb182.split41
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",164
+000002E9 FBEE0BC008              		MOV.L #0008C00BH, R14
+000002EE F9E42000                		MOV.B #00H, 20H[R14]
+000002F2                         L91:	; bb182.split42
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",165
+000002F2 FBEE0BC008              		MOV.L #0008C00BH, R14
+000002F7 F9E44000                		MOV.B #00H, 40H[R14]
+000002FB                         L92:	; bb182.split43
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",168
+000002FB FBEE0CC008              		MOV.L #0008C00CH, R14
+00000300 F8E400                  		MOV.B #00H, [R14]
+00000303                         L93:	; bb182.split44
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",169
+00000303 FBEE0CC008              		MOV.L #0008C00CH, R14
+00000308 F9E42000                		MOV.B #00H, 20H[R14]
+0000030C                         L94:	; bb182.split45
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",170
+0000030C FBEE0CC008              		MOV.L #0008C00CH, R14
+00000311 F9E44000                		MOV.B #00H, 40H[R14]
+00000315                         L95:	; bb182.split46
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",173
+00000315 FBEE0DC008              		MOV.L #0008C00DH, R14
+0000031A F8E400                  		MOV.B #00H, [R14]
+0000031D                         L96:	; bb182.split47
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",174
+0000031D FBEE0DC008              		MOV.L #0008C00DH, R14
+00000322 F9E42000                		MOV.B #00H, 20H[R14]
+00000326                         L97:	; bb182.split48
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",175
+00000326 FBEE0DC008              		MOV.L #0008C00DH, R14
+0000032B F9E44000                		MOV.B #00H, 40H[R14]
+0000032F                         L98:	; bb182.split49
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",178
+0000032F FBEE0EC008              		MOV.L #0008C00EH, R14
+00000334 F8E400                  		MOV.B #00H, [R14]
+00000337                         L99:	; bb182.split50
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",179
+00000337 FBEE0EC008              		MOV.L #0008C00EH, R14
+0000033C F9E42000                		MOV.B #00H, 20H[R14]
+00000340                         L100:	; bb182.split51
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",180
+00000340 FBEE0EC008              		MOV.L #0008C00EH, R14
+00000345 F9E44000                		MOV.B #00H, 40H[R14]
+00000349                         L101:	; bb182.split52
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",183
+00000349 FBEE11C008              		MOV.L #0008C011H, R14
+0000034E F8E400                  		MOV.B #00H, [R14]
+00000351                         L102:	; bb182.split53
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",184
+00000351 FBEE11C008              		MOV.L #0008C011H, R14
+00000356 F9E42000                		MOV.B #00H, 20H[R14]
+0000035A                         L103:	; bb182.split54
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",185
+0000035A FBEE11C008              		MOV.L #0008C011H, R14
+0000035F F9E44000                		MOV.B #00H, 40H[R14]
+00000363                         L104:	; bb182.split55
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",188
+00000363 FBEE12C008              		MOV.L #0008C012H, R14
+00000368 F8E400                  		MOV.B #00H, [R14]
+0000036B                         L105:	; bb182.split56
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",189
+0000036B FBEE12C008              		MOV.L #0008C012H, R14
+00000370 F9E42000                		MOV.B #00H, 20H[R14]
+00000374                         L106:	; bb182.split57
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",190
+00000374 FBEE12C008              		MOV.L #0008C012H, R14
+00000379 F9E44000                		MOV.B #00H, 40H[R14]
+0000037D                         L107:	; bb182.split58
+0000037D FBEE002208              		MOV.L #00082200H, R14
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",192
+00000382 F0E8                    		BCLR #00H, [R14].B
+00000384                         L108:	; bb182.split59
+00000384 FBEE0C2408              		MOV.L #0008240CH, R14
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",193
+00000389 F0E8                    		BCLR #00H, [R14].B
+0000038B                         L109:	; bb182.split60
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",195
+0000038B FBEE0C0008              		MOV.L #0008000CH, R14
+00000390 FAE9F90103A5            		MOV.W #0A503H, 03F2H[R14]
+00000396                         L110:	; bb182.split61
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",197
+00000396 FBEE0C0008              		MOV.L #0008000CH, R14
+0000039B F1EF34                  		BCLR #07H, 34H[R14].B
+0000039E                         L111:	; bb182.split62
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",199
+0000039E FBEE0C0008              		MOV.L #0008000CH, R14
+000003A3 DCEF                    		MOV.W [R14], R15
+000003A5 78FF                    		BSET #0FH, R15
+000003A7 D3EF                    		MOV.W R15, [R14]
+000003A9                         L112:	; bb182.split63
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",200
+000003A9 FBEE0C0008              		MOV.L #0008000CH, R14
+000003AE F2E774C2                		BSET #07H, 0C274H[R14].B
+000003B2                         L113:	; bb182.split64
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",202
+000003B2 FBEE0C0008              		MOV.L #0008000CH, R14
+000003B7 DCEF                    		MOV.W [R14], R15
+000003B9 78EF                    		BSET #0EH, R15
+000003BB D3EF                    		MOV.W R15, [R14]
+000003BD                         L114:	; bb182.split65
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",203
+000003BD FBEE0C0008              		MOV.L #0008000CH, R14
+000003C2 F2E174C2                		BSET #01H, 0C274H[R14].B
+000003C6                         L115:	; bb182.split66
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",204
+000003C6 FBEE0C0008              		MOV.L #0008000CH, R14
+000003CB F2E674C2                		BSET #06H, 0C274H[R14].B
+000003CF                         L116:	; bb182.split67
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",206
+000003CF FBEE0C0008              		MOV.L #0008000CH, R14
+000003D4 FAE47EC200              		MOV.B #00H, 0C27EH[R14]
+000003D9                         L117:	; bb182.split68
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",207
+000003D9 FBEE0C0008              		MOV.L #0008000CH, R14
+000003DE FAE480C200              		MOV.B #00H, 0C280H[R14]
+000003E3                         L118:	; bb182.split69
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",208
+000003E3 FBEE0C0008              		MOV.L #0008000CH, R14
+000003E8 FAE476C200              		MOV.B #00H, 0C276H[R14]
+000003ED                         L119:	; bb182.split70
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",209
+000003ED FBEE0C0008              		MOV.L #0008000CH, R14
+000003F2 FAE478C200              		MOV.B #00H, 0C278H[R14]
+000003F7                         L120:	; bb182.split71
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",211
+000003F7 FBEE0C0008              		MOV.L #0008000CH, R14
+000003FC C6E076C207              		MOV.B 0C276H[R14], 07H[R0]
+00000401                         L121:	; bb182.split72
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",212
+00000401 FBEE0C0008              		MOV.L #0008000CH, R14
+00000406 C6E07AC207              		MOV.B 0C27AH[R14], 07H[R0]
+0000040B                         L122:	; bb182.split73
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",213
+0000040B FBEE0C0008              		MOV.L #0008000CH, R14
+00000410 FAE47AC200              		MOV.B #00H, 0C27AH[R14]
+00000415                         L123:	; bb182.split74
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",214
+00000415 FBEE0C0008              		MOV.L #0008000CH, R14
+0000041A C6E07CC207              		MOV.B 0C27CH[R14], 07H[R0]
+0000041F                         L124:	; bb182.split75
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",215
+0000041F FBEE0C0008              		MOV.L #0008000CH, R14
+00000424 FAE47CC200              		MOV.B #00H, 0C27CH[R14]
+00000429                         L125:	; bb182.split76
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",217
+00000429 FBEE0C0008              		MOV.L #0008000CH, R14
+0000042E FAE9F90100A5            		MOV.W #0A500H, 03F2H[R14]
+00000434 2Err                 B  		BRA L127
+00000436                         L126:	; bb216
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",221
+00000436 03                      		NOP
+00000437                         L127:	; bb217
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",219
+00000437 FBEE0C0008              		MOV.L #0008000CH, R14
+0000043C 66FF                    		MOV.L #0000000FH, R15
+0000043E 06E20CEFF901            		TST 03F2H[R14].UW, R15
+00000444 21rr                    		BNE L126
+00000446                         L128:	; bb224
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",224
+00000446 7F96                    		WAIT
+00000448 6702                    		RTSD #08H
+0000044A                         L129:	; bb238
+0000044A FBE2rrrrrrrr            		MOV.L #__gStandbyInput, R14
+00000450 F4E0                    		BTST #00H, [R14].B
+00000452 18                   S  		BNE L131
+00000453                         L130:	; bb245
+00000453 F80601                  		MOV.L #00000001H, [R0]
+00000456 08                   S  		BRA L132
+00000457                         L131:	; bb246
+00000457 F80600                  		MOV.L #00000000H, [R0]
+0000045A                         L132:	; bb247
+0000045A EC01                    		MOV.L [R0], R1
+0000045C 6101                    		CMP #00H, R1
+0000045E 3Brrrr               W  		BNE L11
+00000461                         L133:	; return
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\standby.c",227
+00000461 6702                    		RTSD #08H
+                                 		.END
+
+Information List
+
+TOTAL ERROR(S)    00000
+TOTAL WARNING(S)  00000
+TOTAL LINE(S)     00581   LINES
+
+Section List
+
+Attr         Size               Name
+CODE     0000001123(00000463H)  P
+
+Cpu Type
+
+-ISA=RXV2 -NOFPU
+
+Command Parameter
+
+-subcommand=C:\Users\user\AppData\Local\Temp\$ccrx\$ccrx\standby.src.cmd
+    -nologo
+    -isa=rxv2
+    -nofpu
+    -define=__RXV2=1
+    -fint_register=0
+    -debug
+    -endian=little
+-listfile=C:\work\program\GEX32\GEX32_A1.03\DefaultBuild\standby.lst
+-output=C:\work\program\GEX32\GEX32_A1.03\DefaultBuild\standby.obj

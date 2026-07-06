@@ -1,0 +1,1362 @@
+* RX FAMILY ASSEMBLER V2.03.00.01 [24 Oct 2014] *  SOURCE LIST  Wed Aug 31 16:26:02 2016
+
+LOC.     OBJ.              0XMDA SOURCE STATEMENT
+
+                                 ;RX Family C/C++ Compiler (V2.03.00.03 [04 Dec 2014])  31-Aug-2016 16:26:02
+                                 
+                                 ;*** CPU TYPE ***
+                                 
+                                 ;-ISA=RXV2
+                                 
+                                 ;*** COMMAND PARAMETER ***
+                                 
+                                 ;-output=src=action.src
+                                 ;-isa=rxv2
+                                 ;-nofpu
+                                 ;-lang=c
+                                 ;-include=.
+                                 ;-obj_path=DefaultBuild
+                                 ;-debug
+                                 ;-listfile=DefaultBuild
+                                 ;-optimize=0
+                                 ;-nologo
+                                 ;action.c
+                                 
+                                 		.glb	_gTmMoneyRun
+                                 		.glb	_gTmReturn
+                                 		.glb	__gInput
+                                 		.glb	__gMainStatus
+                                 		.glb	__gInputSWStatus
+                                 		.glb	__gErrStatus
+                                 		.glb	_gModeStep
+                                 		.glb	_gMoneyIn
+                                 		.glb	_gMoneyMax
+                                 		.glb	_gBill
+                                 		.glb	_gCoin5
+                                 		.glb	_gCoin1
+                                 		.glb	_gHopperCtrl
+                                 		.glb	_gCoinOut
+                                 		.glb	__gCoinStatus
+                                 		.glb	_gBillState1
+                                 		.glb	__gBillReq
+                                 		.glb	__gMoneyInh
+                                 		.glb	__gMoneyStatus
+                                 		.glb	_gItemCtrl
+                                 		.glb	_gItemOut
+                                 		.glb	__gEepromWriteReq
+                                 		.glb	_gCoin100Counter
+                                 		.glb	_gCoin500Counter
+                                 		.glb	_gBill1000Counter
+                                 		.glb	_gSetClear
+                                 		.glb	_gPrice1
+                                 		.glb	_gPrice2
+                                 		.glb	_gCount1
+                                 		.glb	_gCount2
+                                 		.glb	_gMoneyRtn
+                                 		.glb	_mAction
+                                 		.glb	_pHopperCtrl0
+                                 		.glb	_pItemCtrl0
+                                 		.SECTION	P,CODE
+00000000                         _mAction:
+                                 		.STACK	_mAction=12
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",14
+00000000 6080                    		SUB #08H, R0
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",19
+00000002 FBE2rrrrrrrr            		MOV.L #__gMainStatus, R14
+00000008 F4E0                    		BTST #00H, [R14].B
+0000000A 3Brrrr               W  		BNE L286
+0000000D                         L11:	; bb3
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",22
+0000000D FBE2rrrrrrrr            		MOV.L #_gTmMoneyRun, R14
+00000013 58EE                    		MOVU.B [R14], R14
+00000015 610E                    		CMP #00H, R14
+00000017 3Arrrr               W  		BEQ L96
+0000001A 38rrrr               W  		BRA L98
+0000001D                         L12:	; bb5
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",34
+0000001D FBE2rrrrrrrr            		MOV.L #_gMoneyIn, R14
+00000023 58EE                    		MOVU.B [R14], R14
+00000025 610E                    		CMP #00H, R14
+00000027 2Arr                  * 		BLE L72
+         38rrrr                  
+0000002C                         L13:	; bb6
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",37
+0000002C 3C0501                  		MOV.B #01H, 05H[R0]
+0000002F                         L14:	; bb6.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",38
+0000002F 3C0601                  		MOV.B #01H, 06H[R0]
+00000032                         L15:	; bb6.split1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",39
+00000032 3C0701                  		MOV.B #01H, 07H[R0]
+00000035                         L16:	; bb6.split2
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",43
+00000035 FBE2rrrrrrrr            		MOV.L #__gErrStatus, R14
+0000003B 58EE                    		MOVU.B [R14], R14
+0000003D 641E                    		AND #01H, R14
+0000003F 611E                    		CMP #01H, R14
+00000041 20rr                    		BEQ L21
+00000043 2Err                 B  		BRA L20
+00000045                         L17:	; bb13
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",47
+00000045 3C0500                  		MOV.B #00H, 05H[R0]
+00000048                         L18:	; bb13.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",48
+00000048 3C0600                  		MOV.B #00H, 06H[R0]
+0000004B                         L19:	; bb13.split3
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",49
+0000004B 3C0700                  		MOV.B #00H, 07H[R0]
+0000004E 2Err                 B  		BRA L28
+00000050                         L20:	; bb26
+00000050 FBE2rrrrrrrr            		MOV.L #__gErrStatus, R14
+00000056 58EE                    		MOVU.B [R14], R14
+00000058 681E                    		SHLR #01H, R14
+0000005A 641E                    		AND #01H, R14
+0000005C 611E                    		CMP #01H, R14
+0000005E 18                   S  		BNE L22
+0000005F                         L21:	; bb33
+0000005F F80601                  		MOV.L #00000001H, [R0]
+00000062 08                   S  		BRA L23
+00000063                         L22:	; bb34
+00000063 F80600                  		MOV.L #00000000H, [R0]
+00000066                         L23:	; bb35
+00000066 EC01                    		MOV.L [R0], R1
+00000068 6101                    		CMP #00H, R1
+0000006A 21rr                    		BNE L25
+0000006C                         L24:	; bb38
+0000006C FBE2rrrrrrrr            		MOV.L #__gErrStatus, R14
+00000072 58EE                    		MOVU.B [R14], R14
+00000074 682E                    		SHLR #02H, R14
+00000076 641E                    		AND #01H, R14
+00000078 611E                    		CMP #01H, R14
+0000007A 18                   S  		BNE L26
+0000007B                         L25:	; bb45
+0000007B F80601                  		MOV.L #00000001H, [R0]
+0000007E 08                   S  		BRA L27
+0000007F                         L26:	; bb46
+0000007F F80600                  		MOV.L #00000000H, [R0]
+00000082                         L27:	; bb47
+00000082 EC01                    		MOV.L [R0], R1
+00000084 6101                    		CMP #00H, R1
+00000086 21rr                    		BNE L17
+00000088                         L28:	; bb53
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",52
+00000088 FBE2rrrrrrrr            		MOV.L #__gErrStatus, R14
+0000008E 58EE                    		MOVU.B [R14], R14
+00000090 683E                    		SHLR #03H, R14
+00000092 641E                    		AND #01H, R14
+00000094 611E                    		CMP #01H, R14
+00000096 20rr                    		BEQ L31
+00000098 08                   S  		BRA L30
+00000099                         L29:	; bb54
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",56
+00000099 3C0500                  		MOV.B #00H, 05H[R0]
+0000009C 2Err                 B  		BRA L38
+0000009E                         L30:	; bb63
+0000009E FBE2rrrrrrrr            		MOV.L #__gErrStatus, R14
+000000A4 58EE                    		MOVU.B [R14], R14
+000000A6 685E                    		SHLR #05H, R14
+000000A8 641E                    		AND #01H, R14
+000000AA 611E                    		CMP #01H, R14
+000000AC 18                   S  		BNE L32
+000000AD                         L31:	; bb70
+000000AD F80601                  		MOV.L #00000001H, [R0]
+000000B0 08                   S  		BRA L33
+000000B1                         L32:	; bb71
+000000B1 F80600                  		MOV.L #00000000H, [R0]
+000000B4                         L33:	; bb72
+000000B4 EC01                    		MOV.L [R0], R1
+000000B6 6101                    		CMP #00H, R1
+000000B8 21rr                    		BNE L35
+000000BA                         L34:	; bb76
+000000BA FBE2rrrrrrrr            		MOV.L #__gErrStatus, R14
+000000C0 58EE                    		MOVU.B [R14], R14
+000000C2 686E                    		SHLR #06H, R14
+000000C4 641E                    		AND #01H, R14
+000000C6 611E                    		CMP #01H, R14
+000000C8 18                   S  		BNE L36
+000000C9                         L35:	; bb83
+000000C9 F80601                  		MOV.L #00000001H, [R0]
+000000CC 08                   S  		BRA L37
+000000CD                         L36:	; bb84
+000000CD F80600                  		MOV.L #00000000H, [R0]
+000000D0                         L37:	; bb85
+000000D0 EC01                    		MOV.L [R0], R1
+000000D2 6101                    		CMP #00H, R1
+000000D4 21rr                    		BNE L29
+000000D6                         L38:	; bb91
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",59
+000000D6 FBE2rrrrrrrr            		MOV.L #__gErrStatus, R14
+000000DC 58EE                    		MOVU.B [R14], R14
+000000DE 684E                    		SHLR #04H, R14
+000000E0 641E                    		AND #01H, R14
+000000E2 611E                    		CMP #01H, R14
+000000E4 20rr                    		BEQ L42
+000000E6 08                   S  		BRA L41
+000000E7                         L39:	; bb92
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",62
+000000E7 3C0600                  		MOV.B #00H, 06H[R0]
+000000EA                         L40:	; bb92.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",63
+000000EA 3C0700                  		MOV.B #00H, 07H[R0]
+000000ED 2Err                 B  		BRA L45
+000000EF                         L41:	; bb103
+000000EF FB12rrrrrrrr            		MOV.L #__gErrStatus, R1
+000000F5 B019                    		MOVU.B 01H[R1], R1
+000000F7 6411                    		AND #01H, R1
+000000F9 6111                    		CMP #01H, R1
+000000FB 18                   S  		BNE L43
+000000FC                         L42:	; bb110
+000000FC F80601                  		MOV.L #00000001H, [R0]
+000000FF 08                   S  		BRA L44
+00000100                         L43:	; bb111
+00000100 F80600                  		MOV.L #00000000H, [R0]
+00000103                         L44:	; bb112
+00000103 EC01                    		MOV.L [R0], R1
+00000105 6101                    		CMP #00H, R1
+00000107 21rr                    		BNE L39
+00000109                         L45:	; bb118
+00000109 754E80                  		MOV.L #00000080H, R14
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",66
+0000010C FBF2rrrrrrrr            		MOV.L #__gErrStatus, R15
+00000112 50FE                    		AND [R15].UB, R14
+00000114 687E                    		SHLR #07H, R14
+00000116 611E                    		CMP #01H, R14
+00000118 18                   S  		BNE L47
+00000119                         L46:	; bb119
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",68
+00000119 3C0700                  		MOV.B #00H, 07H[R0]
+0000011C                         L47:	; bb129
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",71
+0000011C FB12rrrrrrrr            		MOV.L #__gInput, R1
+00000122 B019                    		MOVU.B 01H[R1], R1
+00000124 6831                    		SHLR #03H, R1
+00000126 6411                    		AND #01H, R1
+00000128 6111                    		CMP #01H, R1
+0000012A 10                   S  		BEQ L49
+0000012B 2Err                 B  		BRA L51
+0000012D                         L48:	; bb130
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",74
+0000012D 3C0600                  		MOV.B #00H, 06H[R0]
+00000130 2Err                 B  		BRA L57
+00000132                         L49:	; bb139
+00000132 FB12rrrrrrrr            		MOV.L #__gInput, R1
+00000138 B019                    		MOVU.B 01H[R1], R1
+0000013A 6841                    		SHLR #04H, R1
+0000013C 6411                    		AND #01H, R1
+0000013E 6111                    		CMP #01H, R1
+00000140 18                   S  		BNE L51
+00000141                         L50:	; bb146
+00000141 F80601                  		MOV.L #00000001H, [R0]
+00000144 08                   S  		BRA L52
+00000145                         L51:	; bb147
+00000145 F80600                  		MOV.L #00000000H, [R0]
+00000148                         L52:	; bb148
+00000148 EC01                    		MOV.L [R0], R1
+0000014A 6101                    		CMP #00H, R1
+0000014C 21rr                    		BNE L54
+0000014E                         L53:	; bb152
+0000014E FB12rrrrrrrr            		MOV.L #__gErrStatus, R1
+00000154 B019                    		MOVU.B 01H[R1], R1
+00000156 6841                    		SHLR #04H, R1
+00000158 6411                    		AND #01H, R1
+0000015A 6111                    		CMP #01H, R1
+0000015C 18                   S  		BNE L55
+0000015D                         L54:	; bb159
+0000015D F80601                  		MOV.L #00000001H, [R0]
+00000160 08                   S  		BRA L56
+00000161                         L55:	; bb160
+00000161 F80600                  		MOV.L #00000000H, [R0]
+00000164                         L56:	; bb161
+00000164 EC01                    		MOV.L [R0], R1
+00000166 6101                    		CMP #00H, R1
+00000168 21rr                    		BNE L48
+0000016A                         L57:	; bb167
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",78
+0000016A FBE2rrrrrrrr            		MOV.L #_gMoneyMax, R14
+00000170 FBF2rrrrrrrr            		MOV.L #_gMoneyIn, R15
+00000176 58FF                    		MOVU.B [R15], R15
+00000178 621F                    		ADD #01H, R15
+0000017A 44EF                    		CMP [R14].UB, R15
+0000017C 2Brr                    		BLE L61
+0000017E                         L58:	; bb168
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",80
+0000017E 3C0500                  		MOV.B #00H, 05H[R0]
+00000181                         L59:	; bb168.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",81
+00000181 3C0600                  		MOV.B #00H, 06H[R0]
+00000184                         L60:	; bb168.split4
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",82
+00000184 3C0700                  		MOV.B #00H, 07H[R0]
+00000187                         L61:	; bb184
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",85
+00000187 FBE2rrrrrrrr            		MOV.L #_gMoneyMax, R14
+0000018D FBF2rrrrrrrr            		MOV.L #_gMoneyIn, R15
+00000193 58FF                    		MOVU.B [R15], R15
+00000195 625F                    		ADD #05H, R15
+00000197 44EF                    		CMP [R14].UB, R15
+00000199 2Brr                    		BLE L64
+0000019B                         L62:	; bb185
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",87
+0000019B 3C0500                  		MOV.B #00H, 05H[R0]
+0000019E                         L63:	; bb185.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",88
+0000019E 3C0700                  		MOV.B #00H, 07H[R0]
+000001A1                         L64:	; bb199
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",91
+000001A1 FBE2rrrrrrrr            		MOV.L #_gMoneyMax, R14
+000001A7 FBF2rrrrrrrr            		MOV.L #_gMoneyIn, R15
+000001AD 58FF                    		MOVU.B [R15], R15
+000001AF 62AF                    		ADD #0AH, R15
+000001B1 44EF                    		CMP [R14].UB, R15
+000001B3 2Brr                    		BLE L66
+000001B5                         L65:	; bb200
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",93
+000001B5 3C0500                  		MOV.B #00H, 05H[R0]
+000001B8                         L66:	; bb212
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",97
+000001B8 FBE2rrrrrrrr            		MOV.L #_gBillState1, R14
+000001BE 754FE0                  		MOV.L #000000E0H, R15
+000001C1 FC30EF                  		TST [R14].UB, R15
+000001C4 10                   S  		BEQ L69
+000001C5                         L67:	; bb213
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",99
+000001C5 3C0600                  		MOV.B #00H, 06H[R0]
+000001C8                         L68:	; bb213.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",100
+000001C8 3C0700                  		MOV.B #00H, 07H[R0]
+000001CB                         L69:	; bb224
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",104
+000001CB FBE2rrrrrrrr            		MOV.L #__gMoneyInh, R14
+000001D1 754FFD                  		MOV.L #000000FDH, R15
+000001D4 50EF                    		AND [R14].UB, R15
+000001D6 B109                    		MOVU.B 05H[R0], R1
+000001D8 6C11                    		SHLL #01H, R1
+000001DA 6421                    		AND #02H, R1
+000001DC 571F                    		OR R1, R15
+000001DE C3EF                    		MOV.B R15, [R14]
+000001E0                         L70:	; bb224.split
+000001E0 FBEE2CC008              		MOV.L #0008C02CH, R14
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",105
+000001E5 B181                    		MOVU.B 06H[R0], R1
+000001E7 754FDF                  		MOV.L #000000DFH, R15
+000001EA 50EF                    		AND [R14].UB, R15
+000001EC 6C51                    		SHLL #05H, R1
+000001EE 752120                  		AND #20H, R1
+000001F1 571F                    		OR R1, R15
+000001F3 C3EF                    		MOV.B R15, [R14]
+000001F5                         L71:	; bb224.split5
+000001F5 FBEE2CC008              		MOV.L #0008C02CH, R14
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",106
+000001FA B189                    		MOVU.B 07H[R0], R1
+000001FC 754FBF                  		MOV.L #000000BFH, R15
+000001FF 50EF                    		AND [R14].UB, R15
+00000201 6C61                    		SHLL #06H, R1
+00000203 752140                  		AND #40H, R1
+00000206 571F                    		OR R1, R15
+00000208 C3EF                    		MOV.B R15, [R14]
+0000020A 38rrrr               W  		BRA L132
+0000020D                         L72:	; bb250
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",111
+0000020D FBE2rrrrrrrr            		MOV.L #_gSetClear, R14
+00000213 58EE                    		MOVU.B [R14], R14
+00000215 610E                    		CMP #00H, R14
+00000217 3Arrrr               W  		BEQ L90
+0000021A 38rrrr               W  		BRA L89
+0000021D                         L73:	; bb251
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",115
+0000021D FBE2rrrrrrrr            		MOV.L #__gMoneyInh, R14
+00000223 F0E9                    		BCLR #01H, [R14].B
+00000225                         L74:	; bb251.split
+00000225 FBEE2CC008              		MOV.L #0008C02CH, R14
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",116
+0000022A F0ED                    		BCLR #05H, [R14].B
+0000022C                         L75:	; bb251.split6
+0000022C FBEE2CC008              		MOV.L #0008C02CH, R14
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",117
+00000231 F0EE                    		BCLR #06H, [R14].B
+00000233 38rrrr               W  		BRA L132
+00000236                         L76:	; bb262
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",119
+00000236 FB12rrrrrrrr            		MOV.L #__gInput, R1
+0000023C B019                    		MOVU.B 01H[R1], R1
+0000023E 6831                    		SHLR #03H, R1
+00000240 6411                    		AND #01H, R1
+00000242 6111                    		CMP #01H, R1
+00000244 20rr                    		BEQ L81
+00000246 2Err                 B  		BRA L83
+00000248                         L77:	; bb263.split
+00000248 FBEE2CC008              		MOV.L #0008C02CH, R14
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",123
+0000024D F0ED                    		BCLR #05H, [R14].B
+0000024F                         L78:	; bb263.split7
+0000024F FBEE2CC008              		MOV.L #0008C02CH, R14
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",124
+00000254 F0E6                    		BSET #06H, [R14].B
+00000256 38rrrr               W  		BRA L132
+00000259                         L79:	; bb273.split
+00000259 FBEE2CC008              		MOV.L #0008C02CH, R14
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",130
+0000025E F0E5                    		BSET #05H, [R14].B
+00000260                         L80:	; bb273.split8
+00000260 FBEE2CC008              		MOV.L #0008C02CH, R14
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",131
+00000265 F0E6                    		BSET #06H, [R14].B
+00000267 38rrrr               W  		BRA L132
+0000026A                         L81:	; bb289
+0000026A FB12rrrrrrrr            		MOV.L #__gInput, R1
+00000270 B019                    		MOVU.B 01H[R1], R1
+00000272 6841                    		SHLR #04H, R1
+00000274 6411                    		AND #01H, R1
+00000276 6111                    		CMP #01H, R1
+00000278 18                   S  		BNE L83
+00000279                         L82:	; bb296
+00000279 F80601                  		MOV.L #00000001H, [R0]
+0000027C 08                   S  		BRA L84
+0000027D                         L83:	; bb297
+0000027D F80600                  		MOV.L #00000000H, [R0]
+00000280                         L84:	; bb298
+00000280 EC01                    		MOV.L [R0], R1
+00000282 6101                    		CMP #00H, R1
+00000284 21rr                    		BNE L86
+00000286                         L85:	; bb302
+00000286 FB12rrrrrrrr            		MOV.L #__gErrStatus, R1
+0000028C B019                    		MOVU.B 01H[R1], R1
+0000028E 6841                    		SHLR #04H, R1
+00000290 6411                    		AND #01H, R1
+00000292 6111                    		CMP #01H, R1
+00000294 18                   S  		BNE L87
+00000295                         L86:	; bb309
+00000295 F80601                  		MOV.L #00000001H, [R0]
+00000298 08                   S  		BRA L88
+00000299                         L87:	; bb310
+00000299 F80600                  		MOV.L #00000000H, [R0]
+0000029C                         L88:	; bb311
+0000029C FBE2rrrrrrrr            		MOV.L #__gMoneyInh, R14
+000002A2 EC01                    		MOV.L [R0], R1
+000002A4 F0E1                    		BSET #01H, [R14].B
+000002A6 6101                    		CMP #00H, R1
+000002A8 21rr                    		BNE L77
+000002AA 2Err                 B  		BRA L79
+000002AC                         L89:	; bb321
+000002AC FBE2rrrrrrrr            		MOV.L #__gErrStatus, R14
+000002B2 5CEE                    		MOVU.W [R14], R14
+000002B4 772EFFE700              		AND #0E7FFH, R14
+000002B9 610E                    		CMP #00H, R14
+000002BB 2Brr                    		BLE L91
+000002BD                         L90:	; bb327
+000002BD F80601                  		MOV.L #00000001H, [R0]
+000002C0 08                   S  		BRA L92
+000002C1                         L91:	; bb328
+000002C1 F80600                  		MOV.L #00000000H, [R0]
+000002C4                         L92:	; bb329
+000002C4 EC01                    		MOV.L [R0], R1
+000002C6 6101                    		CMP #00H, R1
+000002C8 3Brrrr               W  		BNE L73
+000002CB 38rrrr               W  		BRA L76
+000002CE                         L93:	; bb341
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",138
+000002CE FBE2rrrrrrrr            		MOV.L #__gMoneyInh, R14
+000002D4 F0E9                    		BCLR #01H, [R14].B
+000002D6                         L94:	; bb341.split
+000002D6 FBEE2CC008              		MOV.L #0008C02CH, R14
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",139
+000002DB F0ED                    		BCLR #05H, [R14].B
+000002DD                         L95:	; bb341.split9
+000002DD FBEE2CC008              		MOV.L #0008C02CH, R14
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",140
+000002E2 F0EE                    		BCLR #06H, [R14].B
+000002E4 38rrrr               W  		BRA L132
+000002E7                         L96:	; bb355
+000002E7 FBE2rrrrrrrr            		MOV.L #__gMoneyStatus, R14
+000002ED 58EE                    		MOVU.B [R14], R14
+000002EF 686E                    		SHLR #06H, R14
+000002F1 641E                    		AND #01H, R14
+000002F3 611E                    		CMP #01H, R14
+000002F5 18                   S  		BNE L98
+000002F6                         L97:	; bb362
+000002F6 F80601                  		MOV.L #00000001H, [R0]
+000002F9 08                   S  		BRA L99
+000002FA                         L98:	; bb363
+000002FA F80600                  		MOV.L #00000000H, [R0]
+000002FD                         L99:	; bb364
+000002FD EC01                    		MOV.L [R0], R1
+000002FF 6101                    		CMP #00H, R1
+00000301 20rr                    		BEQ L102
+00000303                         L100:	; bb368
+00000303 FBE2rrrrrrrr            		MOV.L #__gMoneyStatus, R14
+00000309 58EE                    		MOVU.B [R14], R14
+0000030B 681E                    		SHLR #01H, R14
+0000030D 7C0E                    		BTST #00H, R14
+0000030F 18                   S  		BNE L102
+00000310                         L101:	; bb375
+00000310 F80601                  		MOV.L #00000001H, [R0]
+00000313 08                   S  		BRA L103
+00000314                         L102:	; bb376
+00000314 F80600                  		MOV.L #00000000H, [R0]
+00000317                         L103:	; bb377
+00000317 EC01                    		MOV.L [R0], R1
+00000319 6101                    		CMP #00H, R1
+0000031B 20rr                    		BEQ L106
+0000031D                         L104:	; bb381
+0000031D FBE2rrrrrrrr            		MOV.L #__gMainStatus, R14
+00000323 58EE                    		MOVU.B [R14], R14
+00000325 684E                    		SHLR #04H, R14
+00000327 7C0E                    		BTST #00H, R14
+00000329 18                   S  		BNE L106
+0000032A                         L105:	; bb388
+0000032A F80601                  		MOV.L #00000001H, [R0]
+0000032D 08                   S  		BRA L107
+0000032E                         L106:	; bb389
+0000032E F80600                  		MOV.L #00000000H, [R0]
+00000331                         L107:	; bb390
+00000331 EC01                    		MOV.L [R0], R1
+00000333 6101                    		CMP #00H, R1
+00000335 20rr                    		BEQ L110
+00000337                         L108:	; bb394
+00000337 FBE2rrrrrrrr            		MOV.L #__gMainStatus, R14
+0000033D 58EE                    		MOVU.B [R14], R14
+0000033F 685E                    		SHLR #05H, R14
+00000341 7C0E                    		BTST #00H, R14
+00000343 18                   S  		BNE L110
+00000344                         L109:	; bb401
+00000344 F80601                  		MOV.L #00000001H, [R0]
+00000347 08                   S  		BRA L111
+00000348                         L110:	; bb402
+00000348 F80600                  		MOV.L #00000000H, [R0]
+0000034B                         L111:	; bb403
+0000034B EC01                    		MOV.L [R0], R1
+0000034D 6101                    		CMP #00H, R1
+0000034F 20rr                    		BEQ L114
+00000351                         L112:	; bb407
+00000351 FBE2rrrrrrrr            		MOV.L #__gMainStatus, R14
+00000357 58EE                    		MOVU.B [R14], R14
+00000359 686E                    		SHLR #06H, R14
+0000035B 7C0E                    		BTST #00H, R14
+0000035D 18                   S  		BNE L114
+0000035E                         L113:	; bb414
+0000035E F80601                  		MOV.L #00000001H, [R0]
+00000361 08                   S  		BRA L115
+00000362                         L114:	; bb415
+00000362 F80600                  		MOV.L #00000000H, [R0]
+00000365                         L115:	; bb416
+00000365 EC01                    		MOV.L [R0], R1
+00000367 6101                    		CMP #00H, R1
+00000369 20rr                    		BEQ L118
+0000036B                         L116:	; bb420
+0000036B 754E80                  		MOV.L #00000080H, R14
+0000036E FBF2rrrrrrrr            		MOV.L #__gMainStatus, R15
+00000374 50FE                    		AND [R15].UB, R14
+00000376 687E                    		SHLR #07H, R14
+00000378 610E                    		CMP #00H, R14
+0000037A 18                   S  		BNE L118
+0000037B                         L117:	; bb426
+0000037B F80601                  		MOV.L #00000001H, [R0]
+0000037E 08                   S  		BRA L119
+0000037F                         L118:	; bb427
+0000037F F80600                  		MOV.L #00000000H, [R0]
+00000382                         L119:	; bb428
+00000382 EC01                    		MOV.L [R0], R1
+00000384 6101                    		CMP #00H, R1
+00000386 20rr                    		BEQ L122
+00000388                         L120:	; bb432
+00000388 FBE2rrrrrrrr            		MOV.L #__gMainStatus, R14
+0000038E F5E001                  		BTST #00H, 01H[R14].B
+00000391 18                   S  		BNE L122
+00000392                         L121:	; bb439
+00000392 F80601                  		MOV.L #00000001H, [R0]
+00000395 08                   S  		BRA L123
+00000396                         L122:	; bb440
+00000396 F80600                  		MOV.L #00000000H, [R0]
+00000399                         L123:	; bb441
+00000399 EC01                    		MOV.L [R0], R1
+0000039B 6101                    		CMP #00H, R1
+0000039D 20rr                    		BEQ L126
+0000039F                         L124:	; bb445
+0000039F FBE2rrrrrrrr            		MOV.L #__gInput, R14
+000003A5 58EE                    		MOVU.B [R14], R14
+000003A7 684E                    		SHLR #04H, R14
+000003A9 641E                    		AND #01H, R14
+000003AB 611E                    		CMP #01H, R14
+000003AD 18                   S  		BNE L126
+000003AE                         L125:	; bb452
+000003AE F80601                  		MOV.L #00000001H, [R0]
+000003B1 08                   S  		BRA L127
+000003B2                         L126:	; bb453
+000003B2 F80600                  		MOV.L #00000000H, [R0]
+000003B5                         L127:	; bb454
+000003B5 EC01                    		MOV.L [R0], R1
+000003B7 6101                    		CMP #00H, R1
+000003B9 20rr                    		BEQ L130
+000003BB                         L128:	; bb458
+000003BB FBE2rrrrrrrr            		MOV.L #_gModeStep, R14
+000003C1 58EE                    		MOVU.B [R14], R14
+000003C3 610E                    		CMP #00H, R14
+000003C5 18                   S  		BNE L130
+000003C6                         L129:	; bb463
+000003C6 F80601                  		MOV.L #00000001H, [R0]
+000003C9 08                   S  		BRA L131
+000003CA                         L130:	; bb464
+000003CA F80600                  		MOV.L #00000000H, [R0]
+000003CD                         L131:	; bb465
+000003CD EC01                    		MOV.L [R0], R1
+000003CF 6101                    		CMP #00H, R1
+000003D1 3Brrrr               W  		BNE L12
+000003D4 38rrrr               W  		BRA L93
+000003D7                         L132:	; bb471
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",145
+000003D7 FBE2rrrrrrrr            		MOV.L #__gMoneyInh, R14
+000003DD 58EE                    		MOVU.B [R14], R14
+000003DF 641E                    		AND #01H, R14
+000003E1 611E                    		CMP #01H, R14
+000003E3 21rr                    		BNE L137
+000003E5                         L133:	; bb472
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",147
+000003E5 FBE2rrrrrrrr            		MOV.L #__gMoneyInh, R14
+000003EB F0E8                    		BCLR #00H, [R14].B
+000003ED                         L134:	; bb472.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",148
+000003ED FBE2rrrrrrrr            		MOV.L #_gTmReturn, R14
+000003F3 F8E9E803                		MOV.W #03E8H, [R14]
+000003F7                         L135:	; bb472.split10
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",150
+000003F7 FBE2rrrrrrrr            		MOV.L #_gBill, R14
+000003FD 58EF                    		MOVU.B [R14], R15
+000003FF 621F                    		ADD #01H, R15
+00000401 C3EF                    		MOV.B R15, [R14]
+00000403                         L136:	; bb472.split11
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",151
+00000403 FBE2rrrrrrrr            		MOV.L #_gMoneyIn, R14
+00000409 58EF                    		MOVU.B [R14], R15
+0000040B 62AF                    		ADD #0AH, R15
+0000040D C3EF                    		MOV.B R15, [R14]
+0000040F                         L137:	; bb490
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",155
+0000040F FBE2rrrrrrrr            		MOV.L #__gCoinStatus, R14
+00000415 58EE                    		MOVU.B [R14], R14
+00000417 684E                    		SHLR #04H, R14
+00000419 641E                    		AND #01H, R14
+0000041B 611E                    		CMP #01H, R14
+0000041D 21rr                    		BNE L146
+0000041F                         L138:	; bb491
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",157
+0000041F FBE2rrrrrrrr            		MOV.L #__gCoinStatus, R14
+00000425 F0EC                    		BCLR #04H, [R14].B
+00000427                         L139:	; bb491.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",158
+00000427 FBE2rrrrrrrr            		MOV.L #_gTmReturn, R14
+0000042D F8E9E803                		MOV.W #03E8H, [R14]
+00000431                         L140:	; bb491.split12
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",160
+00000431 FBE2rrrrrrrr            		MOV.L #_gCoin100Counter, R14
+00000437 DCEF                    		MOV.W [R14], R15
+00000439 621F                    		ADD #01H, R15
+0000043B D3EF                    		MOV.W R15, [R14]
+0000043D                         L141:	; bb491.split13
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",162
+0000043D FBE2rrrrrrrr            		MOV.L #_gCoin100Counter, R14
+00000443 5CEE                    		MOVU.W [R14], R14
+00000445 760E1027                		CMP #2710H, R14
+00000449 29rr                    		BLT L143
+0000044B                         L142:	; bb498
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",164
+0000044B FBE2rrrrrrrr            		MOV.L #_gCoin100Counter, R14
+00000451 5CEF                    		MOVU.W [R14], R15
+00000453 72FFF0D8                		ADD #0FFFFD8F0H, R15
+00000457 D3EF                    		MOV.W R15, [R14]
+00000459                         L143:	; bb508
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",166
+00000459 FBE2rrrrrrrr            		MOV.L #__gEepromWriteReq, R14
+0000045F F0E6                    		BSET #06H, [R14].B
+00000461                         L144:	; bb508.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",168
+00000461 FBE2rrrrrrrr            		MOV.L #_gCoin1, R14
+00000467 58EF                    		MOVU.B [R14], R15
+00000469 621F                    		ADD #01H, R15
+0000046B C3EF                    		MOV.B R15, [R14]
+0000046D                         L145:	; bb508.split14
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",169
+0000046D FBE2rrrrrrrr            		MOV.L #_gMoneyIn, R14
+00000473 58EF                    		MOVU.B [R14], R15
+00000475 621F                    		ADD #01H, R15
+00000477 C3EF                    		MOV.B R15, [R14]
+00000479                         L146:	; bb526
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",173
+00000479 FBE2rrrrrrrr            		MOV.L #__gCoinStatus, R14
+0000047F 58EE                    		MOVU.B [R14], R14
+00000481 685E                    		SHLR #05H, R14
+00000483 641E                    		AND #01H, R14
+00000485 611E                    		CMP #01H, R14
+00000487 21rr                    		BNE L155
+00000489                         L147:	; bb527
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",175
+00000489 FBE2rrrrrrrr            		MOV.L #__gCoinStatus, R14
+0000048F F0ED                    		BCLR #05H, [R14].B
+00000491                         L148:	; bb527.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",176
+00000491 FBE2rrrrrrrr            		MOV.L #_gTmReturn, R14
+00000497 F8E9E803                		MOV.W #03E8H, [R14]
+0000049B                         L149:	; bb527.split15
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",178
+0000049B FBE2rrrrrrrr            		MOV.L #_gCoin500Counter, R14
+000004A1 DCEF                    		MOV.W [R14], R15
+000004A3 621F                    		ADD #01H, R15
+000004A5 D3EF                    		MOV.W R15, [R14]
+000004A7                         L150:	; bb527.split16
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",180
+000004A7 FBE2rrrrrrrr            		MOV.L #_gCoin500Counter, R14
+000004AD 5CEE                    		MOVU.W [R14], R14
+000004AF 760E1027                		CMP #2710H, R14
+000004B3 29rr                    		BLT L152
+000004B5                         L151:	; bb534
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",182
+000004B5 FBE2rrrrrrrr            		MOV.L #_gCoin500Counter, R14
+000004BB 5CEF                    		MOVU.W [R14], R15
+000004BD 72FFF0D8                		ADD #0FFFFD8F0H, R15
+000004C1 D3EF                    		MOV.W R15, [R14]
+000004C3                         L152:	; bb544
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",184
+000004C3 FBE2rrrrrrrr            		MOV.L #__gEepromWriteReq, R14
+000004C9 F0E7                    		BSET #07H, [R14].B
+000004CB                         L153:	; bb544.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",186
+000004CB FBE2rrrrrrrr            		MOV.L #_gCoin5, R14
+000004D1 58EF                    		MOVU.B [R14], R15
+000004D3 621F                    		ADD #01H, R15
+000004D5 C3EF                    		MOV.B R15, [R14]
+000004D7                         L154:	; bb544.split17
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",187
+000004D7 FBE2rrrrrrrr            		MOV.L #_gMoneyIn, R14
+000004DD 58EF                    		MOVU.B [R14], R15
+000004DF 625F                    		ADD #05H, R15
+000004E1 C3EF                    		MOV.B R15, [R14]
+000004E3                         L155:	; bb562
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",191
+000004E3 FBE2rrrrrrrr            		MOV.L #_gMoneyIn, R14
+000004E9 58EE                    		MOVU.B [R14], R14
+000004EB 610E                    		CMP #00H, R14
+000004ED 2Arr                  * 		BLE L263
+         38rrrr                  
+000004F2                         L156:	; bb564
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",194
+000004F2 FBE2rrrrrrrr            		MOV.L #__gMainStatus, R14
+000004F8 58EE                    		MOVU.B [R14], R14
+000004FA 684E                    		SHLR #04H, R14
+000004FC 7C0E                    		BTST #00H, R14
+000004FE 3Arrrr               W  		BEQ L251
+00000501 38rrrr               W  		BRA L253
+00000504                         L157:	; bb566
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",197
+00000504 FBE2rrrrrrrr            		MOV.L #__gMainStatus, R14
+0000050A 58EE                    		MOVU.B [R14], R14
+0000050C 683E                    		SHLR #03H, R14
+0000050E 641E                    		AND #01H, R14
+00000510 611E                    		CMP #01H, R14
+00000512 3Arrrr               W  		BEQ L243
+00000515 38rrrr               W  		BRA L245
+00000518                         L158:	; bb567
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",199
+00000518 FBE2rrrrrrrr            		MOV.L #__gMainStatus, R14
+0000051E F0EA                    		BCLR #02H, [R14].B
+00000520                         L159:	; bb567.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",201
+00000520 FBE2rrrrrrrr            		MOV.L #__gBillReq, R14
+00000526 F0E0                    		BSET #00H, [R14].B
+00000528                         L160:	; bb567.split18
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",203
+00000528 FBE2rrrrrrrr            		MOV.L #_gBill1000Counter, R14
+0000052E DCEF                    		MOV.W [R14], R15
+00000530 621F                    		ADD #01H, R15
+00000532 D3EF                    		MOV.W R15, [R14]
+00000534                         L161:	; bb567.split19
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",205
+00000534 FBE2rrrrrrrr            		MOV.L #_gBill1000Counter, R14
+0000053A 5CEE                    		MOVU.W [R14], R14
+0000053C 760E1027                		CMP #2710H, R14
+00000540 29rr                    		BLT L163
+00000542                         L162:	; bb577
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",207
+00000542 FBE2rrrrrrrr            		MOV.L #_gBill1000Counter, R14
+00000548 5CEF                    		MOVU.W [R14], R15
+0000054A 72FFF0D8                		ADD #0FFFFD8F0H, R15
+0000054E D3EF                    		MOV.W R15, [R14]
+00000550                         L163:	; bb587
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",209
+00000550 FBE2rrrrrrrr            		MOV.L #__gEepromWriteReq, R14
+00000556 F1E001                  		BSET #00H, 01H[R14].B
+00000559 6702                    		RTSD #08H
+0000055B                         L164:	; bb592
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",214
+0000055B FBE2rrrrrrrr            		MOV.L #__gInputSWStatus, R14
+00000561 58EE                    		MOVU.B [R14], R14
+00000563 FD84EF                  		SHLR #04H, R14, R15
+00000566 641F                    		AND #01H, R15
+00000568 611F                    		CMP #01H, R15
+0000056A 3Brrrr               W  		BNE L183
+0000056D                         L165:	; bb593
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",216
+0000056D 762EEF00                		AND #0EFH, R14
+00000571 FBF2rrrrrrrr            		MOV.L #__gInputSWStatus, R15
+00000577 C3FE                    		MOV.B R14, [R15]
+00000579                         L166:	; bb593.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",219
+00000579 FBE2rrrrrrrr            		MOV.L #_gBill, R14
+0000057F 58EE                    		MOVU.B [R14], R14
+00000581 610E                    		CMP #00H, R14
+00000583 2Arr                    		BGT L172
+00000585 2Err                 B  		BRA L171
+00000587                         L167:	; bb598
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",221
+00000587 FBE2rrrrrrrr            		MOV.L #__gMainStatus, R14
+0000058D F0E4                    		BSET #04H, [R14].B
+0000058F                         L168:	; bb598.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",224
+0000058F FBE2rrrrrrrr            		MOV.L #_gMoneyIn, R14
+00000595 58EE                    		MOVU.B [R14], R14
+00000597 FBF2rrrrrrrr            		MOV.L #_gCoinOut, R15
+0000059D D3FE                    		MOV.W R14, [R15]
+0000059F                         L169:	; bb598.split20
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",225
+0000059F FBE2rrrrrrrr            		MOV.L #_gHopperCtrl, R14
+000005A5 FBF2rrrrrrrr            		MOV.L #_pHopperCtrl0, R15
+000005AB E3EF                    		MOV.L R15, [R14]
+000005AD                         L170:	; bb598.split21
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",227
+000005AD FBE2rrrrrrrr            		MOV.L #_gMoneyIn, R14
+000005B3 F8E400                  		MOV.B #00H, [R14]
+000005B6 6702                    		RTSD #08H
+000005B8                         L171:	; bb608
+000005B8 FBE2rrrrrrrr            		MOV.L #_gCoin5, R14
+000005BE 58EE                    		MOVU.B [R14], R14
+000005C0 610E                    		CMP #00H, R14
+000005C2 2Brr                    		BLE L173
+000005C4                         L172:	; bb613
+000005C4 F80601                  		MOV.L #00000001H, [R0]
+000005C7 08                   S  		BRA L174
+000005C8                         L173:	; bb614
+000005C8 F80600                  		MOV.L #00000000H, [R0]
+000005CB                         L174:	; bb615
+000005CB EC0E                    		MOV.L [R0], R14
+000005CD 610E                    		CMP #00H, R14
+000005CF 20rr                    		BEQ L177
+000005D1                         L175:	; bb619
+000005D1 FBE2rrrrrrrr            		MOV.L #_gMoneyIn, R14
+000005D7 58EE                    		MOVU.B [R14], R14
+000005D9 61AE                    		CMP #0AH, R14
+000005DB 2Arr                    		BGT L177
+000005DD                         L176:	; bb624
+000005DD F80601                  		MOV.L #00000001H, [R0]
+000005E0 08                   S  		BRA L178
+000005E1                         L177:	; bb625
+000005E1 F80600                  		MOV.L #00000000H, [R0]
+000005E4                         L178:	; bb626
+000005E4 EC0E                    		MOV.L [R0], R14
+000005E6 610E                    		CMP #00H, R14
+000005E8 20rr                    		BEQ L181
+000005EA                         L179:	; bb630
+000005EA FBE2rrrrrrrr            		MOV.L #__gMainStatus, R14
+000005F0 58EE                    		MOVU.B [R14], R14
+000005F2 683E                    		SHLR #03H, R14
+000005F4 7C0E                    		BTST #00H, R14
+000005F6 18                   S  		BNE L181
+000005F7                         L180:	; bb637
+000005F7 F80601                  		MOV.L #00000001H, [R0]
+000005FA 08                   S  		BRA L182
+000005FB                         L181:	; bb638
+000005FB F80600                  		MOV.L #00000000H, [R0]
+000005FE                         L182:	; bb639
+000005FE EC0E                    		MOV.L [R0], R14
+00000600 610E                    		CMP #00H, R14
+00000602 21rr                    		BNE L167
+00000604 38rrrr               W  		BRA L286
+00000607                         L183:	; bb646
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",231
+00000607 685E                    		SHLR #05H, R14
+00000609 641E                    		AND #01H, R14
+0000060B 611E                    		CMP #01H, R14
+0000060D FBE2rrrrrrrr            		MOV.L #__gInputSWStatus, R14
+00000613 58EE                    		MOVU.B [R14], R14
+00000615 3Brrrr               W  		BNE L206
+00000618                         L184:	; bb647
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",233
+00000618 762EDF00                		AND #0DFH, R14
+0000061C FBF2rrrrrrrr            		MOV.L #__gInputSWStatus, R15
+00000622 C3FE                    		MOV.B R14, [R15]
+00000624                         L185:	; bb647.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",236
+00000624 FBE2rrrrrrrr            		MOV.L #_gMoneyRtn, R14
+0000062A 58EE                    		MOVU.B [R14], R14
+0000062C 610E                    		CMP #00H, R14
+0000062E 21rr                    		BNE L187
+00000630                         L186:	; bb652
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",238
+00000630 FBE2rrrrrrrr            		MOV.L #_gTmReturn, R14
+00000636 F8E9E803                		MOV.W #03E8H, [R14]
+0000063A 08                   S  		BRA L188
+0000063B                         L187:	; bb653
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",242
+0000063B FBE2rrrrrrrr            		MOV.L #_gTmReturn, R14
+00000641 F8E500                  		MOV.W #0000H, [R14]
+00000644                         L188:	; bb660
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",246
+00000644 FBE2rrrrrrrr            		MOV.L #_gItemCtrl, R14
+0000064A ECEE                    		MOV.L [R14], R14
+0000064C 610E                    		CMP #00H, R14
+0000064E 20rr                    		BEQ L194
+00000650 2Err                 B  		BRA L196
+00000652                         L189:	; bb661
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",248
+00000652 FBE2rrrrrrrr            		MOV.L #__gMainStatus, R14
+00000658 F0E5                    		BSET #05H, [R14].B
+0000065A                         L190:	; bb661.split
+0000065A FBEE2BC008              		MOV.L #0008C02BH, R14
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",250
+0000065F F0EC                    		BCLR #04H, [R14].B
+00000661                         L191:	; bb661.split22
+00000661 FBEE2AC008              		MOV.L #0008C02AH, R14
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",251
+00000666 F0E7                    		BSET #07H, [R14].B
+00000668                         L192:	; bb661.split23
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",253
+00000668 FBE2rrrrrrrr            		MOV.L #_gItemOut, R14
+0000066E FBF2rrrrrrrr            		MOV.L #_gCount1, R15
+00000674 C0FE                    		MOV.B [R15], [R14]
+00000676                         L193:	; bb661.split24
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",254
+00000676 FBE2rrrrrrrr            		MOV.L #_gItemCtrl, R14
+0000067C FBF2rrrrrrrr            		MOV.L #_pItemCtrl0, R15
+00000682 E3EF                    		MOV.L R15, [R14]
+00000684 6702                    		RTSD #08H
+00000686                         L194:	; bb675
+00000686 FBE2rrrrrrrr            		MOV.L #__gInput, R14
+0000068C 59EE01                  		MOVU.B 01H[R14], R14
+0000068F 683E                    		SHLR #03H, R14
+00000691 7C0E                    		BTST #00H, R14
+00000693 18                   S  		BNE L196
+00000694                         L195:	; bb682
+00000694 F80601                  		MOV.L #00000001H, [R0]
+00000697 08                   S  		BRA L197
+00000698                         L196:	; bb683
+00000698 F80600                  		MOV.L #00000000H, [R0]
+0000069B                         L197:	; bb684
+0000069B EC0E                    		MOV.L [R0], R14
+0000069D 610E                    		CMP #00H, R14
+0000069F 20rr                    		BEQ L200
+000006A1                         L198:	; bb688
+000006A1 FBE2rrrrrrrr            		MOV.L #_gMoneyIn, R14
+000006A7 58EE                    		MOVU.B [R14], R14
+000006A9 FBF2rrrrrrrr            		MOV.L #_gPrice1, R15
+000006AF 44FE                    		CMP [R15].UB, R14
+000006B1 29rr                    		BLT L200
+000006B3                         L199:	; bb695
+000006B3 F80601                  		MOV.L #00000001H, [R0]
+000006B6 08                   S  		BRA L201
+000006B7                         L200:	; bb696
+000006B7 F80600                  		MOV.L #00000000H, [R0]
+000006BA                         L201:	; bb697
+000006BA EC0E                    		MOV.L [R0], R14
+000006BC 610E                    		CMP #00H, R14
+000006BE 20rr                    		BEQ L204
+000006C0                         L202:	; bb701
+000006C0 FBE2rrrrrrrr            		MOV.L #__gErrStatus, R14
+000006C6 59EE01                  		MOVU.B 01H[R14], R14
+000006C9 684E                    		SHLR #04H, R14
+000006CB 7C0E                    		BTST #00H, R14
+000006CD 18                   S  		BNE L204
+000006CE                         L203:	; bb708
+000006CE F80601                  		MOV.L #00000001H, [R0]
+000006D1 08                   S  		BRA L205
+000006D2                         L204:	; bb709
+000006D2 F80600                  		MOV.L #00000000H, [R0]
+000006D5                         L205:	; bb710
+000006D5 EC0E                    		MOV.L [R0], R14
+000006D7 610E                    		CMP #00H, R14
+000006D9 3Brrrr               W  		BNE L189
+000006DC 38rrrr               W  		BRA L286
+000006DF                         L206:	; bb717
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",258
+000006DF 686E                    		SHLR #06H, R14
+000006E1 641E                    		AND #01H, R14
+000006E3 611E                    		CMP #01H, R14
+000006E5 FBE2rrrrrrrr            		MOV.L #__gInputSWStatus, R14
+000006EB 58EE                    		MOVU.B [R14], R14
+000006ED 3Brrrr               W  		BNE L229
+000006F0                         L207:	; bb718
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",260
+000006F0 762EBF00                		AND #0BFH, R14
+000006F4 FBF2rrrrrrrr            		MOV.L #__gInputSWStatus, R15
+000006FA C3FE                    		MOV.B R14, [R15]
+000006FC                         L208:	; bb718.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",263
+000006FC FBE2rrrrrrrr            		MOV.L #_gMoneyRtn, R14
+00000702 58EE                    		MOVU.B [R14], R14
+00000704 610E                    		CMP #00H, R14
+00000706 21rr                    		BNE L210
+00000708                         L209:	; bb723
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",265
+00000708 FBE2rrrrrrrr            		MOV.L #_gTmReturn, R14
+0000070E F8E9E803                		MOV.W #03E8H, [R14]
+00000712 08                   S  		BRA L211
+00000713                         L210:	; bb724
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",269
+00000713 FBE2rrrrrrrr            		MOV.L #_gTmReturn, R14
+00000719 F8E500                  		MOV.W #0000H, [R14]
+0000071C                         L211:	; bb731
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",273
+0000071C FBE2rrrrrrrr            		MOV.L #_gItemCtrl, R14
+00000722 ECEE                    		MOV.L [R14], R14
+00000724 610E                    		CMP #00H, R14
+00000726 20rr                    		BEQ L217
+00000728 2Err                 B  		BRA L219
+0000072A                         L212:	; bb732
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",275
+0000072A FBE2rrrrrrrr            		MOV.L #__gMainStatus, R14
+00000730 F0E5                    		BSET #05H, [R14].B
+00000732                         L213:	; bb732.split
+00000732 FBEE2BC008              		MOV.L #0008C02BH, R14
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",277
+00000737 F0E4                    		BSET #04H, [R14].B
+00000739                         L214:	; bb732.split25
+00000739 FBEE2AC008              		MOV.L #0008C02AH, R14
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",278
+0000073E F0EF                    		BCLR #07H, [R14].B
+00000740                         L215:	; bb732.split26
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",280
+00000740 FBE2rrrrrrrr            		MOV.L #_gItemOut, R14
+00000746 FBF2rrrrrrrr            		MOV.L #_gCount2, R15
+0000074C C0FE                    		MOV.B [R15], [R14]
+0000074E                         L216:	; bb732.split27
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",281
+0000074E FBE2rrrrrrrr            		MOV.L #_gItemCtrl, R14
+00000754 FBF2rrrrrrrr            		MOV.L #_pItemCtrl0, R15
+0000075A E3EF                    		MOV.L R15, [R14]
+0000075C 6702                    		RTSD #08H
+0000075E                         L217:	; bb746
+0000075E FBE2rrrrrrrr            		MOV.L #__gInput, R14
+00000764 59EE01                  		MOVU.B 01H[R14], R14
+00000767 684E                    		SHLR #04H, R14
+00000769 7C0E                    		BTST #00H, R14
+0000076B 18                   S  		BNE L219
+0000076C                         L218:	; bb753
+0000076C F80601                  		MOV.L #00000001H, [R0]
+0000076F 08                   S  		BRA L220
+00000770                         L219:	; bb754
+00000770 F80600                  		MOV.L #00000000H, [R0]
+00000773                         L220:	; bb755
+00000773 EC0E                    		MOV.L [R0], R14
+00000775 610E                    		CMP #00H, R14
+00000777 20rr                    		BEQ L223
+00000779                         L221:	; bb759
+00000779 FBE2rrrrrrrr            		MOV.L #_gMoneyIn, R14
+0000077F 58EE                    		MOVU.B [R14], R14
+00000781 FBF2rrrrrrrr            		MOV.L #_gPrice2, R15
+00000787 44FE                    		CMP [R15].UB, R14
+00000789 29rr                    		BLT L223
+0000078B                         L222:	; bb766
+0000078B F80601                  		MOV.L #00000001H, [R0]
+0000078E 08                   S  		BRA L224
+0000078F                         L223:	; bb767
+0000078F F80600                  		MOV.L #00000000H, [R0]
+00000792                         L224:	; bb768
+00000792 EC0E                    		MOV.L [R0], R14
+00000794 610E                    		CMP #00H, R14
+00000796 20rr                    		BEQ L227
+00000798                         L225:	; bb772
+00000798 FBE2rrrrrrrr            		MOV.L #__gErrStatus, R14
+0000079E 59EE01                  		MOVU.B 01H[R14], R14
+000007A1 684E                    		SHLR #04H, R14
+000007A3 7C0E                    		BTST #00H, R14
+000007A5 18                   S  		BNE L227
+000007A6                         L226:	; bb779
+000007A6 F80601                  		MOV.L #00000001H, [R0]
+000007A9 08                   S  		BRA L228
+000007AA                         L227:	; bb780
+000007AA F80600                  		MOV.L #00000000H, [R0]
+000007AD                         L228:	; bb781
+000007AD EC0E                    		MOV.L [R0], R14
+000007AF 610E                    		CMP #00H, R14
+000007B1 3Brrrr               W  		BNE L212
+000007B4 38rrrr               W  		BRA L286
+000007B7                         L229:	; bb788
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",285
+000007B7 762E8000                		AND #80H, R14
+000007BB 687E                    		SHLR #07H, R14
+000007BD 611E                    		CMP #01H, R14
+000007BF 3Arrrr               W  		BEQ L240
+000007C2 2Err                 B  		BRA L239
+000007C4                         L230:	; bb789
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",287
+000007C4 FBE2rrrrrrrr            		MOV.L #__gInputSWStatus, R14
+000007CA F0EF                    		BCLR #07H, [R14].B
+000007CC                         L231:	; bb789.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",289
+000007CC FBE2rrrrrrrr            		MOV.L #__gMainStatus, R14
+000007D2 F0E6                    		BSET #06H, [R14].B
+000007D4                         L232:	; bb789.split28
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",292
+000007D4 FBE2rrrrrrrr            		MOV.L #__gMainStatus, R14
+000007DA 58EE                    		MOVU.B [R14], R14
+000007DC 682E                    		SHLR #02H, R14
+000007DE 641E                    		AND #01H, R14
+000007E0 611E                    		CMP #01H, R14
+000007E2 FBE2rrrrrrrr            		MOV.L #_gMoneyIn, R14
+000007E8 58EE                    		MOVU.B [R14], R14
+000007EA 21rr                    		BNE L235
+000007EC                         L233:	; bb797
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",294
+000007EC 5BEE                    		MOVU.B R14, R14
+000007EE 60AE                    		SUB #0AH, R14
+000007F0 FBF2rrrrrrrr            		MOV.L #_gCoinOut, R15
+000007F6 D3FE                    		MOV.W R14, [R15]
+000007F8                         L234:	; bb797.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",295
+000007F8 FBE2rrrrrrrr            		MOV.L #_gMoneyIn, R14
+000007FE 58EF                    		MOVU.B [R14], R15
+00000800 60AF                    		SUB #0AH, R15
+00000802 C3EF                    		MOV.B R15, [R14]
+00000804 2Err                 B  		BRA L237
+00000806                         L235:	; bb806
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",299
+00000806 5BEE                    		MOVU.B R14, R14
+00000808 FBF2rrrrrrrr            		MOV.L #_gCoinOut, R15
+0000080E D3FE                    		MOV.W R14, [R15]
+00000810                         L236:	; bb806.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",300
+00000810 FBE2rrrrrrrr            		MOV.L #_gMoneyIn, R14
+00000816 F8E400                  		MOV.B #00H, [R14]
+00000819                         L237:	; bb817
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",304
+00000819 FBE2rrrrrrrr            		MOV.L #_gCoinOut, R14
+0000081F 5CEE                    		MOVU.W [R14], R14
+00000821 610E                    		CMP #00H, R14
+00000823 2Arr                  * 		BLE L286
+         38rrrr                  
+00000828                         L238:	; bb818
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",306
+00000828 FBE2rrrrrrrr            		MOV.L #_gHopperCtrl, R14
+0000082E FBF2rrrrrrrr            		MOV.L #_pHopperCtrl0, R15
+00000834 E3EF                    		MOV.L R15, [R14]
+00000836 6702                    		RTSD #08H
+00000838                         L239:	; bb830
+00000838 FBE2rrrrrrrr            		MOV.L #_gTmReturn, R14
+0000083E 5CEE                    		MOVU.W [R14], R14
+00000840 610E                    		CMP #00H, R14
+00000842 18                   S  		BNE L241
+00000843                         L240:	; bb835
+00000843 F80601                  		MOV.L #00000001H, [R0]
+00000846 08                   S  		BRA L242
+00000847                         L241:	; bb836
+00000847 F80600                  		MOV.L #00000000H, [R0]
+0000084A                         L242:	; bb837
+0000084A EC01                    		MOV.L [R0], R1
+0000084C 6101                    		CMP #00H, R1
+0000084E 3Brrrr               W  		BNE L230
+00000851 38rrrr               W  		BRA L286
+00000854                         L243:	; bb873
+00000854 FBE2rrrrrrrr            		MOV.L #_gMoneyIn, R14
+0000085A 58EE                    		MOVU.B [R14], R14
+0000085C 619E                    		CMP #09H, R14
+0000085E 2Arr                    		BGT L245
+00000860                         L244:	; bb878
+00000860 F80601                  		MOV.L #00000001H, [R0]
+00000863 08                   S  		BRA L246
+00000864                         L245:	; bb879
+00000864 F80600                  		MOV.L #00000000H, [R0]
+00000867                         L246:	; bb880
+00000867 EC01                    		MOV.L [R0], R1
+00000869 6101                    		CMP #00H, R1
+0000086B 20rr                    		BEQ L249
+0000086D                         L247:	; bb884
+0000086D FBE2rrrrrrrr            		MOV.L #__gMainStatus, R14
+00000873 58EE                    		MOVU.B [R14], R14
+00000875 682E                    		SHLR #02H, R14
+00000877 641E                    		AND #01H, R14
+00000879 611E                    		CMP #01H, R14
+0000087B 18                   S  		BNE L249
+0000087C                         L248:	; bb891
+0000087C F80601                  		MOV.L #00000001H, [R0]
+0000087F 08                   S  		BRA L250
+00000880                         L249:	; bb892
+00000880 F80600                  		MOV.L #00000000H, [R0]
+00000883                         L250:	; bb893
+00000883 EC01                    		MOV.L [R0], R1
+00000885 6101                    		CMP #00H, R1
+00000887 3Brrrr               W  		BNE L158
+0000088A 38rrrr               W  		BRA L164
+0000088D                         L251:	; bb905
+0000088D FBE2rrrrrrrr            		MOV.L #__gMainStatus, R14
+00000893 58EE                    		MOVU.B [R14], R14
+00000895 685E                    		SHLR #05H, R14
+00000897 7C0E                    		BTST #00H, R14
+00000899 18                   S  		BNE L253
+0000089A                         L252:	; bb912
+0000089A F80601                  		MOV.L #00000001H, [R0]
+0000089D 08                   S  		BRA L254
+0000089E                         L253:	; bb913
+0000089E F80600                  		MOV.L #00000000H, [R0]
+000008A1                         L254:	; bb914
+000008A1 EC01                    		MOV.L [R0], R1
+000008A3 6101                    		CMP #00H, R1
+000008A5 20rr                    		BEQ L257
+000008A7                         L255:	; bb918
+000008A7 FBE2rrrrrrrr            		MOV.L #__gMainStatus, R14
+000008AD 58EE                    		MOVU.B [R14], R14
+000008AF 686E                    		SHLR #06H, R14
+000008B1 7C0E                    		BTST #00H, R14
+000008B3 18                   S  		BNE L257
+000008B4                         L256:	; bb925
+000008B4 F80601                  		MOV.L #00000001H, [R0]
+000008B7 08                   S  		BRA L258
+000008B8                         L257:	; bb926
+000008B8 F80600                  		MOV.L #00000000H, [R0]
+000008BB                         L258:	; bb927
+000008BB EC01                    		MOV.L [R0], R1
+000008BD 6101                    		CMP #00H, R1
+000008BF 20rr                    		BEQ L261
+000008C1                         L259:	; bb931
+000008C1 FBE2rrrrrrrr            		MOV.L #_gBillState1, R14
+000008C7 754FE0                  		MOV.L #000000E0H, R15
+000008CA FC30EF                  		TST [R14].UB, R15
+000008CD 18                   S  		BNE L261
+000008CE                         L260:	; bb937
+000008CE F80601                  		MOV.L #00000001H, [R0]
+000008D1 08                   S  		BRA L262
+000008D2                         L261:	; bb938
+000008D2 F80600                  		MOV.L #00000000H, [R0]
+000008D5                         L262:	; bb939
+000008D5 EC01                    		MOV.L [R0], R1
+000008D7 6101                    		CMP #00H, R1
+000008D9 3Brrrr               W  		BNE L157
+000008DC 38rrrr               W  		BRA L286
+000008DF                         L263:	; bb945
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",315
+000008DF FBE2rrrrrrrr            		MOV.L #_gBill, R14
+000008E5 F8E400                  		MOV.B #00H, [R14]
+000008E8                         L264:	; bb945.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",316
+000008E8 FBE2rrrrrrrr            		MOV.L #_gCoin5, R14
+000008EE F8E400                  		MOV.B #00H, [R14]
+000008F1                         L265:	; bb945.split29
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",317
+000008F1 FBE2rrrrrrrr            		MOV.L #_gCoin1, R14
+000008F7 F8E400                  		MOV.B #00H, [R14]
+000008FA                         L266:	; bb945.split30
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",319
+000008FA FBE2rrrrrrrr            		MOV.L #__gMainStatus, R14
+00000900 F0EB                    		BCLR #03H, [R14].B
+00000902                         L267:	; bb945.split31
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",322
+00000902 FBE2rrrrrrrr            		MOV.L #__gMainStatus, R14
+00000908 58EE                    		MOVU.B [R14], R14
+0000090A 684E                    		SHLR #04H, R14
+0000090C 7C0E                    		BTST #00H, R14
+0000090E 20rr                    		BEQ L274
+00000910 2Err                 B  		BRA L276
+00000912                         L268:	; bb950
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",324
+00000912 FBE2rrrrrrrr            		MOV.L #__gMainStatus, R14
+00000918 F0EA                    		BCLR #02H, [R14].B
+0000091A                         L269:	; bb950.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",326
+0000091A FBE2rrrrrrrr            		MOV.L #__gBillReq, R14
+00000920 F0E0                    		BSET #00H, [R14].B
+00000922                         L270:	; bb950.split32
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",328
+00000922 FBE2rrrrrrrr            		MOV.L #_gBill1000Counter, R14
+00000928 DCEF                    		MOV.W [R14], R15
+0000092A 621F                    		ADD #01H, R15
+0000092C D3EF                    		MOV.W R15, [R14]
+0000092E                         L271:	; bb950.split33
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",330
+0000092E FBE2rrrrrrrr            		MOV.L #_gBill1000Counter, R14
+00000934 5CEE                    		MOVU.W [R14], R14
+00000936 760E1027                		CMP #2710H, R14
+0000093A 29rr                    		BLT L273
+0000093C                         L272:	; bb960
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",332
+0000093C FBE2rrrrrrrr            		MOV.L #_gBill1000Counter, R14
+00000942 5CEF                    		MOVU.W [R14], R15
+00000944 72FFF0D8                		ADD #0FFFFD8F0H, R15
+00000948 D3EF                    		MOV.W R15, [R14]
+0000094A                         L273:	; bb970
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",334
+0000094A FBE2rrrrrrrr            		MOV.L #__gEepromWriteReq, R14
+00000950 F1E001                  		BSET #00H, 01H[R14].B
+00000953 6702                    		RTSD #08H
+00000955                         L274:	; bb980
+00000955 FBE2rrrrrrrr            		MOV.L #__gMainStatus, R14
+0000095B 58EE                    		MOVU.B [R14], R14
+0000095D 685E                    		SHLR #05H, R14
+0000095F 7C0E                    		BTST #00H, R14
+00000961 18                   S  		BNE L276
+00000962                         L275:	; bb987
+00000962 F80601                  		MOV.L #00000001H, [R0]
+00000965 08                   S  		BRA L277
+00000966                         L276:	; bb988
+00000966 F80600                  		MOV.L #00000000H, [R0]
+00000969                         L277:	; bb989
+00000969 EC01                    		MOV.L [R0], R1
+0000096B 6101                    		CMP #00H, R1
+0000096D 20rr                    		BEQ L280
+0000096F                         L278:	; bb993
+0000096F FBE2rrrrrrrr            		MOV.L #__gMainStatus, R14
+00000975 58EE                    		MOVU.B [R14], R14
+00000977 686E                    		SHLR #06H, R14
+00000979 7C0E                    		BTST #00H, R14
+0000097B 18                   S  		BNE L280
+0000097C                         L279:	; bb1000
+0000097C F80601                  		MOV.L #00000001H, [R0]
+0000097F 08                   S  		BRA L281
+00000980                         L280:	; bb1001
+00000980 F80600                  		MOV.L #00000000H, [R0]
+00000983                         L281:	; bb1002
+00000983 EC01                    		MOV.L [R0], R1
+00000985 6101                    		CMP #00H, R1
+00000987 20rr                    		BEQ L284
+00000989                         L282:	; bb1006
+00000989 FBE2rrrrrrrr            		MOV.L #__gMainStatus, R14
+0000098F 58EE                    		MOVU.B [R14], R14
+00000991 682E                    		SHLR #02H, R14
+00000993 641E                    		AND #01H, R14
+00000995 611E                    		CMP #01H, R14
+00000997 18                   S  		BNE L284
+00000998                         L283:	; bb1013
+00000998 F80601                  		MOV.L #00000001H, [R0]
+0000099B 08                   S  		BRA L285
+0000099C                         L284:	; bb1014
+0000099C F80600                  		MOV.L #00000000H, [R0]
+0000099F                         L285:	; bb1015
+0000099F EC01                    		MOV.L [R0], R1
+000009A1 6101                    		CMP #00H, R1
+000009A3 3Brrrr               W  		BNE L268
+000009A6                         L286:	; return
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\action.c",338
+000009A6 6702                    		RTSD #08H
+                                 		.END
+
+Information List
+
+TOTAL ERROR(S)    00000
+TOTAL WARNING(S)  00000
+TOTAL LINE(S)     01327   LINES
+
+Section List
+
+Attr         Size               Name
+CODE     0000002472(000009A8H)  P
+
+Cpu Type
+
+-ISA=RXV2 -NOFPU
+
+Command Parameter
+
+-subcommand=C:\Users\user\AppData\Local\Temp\$ccrx\$ccrx\action.src.cmd
+    -nologo
+    -isa=rxv2
+    -nofpu
+    -define=__RXV2=1
+    -fint_register=0
+    -debug
+    -endian=little
+-listfile=C:\work\program\GEX32\GEX32_A1.03\DefaultBuild\action.lst
+-output=C:\work\program\GEX32\GEX32_A1.03\DefaultBuild\action.obj

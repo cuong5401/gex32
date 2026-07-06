@@ -1,0 +1,90 @@
+* RX FAMILY ASSEMBLER V2.03.00.01 [24 Oct 2014] *  SOURCE LIST  Wed Aug 31 16:26:01 2016
+
+LOC.     OBJ.              0XMDA SOURCE STATEMENT
+
+                                 ;RX Family C/C++ Compiler (V2.03.00.03 [04 Dec 2014])  31-Aug-2016 16:26:01
+                                 
+                                 ;*** CPU TYPE ***
+                                 
+                                 ;-ISA=RXV2
+                                 
+                                 ;*** COMMAND PARAMETER ***
+                                 
+                                 ;-output=src=resetprg.src
+                                 ;-isa=rxv2
+                                 ;-nofpu
+                                 ;-lang=c
+                                 ;-include=.
+                                 ;-obj_path=DefaultBuild
+                                 ;-debug
+                                 ;-listfile=DefaultBuild
+                                 ;-optimize=0
+                                 ;-nologo
+                                 ;resetprg.c
+                                 
+                                 		.glb	_PowerON_Reset_PC
+                                 		.glb	__INITSCT
+                                 		.glb	_main
+                                 		.SECTION	PResetPRG,CODE
+00000000                         _PowerON_Reset_PC:
+                                 		.STACK	_PowerON_Reset_PC=4
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\resetprg.c",72
+00000000 FD7302rrrrrrrr          		MVTC #(TOPOF SU + SIZEOF SU), USP
+00000007 FD730Arrrrrrrr          		MVTC #(TOPOF SI + SIZEOF SI), ISP
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\resetprg.c",74
+0000000E FBE2rrrrrrrr            		MOV.L #TOPOF C$VECT, R14
+00000014 FD68EC                  		MVTC R14, INTB
+00000017                         L11:	; entry.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\resetprg.c",76
+00000017 05rrrrrr             A  		BSR __INITSCT
+0000001B                         L12:	; entry.split1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\resetprg.c",85
+0000001B 03                      		NOP
+0000001C                         L13:	; entry.split2
+0000001C FBEE000001              		MOV.L #00010000H, R14
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\resetprg.c",89
+00000021 FD68E0                  		MVTC R14, PSW
+00000024                         L14:	; entry.split3
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\resetprg.c",92
+00000024 05rrrrrr             A  		BSR _main
+00000028                         L15:	; entry.split4
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\resetprg.c",98
+00000028 00                      		BRK
+00000029 02                      		RTS
+                                 		.SECTION	SI,DATA,ALIGN=4
+00000000(00000300H)              		.blkb	768
+                                 		.SECTION	SU,DATA,ALIGN=4
+00000000(00000100H)              		.blkb	256
+                                 		.SECTION	C$VECT,DATA
+                                 		.END
+
+Information List
+
+TOTAL ERROR(S)    00000
+TOTAL WARNING(S)  00000
+TOTAL LINE(S)     00055   LINES
+
+Section List
+
+Attr         Size               Name
+CODE     0000000042(0000002AH)  PResetPRG
+DATA     0000000256(00000100H)  SU
+DATA     0000000768(00000300H)  SI
+DATA     0000000000(00000000H)  C$VECT
+
+Cpu Type
+
+-ISA=RXV2 -NOFPU
+
+Command Parameter
+
+-subcommand=C:\Users\user\AppData\Local\Temp\$ccrx\$ccrx\resetprg.src.cmd
+    -nologo
+    -isa=rxv2
+    -nofpu
+    -define=__RXV2=1
+    -fint_register=0
+    -debug
+    -endian=little
+-listfile=C:\work\program\GEX32\GEX32_A1.03\DefaultBuild\resetprg.lst
+-output=C:\work\program\GEX32\GEX32_A1.03\DefaultBuild\resetprg.obj

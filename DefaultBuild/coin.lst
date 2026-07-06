@@ -1,0 +1,294 @@
+* RX FAMILY ASSEMBLER V2.03.00.01 [24 Oct 2014] *  SOURCE LIST  Wed Aug 31 16:26:03 2016
+
+LOC.     OBJ.              0XMDA SOURCE STATEMENT
+
+                                 ;RX Family C/C++ Compiler (V2.03.00.03 [04 Dec 2014])  31-Aug-2016 16:26:03
+                                 
+                                 ;*** CPU TYPE ***
+                                 
+                                 ;-ISA=RXV2
+                                 
+                                 ;*** COMMAND PARAMETER ***
+                                 
+                                 ;-output=src=coin.src
+                                 ;-isa=rxv2
+                                 ;-nofpu
+                                 ;-lang=c
+                                 ;-include=.
+                                 ;-obj_path=DefaultBuild
+                                 ;-debug
+                                 ;-listfile=DefaultBuild
+                                 ;-optimize=0
+                                 ;-nologo
+                                 ;coin.c
+                                 
+                                 		.glb	_gTmMoneyRun
+                                 		.glb	__gInput
+                                 		.glb	__gErrStatus
+                                 		.glb	_gMode
+                                 		.glb	_gMoneyDisp
+                                 		.glb	__gCoinStatus
+                                 		.glb	_mCoin
+                                 		.SECTION	P,CODE
+00000000                         _mCoin:
+                                 		.STACK	_mCoin=4
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\coin.c",17
+00000000 FB12rrrrrrrr            		MOV.L #__gInput, R1
+00000006 B019                    		MOVU.B 01H[R1], R1
+00000008 6411                    		AND #01H, R1
+0000000A 6111                    		CMP #01H, R1
+0000000C FBE2rrrrrrrr            		MOV.L #__gErrStatus, R14
+00000012 58EE                    		MOVU.B [R14], R14
+00000014 7A4E                    		BCLR #04H, R14
+00000016 21rr                    		BNE L12
+00000018                         L11:	; bb1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\coin.c",19
+00000018 784E                    		BSET #04H, R14
+0000001A FBF2rrrrrrrr            		MOV.L #__gErrStatus, R15
+00000020 C3FE                    		MOV.B R14, [R15]
+00000022 08                   S  		BRA L13
+00000023                         L12:	; bb4
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\coin.c",23
+00000023 FBF2rrrrrrrr            		MOV.L #__gErrStatus, R15
+00000029 C3FE                    		MOV.B R14, [R15]
+0000002B                         L13:	; bb15
+0000002B 754E80                  		MOV.L #00000080H, R14
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\coin.c",27
+0000002E FBF2rrrrrrrr            		MOV.L #__gInput, R15
+00000034 50FE                    		AND [R15].UB, R14
+00000036 687E                    		SHLR #07H, R14
+00000038 611E                    		CMP #01H, R14
+0000003A FB12rrrrrrrr            		MOV.L #__gErrStatus, R1
+00000040 B019                    		MOVU.B 01H[R1], R1
+00000042 7A01                    		BCLR #00H, R1
+00000044 21rr                    		BNE L15
+00000046                         L14:	; bb16
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\coin.c",29
+00000046 7801                    		BSET #00H, R1
+00000048 FB22rrrrrrrr            		MOV.L #__gErrStatus, R2
+0000004E 8029                    		MOV.B R1, 01H[R2]
+00000050 08                   S  		BRA L16
+00000051                         L15:	; bb20
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\coin.c",33
+00000051 FB22rrrrrrrr            		MOV.L #__gErrStatus, R2
+00000057 8029                    		MOV.B R1, 01H[R2]
+00000059                         L16:	; bb31
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\coin.c",37
+00000059 FBE2rrrrrrrr            		MOV.L #_gTmMoneyRun, R14
+0000005F 58EE                    		MOVU.B [R14], R14
+00000061 610E                    		CMP #00H, R14
+00000063 3Brrrr               W  		BNE L37
+00000066                         L17:	; bb33
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\coin.c",40
+00000066 FBE2rrrrrrrr            		MOV.L #__gInput, R14
+0000006C 58EE                    		MOVU.B [R14], R14
+0000006E 685E                    		SHLR #05H, R14
+00000070 641E                    		AND #01H, R14
+00000072 FBF2rrrrrrrr            		MOV.L #__gCoinStatus, R15
+00000078 58FF                    		MOVU.B [R15], R15
+0000007A 641F                    		AND #01H, R15
+0000007C 611F                    		CMP #01H, R15
+0000007E 21rr                    		BNE L22
+00000080                         L18:	; bb35
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\coin.c",45
+00000080 611E                    		CMP #01H, R14
+00000082 21rr                    		BNE L27
+00000084                         L19:	; bb36
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\coin.c",48
+00000084 FBE2rrrrrrrr            		MOV.L #__gCoinStatus, R14
+0000008A F0E8                    		BCLR #00H, [R14].B
+0000008C                         L20:	; bb36.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\coin.c",51
+0000008C FBE2rrrrrrrr            		MOV.L #__gErrStatus, R14
+00000092 FBFA9001                		MOV.L #00000190H, R15
+00000096 06E00CEF                		TST [R14].UW, R15
+0000009A 21rr                    		BNE L27
+0000009C                         L21:	; bb41
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\coin.c",53
+0000009C FBE2rrrrrrrr            		MOV.L #__gCoinStatus, R14
+000000A2 F0E2                    		BSET #02H, [R14].B
+000000A4 2Err                 B  		BRA L27
+000000A6                         L22:	; bb61
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\coin.c",62
+000000A6 610E                    		CMP #00H, R14
+000000A8 21rr                    		BNE L27
+000000AA                         L23:	; bb62
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\coin.c",65
+000000AA FBE2rrrrrrrr            		MOV.L #__gCoinStatus, R14
+000000B0 F0E0                    		BSET #00H, [R14].B
+000000B2                         L24:	; bb62.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\coin.c",68
+000000B2 FBE2rrrrrrrr            		MOV.L #__gCoinStatus, R14
+000000B8 58EE                    		MOVU.B [R14], R14
+000000BA 682E                    		SHLR #02H, R14
+000000BC 641E                    		AND #01H, R14
+000000BE 611E                    		CMP #01H, R14
+000000C0 21rr                    		BNE L27
+000000C2                         L25:	; bb67
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\coin.c",70
+000000C2 FBE2rrrrrrrr            		MOV.L #__gCoinStatus, R14
+000000C8 F0EA                    		BCLR #02H, [R14].B
+000000CA                         L26:	; bb67.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\coin.c",71
+000000CA FBE2rrrrrrrr            		MOV.L #__gCoinStatus, R14
+000000D0 F0E4                    		BSET #04H, [R14].B
+000000D2                         L27:	; bb98
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\coin.c",77
+000000D2 FBE2rrrrrrrr            		MOV.L #__gInput, R14
+000000D8 58EE                    		MOVU.B [R14], R14
+000000DA 686E                    		SHLR #06H, R14
+000000DC 641E                    		AND #01H, R14
+000000DE FBF2rrrrrrrr            		MOV.L #__gCoinStatus, R15
+000000E4 58FF                    		MOVU.B [R15], R15
+000000E6 681F                    		SHLR #01H, R15
+000000E8 641F                    		AND #01H, R15
+000000EA 611F                    		CMP #01H, R15
+000000EC 21rr                    		BNE L32
+000000EE                         L28:	; bb100
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\coin.c",82
+000000EE 611E                    		CMP #01H, R14
+000000F0 21rr                    		BNE L37
+000000F2                         L29:	; bb101
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\coin.c",85
+000000F2 FBE2rrrrrrrr            		MOV.L #__gCoinStatus, R14
+000000F8 F0E9                    		BCLR #01H, [R14].B
+000000FA                         L30:	; bb101.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\coin.c",88
+000000FA FBE2rrrrrrrr            		MOV.L #__gErrStatus, R14
+00000100 FBFA9001                		MOV.L #00000190H, R15
+00000104 06E00CEF                		TST [R14].UW, R15
+00000108 21rr                    		BNE L37
+0000010A                         L31:	; bb106
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\coin.c",90
+0000010A FBE2rrrrrrrr            		MOV.L #__gCoinStatus, R14
+00000110 F0E3                    		BSET #03H, [R14].B
+00000112 2Err                 B  		BRA L37
+00000114                         L32:	; bb126
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\coin.c",99
+00000114 610E                    		CMP #00H, R14
+00000116 21rr                    		BNE L37
+00000118                         L33:	; bb127
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\coin.c",102
+00000118 FBE2rrrrrrrr            		MOV.L #__gCoinStatus, R14
+0000011E F0E1                    		BSET #01H, [R14].B
+00000120                         L34:	; bb127.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\coin.c",105
+00000120 FBE2rrrrrrrr            		MOV.L #__gCoinStatus, R14
+00000126 58EE                    		MOVU.B [R14], R14
+00000128 683E                    		SHLR #03H, R14
+0000012A 641E                    		AND #01H, R14
+0000012C 611E                    		CMP #01H, R14
+0000012E 21rr                    		BNE L37
+00000130                         L35:	; bb132
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\coin.c",107
+00000130 FBE2rrrrrrrr            		MOV.L #__gCoinStatus, R14
+00000136 F0EB                    		BCLR #03H, [R14].B
+00000138                         L36:	; bb132.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\coin.c",108
+00000138 FBE2rrrrrrrr            		MOV.L #__gCoinStatus, R14
+0000013E F0E5                    		BSET #05H, [R14].B
+00000140                         L37:	; bb169
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\coin.c",115
+00000140 FBE2rrrrrrrr            		MOV.L #__gCoinStatus, R14
+00000146 58EE                    		MOVU.B [R14], R14
+00000148 684E                    		SHLR #04H, R14
+0000014A 641E                    		AND #01H, R14
+0000014C 611E                    		CMP #01H, R14
+0000014E 21rr                    		BNE L43
+00000150                         L38:	; bb171
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\coin.c",118
+00000150 FBE2rrrrrrrr            		MOV.L #_gMode, R14
+00000156 58EE                    		MOVU.B [R14], R14
+00000158 615E                    		CMP #05H, R14
+0000015A 21rr                    		BNE L43
+0000015C                         L39:	; bb172
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\coin.c",120
+0000015C FBE2rrrrrrrr            		MOV.L #__gCoinStatus, R14
+00000162 F0EC                    		BCLR #04H, [R14].B
+00000164                         L40:	; bb172.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\coin.c",122
+00000164 FBE2rrrrrrrr            		MOV.L #_gMoneyDisp, R14
+0000016A 5CEF                    		MOVU.W [R14], R15
+0000016C 71FF64                  		ADD #64H, R15
+0000016F D3EF                    		MOV.W R15, [R14]
+00000171                         L41:	; bb172.split1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\coin.c",123
+00000171 FBE2rrrrrrrr            		MOV.L #_gMoneyDisp, R14
+00000177 5CEE                    		MOVU.W [R14], R14
+00000179 760E1027                		CMP #2710H, R14
+0000017D 29rr                    		BLT L43
+0000017F                         L42:	; bb181
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\coin.c",125
+0000017F FBE2rrrrrrrr            		MOV.L #_gMoneyDisp, R14
+00000185 5CEF                    		MOVU.W [R14], R15
+00000187 72FFF0D8                		ADD #0FFFFD8F0H, R15
+0000018B D3EF                    		MOV.W R15, [R14]
+0000018D                         L43:	; bb206
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\coin.c",131
+0000018D FBE2rrrrrrrr            		MOV.L #__gCoinStatus, R14
+00000193 58EE                    		MOVU.B [R14], R14
+00000195 685E                    		SHLR #05H, R14
+00000197 641E                    		AND #01H, R14
+00000199 611E                    		CMP #01H, R14
+0000019B 21rr                    		BNE L49
+0000019D                         L44:	; bb208
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\coin.c",134
+0000019D FBE2rrrrrrrr            		MOV.L #_gMode, R14
+000001A3 58EE                    		MOVU.B [R14], R14
+000001A5 615E                    		CMP #05H, R14
+000001A7 21rr                    		BNE L49
+000001A9                         L45:	; bb209
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\coin.c",136
+000001A9 FBE2rrrrrrrr            		MOV.L #__gCoinStatus, R14
+000001AF F0ED                    		BCLR #05H, [R14].B
+000001B1                         L46:	; bb209.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\coin.c",138
+000001B1 FBE2rrrrrrrr            		MOV.L #_gMoneyDisp, R14
+000001B7 5CEF                    		MOVU.W [R14], R15
+000001B9 72FFF401                		ADD #01F4H, R15
+000001BD D3EF                    		MOV.W R15, [R14]
+000001BF                         L47:	; bb209.split2
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\coin.c",139
+000001BF FBE2rrrrrrrr            		MOV.L #_gMoneyDisp, R14
+000001C5 5CEE                    		MOVU.W [R14], R14
+000001C7 760E1027                		CMP #2710H, R14
+000001CB 29rr                    		BLT L49
+000001CD                         L48:	; bb218
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\coin.c",141
+000001CD FBE2rrrrrrrr            		MOV.L #_gMoneyDisp, R14
+000001D3 5CEF                    		MOVU.W [R14], R15
+000001D5 72FFF0D8                		ADD #0FFFFD8F0H, R15
+000001D9 D3EF                    		MOV.W R15, [R14]
+000001DB 02                      		RTS
+000001DC                         L49:	; return
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\coin.c",145
+000001DC 02                      		RTS
+                                 		.END
+
+Information List
+
+TOTAL ERROR(S)    00000
+TOTAL WARNING(S)  00000
+TOTAL LINE(S)     00262   LINES
+
+Section List
+
+Attr         Size               Name
+CODE     0000000477(000001DDH)  P
+
+Cpu Type
+
+-ISA=RXV2 -NOFPU
+
+Command Parameter
+
+-subcommand=C:\Users\user\AppData\Local\Temp\$ccrx\$ccrx\coin.src.cmd
+    -nologo
+    -isa=rxv2
+    -nofpu
+    -define=__RXV2=1
+    -fint_register=0
+    -debug
+    -endian=little
+-listfile=C:\work\program\GEX32\GEX32_A1.03\DefaultBuild\coin.lst
+-output=C:\work\program\GEX32\GEX32_A1.03\DefaultBuild\coin.obj

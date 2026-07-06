@@ -1,0 +1,1157 @@
+* RX FAMILY ASSEMBLER V2.03.00.01 [24 Oct 2014] *  SOURCE LIST  Wed Aug 31 16:26:06 2016
+
+LOC.     OBJ.              0XMDA SOURCE STATEMENT
+
+                                 ;RX Family C/C++ Compiler (V2.03.00.03 [04 Dec 2014])  31-Aug-2016 16:26:06
+                                 
+                                 ;*** CPU TYPE ***
+                                 
+                                 ;-ISA=RXV2
+                                 
+                                 ;*** COMMAND PARAMETER ***
+                                 
+                                 ;-output=src=printer.src
+                                 ;-isa=rxv2
+                                 ;-nofpu
+                                 ;-lang=c
+                                 ;-include=.
+                                 ;-obj_path=DefaultBuild
+                                 ;-debug
+                                 ;-listfile=DefaultBuild
+                                 ;-optimize=0
+                                 ;-nologo
+                                 ;printer.c
+                                 
+                                 		.glb	_gClockNow
+                                 		.glb	_gPrinterCtrl
+                                 		.glb	_gLno
+                                 		.glb	_gPrinPos
+                                 		.glb	_gPrinCom
+                                 		.glb	_gChangeKikanCounter
+                                 		.glb	_gSale1KikanCounter
+                                 		.glb	_gSale2KikanCounter
+                                 		.glb	_gItem1OutKikanCounter
+                                 		.glb	_gItem2OutKikanCounter
+                                 		.glb	_gReturnKikanCounter
+                                 		.glb	_gCoin100KikanCounter
+                                 		.glb	_gCoin500KikanCounter
+                                 		.glb	_gBill1000KikanCounter
+                                 		.glb	_gCoin100OutKikanCounter
+                                 		.glb	_gPulseKikanCounter
+                                 		.glb	_gUnitNo
+                                 		.glb	_gClockUpdate
+                                 		.glb	_tPrinData_Header
+                                 		.glb	_tPrinData_Body
+                                 		.glb	_tPrinData_Body2
+                                 		.glb	_tPrinData_Body3
+                                 		.glb	_tPrinData_Footer
+                                 		.glb	_mPrinter
+                                 		.glb	_pPrinterCtrl0
+                                 		.glb	_pPrinterCtrl1
+                                 		.glb	_pEditPrintData
+                                 		.glb	_pEditData
+                                 		.glb	_pEditNum
+                                 		.glb	_pEditNum2
+                                 		.glb	_pZeroSupress
+                                 		.SECTION	P,CODE
+00000000                         _mPrinter:
+                                 		.STACK	_mPrinter=4
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",350
+00000000 FBE2rrrrrrrr            		MOV.L #_gPrinterCtrl, R14
+00000006 ECEE                    		MOV.L [R14], R14
+00000008 610E                    		CMP #00H, R14
+0000000A 20rr                    		BEQ L12
+0000000C                         L11:	; bb1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",352
+0000000C FBE2rrrrrrrr            		MOV.L #_gPrinterCtrl, R14
+00000012 ECEE                    		MOV.L [R14], R14
+00000014 7F1E                    		JSR R14
+00000016 02                      		RTS
+00000017                         L12:	; bb2
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",356
+00000017 FBE2rrrrrrrr            		MOV.L #_gLno, R14
+0000001D F8E400                  		MOV.B #00H, [R14]
+00000020                         L13:	; bb2.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",357
+00000020 FBE2rrrrrrrr            		MOV.L #_gPrinPos, R14
+00000026 F8E500                  		MOV.W #0000H, [R14]
+00000029 02                      		RTS
+0000002A                         _pPrinterCtrl0:
+                                 		.STACK	_pPrinterCtrl0=4
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",369
+0000002A 39rrrr               W  		BSR _pEditPrintData
+0000002D                         L15:	; entry.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",372
+0000002D FB12rrrrrrrr            		MOV.L #_gPrinCom, R1
+00000033 3D1300                  		MOV.W #0000H, 06H[R1]
+00000036                         L16:	; entry.split1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",373
+00000036 FB12rrrrrrrr            		MOV.L #_gPrinCom, R1
+0000003C 3D1200                  		MOV.W #0000H, 04H[R1]
+0000003F                         L17:	; entry.split2
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",374
+0000003F FBE2rrrrrrrr            		MOV.L #_gPrinCom, R14
+00000045 F8E92C01                		MOV.W #012CH, [R14]
+00000049                         L18:	; entry.split3
+00000049 FBEEA2A008              		MOV.L #0008A0A2H, R14
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",376
+0000004E F0E7                    		BSET #07H, [R14].B
+00000050                         L19:	; entry.split4
+00000050 FBEEA2A008              		MOV.L #0008A0A2H, R14
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",377
+00000055 F0E5                    		BSET #05H, [R14].B
+00000057                         L20:	; entry.split5
+00000057 FBEE6AC008              		MOV.L #0008C06AH, R14
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",378
+0000005C F0E4                    		BSET #04H, [R14].B
+0000005E                         L21:	; entry.split6
+0000005E FBEE1C7208              		MOV.L #0008721CH, R14
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",379
+00000063 F0E0                    		BSET #00H, [R14].B
+00000065                         L22:	; entry.split7
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",381
+00000065 FBE2rrrrrrrr            		MOV.L #_gPrinterCtrl, R14
+0000006B FBF2rrrrrrrr            		MOV.L #_pPrinterCtrl1, R15
+00000071 E3EF                    		MOV.L R15, [R14]
+00000073 02                      		RTS
+00000074                         _pPrinterCtrl1:
+                                 		.STACK	_pPrinterCtrl1=4
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",390
+00000074 FBEEA4A008              		MOV.L #0008A0A4H, R14
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",393
+00000079 58EE                    		MOVU.B [R14], R14
+0000007B 682E                    		SHLR #02H, R14
+0000007D 641E                    		AND #01H, R14
+0000007F 611E                    		CMP #01H, R14
+00000081 21rr                    		BNE L29
+00000083                         L24:	; bb1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",395
+00000083 FBE2rrrrrrrr            		MOV.L #_gLno, R14
+00000089 58EF                    		MOVU.B [R14], R15
+0000008B 621F                    		ADD #01H, R15
+0000008D C3EF                    		MOV.B R15, [R14]
+0000008F                         L25:	; bb1.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",398
+0000008F FBE2rrrrrrrr            		MOV.L #_gLno, R14
+00000095 58EE                    		MOVU.B [R14], R14
+00000097 615E                    		CMP #05H, R14
+00000099 29rr                    		BLT L27
+0000009B                         L26:	; bb4
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",400
+0000009B FBE2rrrrrrrr            		MOV.L #_gPrinterCtrl, R14
+000000A1 F8E600                  		MOV.L #00000000H, [R14]
+000000A4 02                      		RTS
+000000A5                         L27:	; bb5
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",404
+000000A5 FBE2rrrrrrrr            		MOV.L #_gPrinPos, R14
+000000AB F8E500                  		MOV.W #0000H, [R14]
+000000AE                         L28:	; bb5.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",405
+000000AE FBE2rrrrrrrr            		MOV.L #_gPrinterCtrl, R14
+000000B4 FBF2rrrrrrrr            		MOV.L #_pPrinterCtrl0, R15
+000000BA E3EF                    		MOV.L R15, [R14]
+000000BC 02                      		RTS
+000000BD                         L29:	; bb12
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",411
+000000BD FBE2rrrrrrrr            		MOV.L #_gPrinCom, R14
+000000C3 5CEE                    		MOVU.W [R14], R14
+000000C5 610E                    		CMP #00H, R14
+000000C7 21rr                    		BNE L32
+000000C9                         L30:	; bb13
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",413
+000000C9 FBE2rrrrrrrr            		MOV.L #_gPrinterCtrl, R14
+000000CF F8E600                  		MOV.L #00000000H, [R14]
+000000D2                         L31:	; bb13.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",414
+000000D2 FB12rrrrrrrr            		MOV.L #_gPrinCom, R1
+000000D8 3D1301                  		MOV.W #0001H, 06H[R1]
+000000DB 02                      		RTS
+000000DC                         L32:	; return
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",417
+000000DC 02                      		RTS
+000000DD                         _pEditPrintData:
+                                 		.STACK	_pEditPrintData=16
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",425
+000000DD 60C0                    		SUB #0CH, R0
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",431
+000000DF 3D0100                  		MOV.W #0000H, 02H[R0]
+000000E2                         L34:	; entry.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",432
+000000E2 FBE2rrrrrrrr            		MOV.L #_gLno, R14
+000000E8 58EE                    		MOVU.B [R14], R14
+000000EA 614E                    		CMP #04H, R14
+000000EC 20rr                    		BEQ L43
+000000EE                         L35:	; entry.split
+000000EE 611E                    		CMP #01H, R14
+000000F0 20rr                    		BEQ L40
+000000F2                         L36:	; entry.split
+000000F2 612E                    		CMP #02H, R14
+000000F4 20rr                    		BEQ L41
+000000F6                         L37:	; entry.split
+000000F6 613E                    		CMP #03H, R14
+000000F8 20rr                    		BEQ L42
+000000FA                         L38:	; entry.split
+000000FA 610E                    		CMP #00H, R14
+000000FC 21rr                    		BNE L44
+000000FE                         L39:	; bb
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",435
+000000FE FB12rrrrrrrr            		MOV.L #_tPrinData_Header, R1
+00000104 A009                    		MOV.L R1, 04H[R0]
+00000106 2Err                 B  		BRA L44
+00000108                         L40:	; bb5
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",439
+00000108 FB12rrrrrrrr            		MOV.L #_tPrinData_Body, R1
+0000010E A009                    		MOV.L R1, 04H[R0]
+00000110 2Err                 B  		BRA L44
+00000112                         L41:	; bb6
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",443
+00000112 FB12rrrrrrrr            		MOV.L #_tPrinData_Body2, R1
+00000118 A009                    		MOV.L R1, 04H[R0]
+0000011A 2Err                 B  		BRA L44
+0000011C                         L42:	; bb7
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",447
+0000011C FB12rrrrrrrr            		MOV.L #_tPrinData_Body3, R1
+00000122 A009                    		MOV.L R1, 04H[R0]
+00000124 08                   S  		BRA L44
+00000125                         L43:	; bb8
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",451
+00000125 FB12rrrrrrrr            		MOV.L #_tPrinData_Footer, R1
+0000012B A009                    		MOV.L R1, 04H[R0]
+0000012D                         L44:	; bb9
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",456
+0000012D FB12rrrrrrrr            		MOV.L #_gPrinCom, R1
+00000133 6291                    		ADD #09H, R1
+00000135 A081                    		MOV.L R1, 08H[R0]
+00000137 2Err                 B  		BRA L47
+00000139                         L45:	; bb21
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",464
+00000139 A809                    		MOV.L 04H[R0], R1
+0000013B A882                    		MOV.L 08H[R0], R2
+0000013D C012                    		MOV.B [R1], [R2]
+0000013F A881                    		MOV.L 08H[R0], R1
+00000141 6211                    		ADD #01H, R1
+00000143 A081                    		MOV.L R1, 08H[R0]
+00000145 A809                    		MOV.L 04H[R0], R1
+00000147 6211                    		ADD #01H, R1
+00000149 A009                    		MOV.L R1, 04H[R0]
+0000014B                         L46:	; bb21.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",465
+0000014B 9809                    		MOV.W 02H[R0], R1
+0000014D 6211                    		ADD #01H, R1
+0000014F 9009                    		MOV.W R1, 02H[R0]
+00000151                         L47:	; bb31.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",459
+00000151 FBE2rrrrrrrr            		MOV.L #_gPrinPos, R14
+00000157 DCEF                    		MOV.W [R14], R15
+00000159 621F                    		ADD #01H, R15
+0000015B D3EF                    		MOV.W R15, [R14]
+0000015D                         L48:	; bb31.split1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",460
+0000015D A809                    		MOV.L 04H[R0], R1
+0000015F 581E                    		MOVU.B [R1], R14
+00000161 61BE                    		CMP #0BH, R14
+00000163 21rr                    		BNE L45
+00000165                         L49:	; bb33.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",467
+00000165 FBE2rrrrrrrr            		MOV.L #_gPrinCom, R14
+0000016B D50E0101                		MOV.W 02H[R0], 02H[R14]
+0000016F                         L50:	; bb33.split2
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",470
+0000016F FBE2rrrrrrrr            		MOV.L #_gLno, R14
+00000175 58EE                    		MOVU.B [R14], R14
+00000177 613E                    		CMP #03H, R14
+00000179 3Arrrr               W  		BEQ L91
+0000017C                         L51:	; bb33.split2
+0000017C 612E                    		CMP #02H, R14
+0000017E 3Arrrr               W  		BEQ L76
+00000181                         L52:	; bb33.split2
+00000181 611E                    		CMP #01H, R14
+00000183 3Brrrr               W  		BNE L109
+00000186                         L53:	; bb37
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",474
+00000186 FB12rrrrrrrr            		MOV.L #_gPrinCom, R1
+0000018C 711117                  		ADD #17H, R1
+0000018F A081                    		MOV.L R1, 08H[R0]
+00000191                         L54:	; bb37.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",475
+00000191 FB12rrrrrrrr            		MOV.L #_gClockUpdate, R1
+00000197 B192                    		MOVU.B 06H[R1], R2
+00000199 A881                    		MOV.L 08H[R0], R1
+0000019B 39rrrr               W  		BSR _pEditData
+0000019E                         L55:	; bb37.split3
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",476
+0000019E A881                    		MOV.L 08H[R0], R1
+000001A0 6281                    		ADD #08H, R1
+000001A2 A081                    		MOV.L R1, 08H[R0]
+000001A4                         L56:	; bb37.split4
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",477
+000001A4 FB12rrrrrrrr            		MOV.L #_gClockUpdate, R1
+000001AA B11A                    		MOVU.B 05H[R1], R2
+000001AC A881                    		MOV.L 08H[R0], R1
+000001AE 39rrrr               W  		BSR _pEditData
+000001B1                         L57:	; bb37.split5
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",478
+000001B1 A881                    		MOV.L 08H[R0], R1
+000001B3 6281                    		ADD #08H, R1
+000001B5 A081                    		MOV.L R1, 08H[R0]
+000001B7                         L58:	; bb37.split6
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",479
+000001B7 FB12rrrrrrrr            		MOV.L #_gClockUpdate, R1
+000001BD B112                    		MOVU.B 04H[R1], R2
+000001BF A881                    		MOV.L 08H[R0], R1
+000001C1 39rrrr               W  		BSR _pEditData
+000001C4                         L59:	; bb37.split7
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",480
+000001C4 A881                    		MOV.L 08H[R0], R1
+000001C6 6281                    		ADD #08H, R1
+000001C8 A081                    		MOV.L R1, 08H[R0]
+000001CA                         L60:	; bb37.split8
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",481
+000001CA FB12rrrrrrrr            		MOV.L #_gClockUpdate, R1
+000001D0 B092                    		MOVU.B 02H[R1], R2
+000001D2 A881                    		MOV.L 08H[R0], R1
+000001D4 39rrrr               W  		BSR _pEditData
+000001D7                         L61:	; bb37.split9
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",482
+000001D7 A881                    		MOV.L 08H[R0], R1
+000001D9 6281                    		ADD #08H, R1
+000001DB A081                    		MOV.L R1, 08H[R0]
+000001DD                         L62:	; bb37.split10
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",483
+000001DD FB12rrrrrrrr            		MOV.L #_gClockUpdate, R1
+000001E3 B01A                    		MOVU.B 01H[R1], R2
+000001E5 A881                    		MOV.L 08H[R0], R1
+000001E7 39rrrr               W  		BSR _pEditData
+000001EA                         L63:	; bb37.split11
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",486
+000001EA FB12rrrrrrrr            		MOV.L #_gPrinCom, R1
+000001F0 71115F                  		ADD #5FH, R1
+000001F3 A081                    		MOV.L R1, 08H[R0]
+000001F5                         L64:	; bb37.split12
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",487
+000001F5 FB12rrrrrrrr            		MOV.L #_gClockNow, R1
+000001FB B192                    		MOVU.B 06H[R1], R2
+000001FD A881                    		MOV.L 08H[R0], R1
+000001FF 39rrrr               W  		BSR _pEditData
+00000202                         L65:	; bb37.split13
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",488
+00000202 A881                    		MOV.L 08H[R0], R1
+00000204 6281                    		ADD #08H, R1
+00000206 A081                    		MOV.L R1, 08H[R0]
+00000208                         L66:	; bb37.split14
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",489
+00000208 FB12rrrrrrrr            		MOV.L #_gClockNow, R1
+0000020E B11A                    		MOVU.B 05H[R1], R2
+00000210 A881                    		MOV.L 08H[R0], R1
+00000212 39rrrr               W  		BSR _pEditData
+00000215                         L67:	; bb37.split15
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",490
+00000215 A881                    		MOV.L 08H[R0], R1
+00000217 6281                    		ADD #08H, R1
+00000219 A081                    		MOV.L R1, 08H[R0]
+0000021B                         L68:	; bb37.split16
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",491
+0000021B FB12rrrrrrrr            		MOV.L #_gClockNow, R1
+00000221 B112                    		MOVU.B 04H[R1], R2
+00000223 A881                    		MOV.L 08H[R0], R1
+00000225 39rrrr               W  		BSR _pEditData
+00000228                         L69:	; bb37.split17
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",492
+00000228 A881                    		MOV.L 08H[R0], R1
+0000022A 6281                    		ADD #08H, R1
+0000022C A081                    		MOV.L R1, 08H[R0]
+0000022E                         L70:	; bb37.split18
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",493
+0000022E FB12rrrrrrrr            		MOV.L #_gClockNow, R1
+00000234 B092                    		MOVU.B 02H[R1], R2
+00000236 A881                    		MOV.L 08H[R0], R1
+00000238 39rrrr               W  		BSR _pEditData
+0000023B                         L71:	; bb37.split19
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",494
+0000023B A881                    		MOV.L 08H[R0], R1
+0000023D 6281                    		ADD #08H, R1
+0000023F A081                    		MOV.L R1, 08H[R0]
+00000241                         L72:	; bb37.split20
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",495
+00000241 FB12rrrrrrrr            		MOV.L #_gClockNow, R1
+00000247 B01A                    		MOVU.B 01H[R1], R2
+00000249 A881                    		MOV.L 08H[R0], R1
+0000024B 39rrrr               W  		BSR _pEditData
+0000024E                         L73:	; bb37.split21
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",498
+0000024E FB12rrrrrrrr            		MOV.L #_gPrinCom, R1
+00000254 7211BE00                		ADD #0BEH, R1
+00000258 A081                    		MOV.L R1, 08H[R0]
+0000025A                         L74:	; bb37.split22
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",499
+0000025A FBE2rrrrrrrr            		MOV.L #_gUnitNo, R14
+00000260 58E3                    		MOVU.B [R14], R3
+00000262 A881                    		MOV.L 08H[R0], R1
+00000264 6622                    		MOV.L #00000002H, R2
+00000266 39rrrr               W  		BSR _pEditNum
+00000269                         L75:	; bb37.split23
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",500
+00000269 A881                    		MOV.L 08H[R0], R1
+0000026B 6622                    		MOV.L #00000002H, R2
+0000026D 39rrrr               W  		BSR _pZeroSupress
+00000270 6703                    		RTSD #0CH
+00000272                         L76:	; bb80
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",505
+00000272 FB12rrrrrrrr            		MOV.L #_gPrinCom, R1
+00000278 711121                  		ADD #21H, R1
+0000027B A081                    		MOV.L R1, 08H[R0]
+0000027D                         L77:	; bb80.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",506
+0000027D FBE2rrrrrrrr            		MOV.L #_gChangeKikanCounter, R14
+00000283 5CE3                    		MOVU.W [R14], R3
+00000285 A881                    		MOV.L 08H[R0], R1
+00000287 6632                    		MOV.L #00000003H, R2
+00000289 39rrrr               W  		BSR _pEditNum
+0000028C                         L78:	; bb80.split24
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",507
+0000028C A881                    		MOV.L 08H[R0], R1
+0000028E 6632                    		MOV.L #00000003H, R2
+00000290 39rrrr               W  		BSR _pZeroSupress
+00000293                         L79:	; bb80.split25
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",510
+00000293 FB12rrrrrrrr            		MOV.L #_gPrinCom, R1
+00000299 711150                  		ADD #50H, R1
+0000029C A081                    		MOV.L R1, 08H[R0]
+0000029E                         L80:	; bb80.split26
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",511
+0000029E FBE2rrrrrrrr            		MOV.L #_gSale1KikanCounter, R14
+000002A4 5CE3                    		MOVU.W [R14], R3
+000002A6 A881                    		MOV.L 08H[R0], R1
+000002A8 6632                    		MOV.L #00000003H, R2
+000002AA 39rrrr               W  		BSR _pEditNum
+000002AD                         L81:	; bb80.split27
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",512
+000002AD A881                    		MOV.L 08H[R0], R1
+000002AF 6632                    		MOV.L #00000003H, R2
+000002B1 39rrrr               W  		BSR _pZeroSupress
+000002B4                         L82:	; bb80.split28
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",515
+000002B4 FB12rrrrrrrr            		MOV.L #_gPrinCom, R1
+000002BA 71116F                  		ADD #6FH, R1
+000002BD A081                    		MOV.L R1, 08H[R0]
+000002BF                         L83:	; bb80.split29
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",516
+000002BF FBE2rrrrrrrr            		MOV.L #_gItem1OutKikanCounter, R14
+000002C5 5CE3                    		MOVU.W [R14], R3
+000002C7 A881                    		MOV.L 08H[R0], R1
+000002C9 6632                    		MOV.L #00000003H, R2
+000002CB 39rrrr               W  		BSR _pEditNum
+000002CE                         L84:	; bb80.split30
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",517
+000002CE A881                    		MOV.L 08H[R0], R1
+000002D0 6632                    		MOV.L #00000003H, R2
+000002D2 39rrrr               W  		BSR _pZeroSupress
+000002D5                         L85:	; bb80.split31
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",520
+000002D5 FB12rrrrrrrr            		MOV.L #_gPrinCom, R1
+000002DB 72119200                		ADD #92H, R1
+000002DF A081                    		MOV.L R1, 08H[R0]
+000002E1                         L86:	; bb80.split32
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",521
+000002E1 FBE2rrrrrrrr            		MOV.L #_gSale2KikanCounter, R14
+000002E7 5CE3                    		MOVU.W [R14], R3
+000002E9 A881                    		MOV.L 08H[R0], R1
+000002EB 6632                    		MOV.L #00000003H, R2
+000002ED 39rrrr               W  		BSR _pEditNum
+000002F0                         L87:	; bb80.split33
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",522
+000002F0 A881                    		MOV.L 08H[R0], R1
+000002F2 6632                    		MOV.L #00000003H, R2
+000002F4 39rrrr               W  		BSR _pZeroSupress
+000002F7                         L88:	; bb80.split34
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",525
+000002F7 FB12rrrrrrrr            		MOV.L #_gPrinCom, R1
+000002FD 7211B100                		ADD #0B1H, R1
+00000301 A081                    		MOV.L R1, 08H[R0]
+00000303                         L89:	; bb80.split35
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",526
+00000303 FBE2rrrrrrrr            		MOV.L #_gItem2OutKikanCounter, R14
+00000309 5CE3                    		MOVU.W [R14], R3
+0000030B A881                    		MOV.L 08H[R0], R1
+0000030D 6632                    		MOV.L #00000003H, R2
+0000030F 39rrrr               W  		BSR _pEditNum
+00000312                         L90:	; bb80.split36
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",527
+00000312 A881                    		MOV.L 08H[R0], R1
+00000314 6632                    		MOV.L #00000003H, R2
+00000316 39rrrr               W  		BSR _pZeroSupress
+00000319 6703                    		RTSD #0CH
+0000031B                         L91:	; bb96
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",532
+0000031B FB12rrrrrrrr            		MOV.L #_gPrinCom, R1
+00000321 71112B                  		ADD #2BH, R1
+00000324 A081                    		MOV.L R1, 08H[R0]
+00000326                         L92:	; bb96.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",533
+00000326 FBE2rrrrrrrr            		MOV.L #_gCoin100KikanCounter, R14
+0000032C 5CE3                    		MOVU.W [R14], R3
+0000032E A881                    		MOV.L 08H[R0], R1
+00000330 6632                    		MOV.L #00000003H, R2
+00000332 39rrrr               W  		BSR _pEditNum
+00000335                         L93:	; bb96.split37
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",534
+00000335 A881                    		MOV.L 08H[R0], R1
+00000337 6632                    		MOV.L #00000003H, R2
+00000339 39rrrr               W  		BSR _pZeroSupress
+0000033C                         L94:	; bb96.split38
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",537
+0000033C FB12rrrrrrrr            		MOV.L #_gPrinCom, R1
+00000342 71114E                  		ADD #4EH, R1
+00000345 A081                    		MOV.L R1, 08H[R0]
+00000347                         L95:	; bb96.split39
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",538
+00000347 FBE2rrrrrrrr            		MOV.L #_gCoin500KikanCounter, R14
+0000034D 5CE3                    		MOVU.W [R14], R3
+0000034F A881                    		MOV.L 08H[R0], R1
+00000351 6632                    		MOV.L #00000003H, R2
+00000353 39rrrr               W  		BSR _pEditNum
+00000356                         L96:	; bb96.split40
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",539
+00000356 A881                    		MOV.L 08H[R0], R1
+00000358 6632                    		MOV.L #00000003H, R2
+0000035A 39rrrr               W  		BSR _pZeroSupress
+0000035D                         L97:	; bb96.split41
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",542
+0000035D FB12rrrrrrrr            		MOV.L #_gPrinCom, R1
+00000363 711171                  		ADD #71H, R1
+00000366 A081                    		MOV.L R1, 08H[R0]
+00000368                         L98:	; bb96.split42
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",543
+00000368 FBE2rrrrrrrr            		MOV.L #_gBill1000KikanCounter, R14
+0000036E 5CE3                    		MOVU.W [R14], R3
+00000370 A881                    		MOV.L 08H[R0], R1
+00000372 6632                    		MOV.L #00000003H, R2
+00000374 39rrrr               W  		BSR _pEditNum
+00000377                         L99:	; bb96.split43
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",544
+00000377 A881                    		MOV.L 08H[R0], R1
+00000379 6632                    		MOV.L #00000003H, R2
+0000037B 39rrrr               W  		BSR _pZeroSupress
+0000037E                         L100:	; bb96.split44
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",547
+0000037E FB12rrrrrrrr            		MOV.L #_gPrinCom, R1
+00000384 72119600                		ADD #96H, R1
+00000388 A081                    		MOV.L R1, 08H[R0]
+0000038A                         L101:	; bb96.split45
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",548
+0000038A FBE2rrrrrrrr            		MOV.L #_gReturnKikanCounter, R14
+00000390 5CE3                    		MOVU.W [R14], R3
+00000392 A881                    		MOV.L 08H[R0], R1
+00000394 6632                    		MOV.L #00000003H, R2
+00000396 39rrrr               W  		BSR _pEditNum
+00000399                         L102:	; bb96.split46
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",549
+00000399 A881                    		MOV.L 08H[R0], R1
+0000039B 6632                    		MOV.L #00000003H, R2
+0000039D 39rrrr               W  		BSR _pZeroSupress
+000003A0                         L103:	; bb96.split47
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",552
+000003A0 FB12rrrrrrrr            		MOV.L #_gPrinCom, R1
+000003A6 7211BB00                		ADD #0BBH, R1
+000003AA A081                    		MOV.L R1, 08H[R0]
+000003AC                         L104:	; bb96.split48
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",553
+000003AC FBE2rrrrrrrr            		MOV.L #_gCoin100OutKikanCounter, R14
+000003B2 5CE3                    		MOVU.W [R14], R3
+000003B4 A881                    		MOV.L 08H[R0], R1
+000003B6 6632                    		MOV.L #00000003H, R2
+000003B8 39rrrr               W  		BSR _pEditNum
+000003BB                         L105:	; bb96.split49
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",554
+000003BB A881                    		MOV.L 08H[R0], R1
+000003BD 6632                    		MOV.L #00000003H, R2
+000003BF 39rrrr               W  		BSR _pZeroSupress
+000003C2                         L106:	; bb96.split50
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",557
+000003C2 FB12rrrrrrrr            		MOV.L #_gPrinCom, R1
+000003C8 7211E000                		ADD #0E0H, R1
+000003CC A081                    		MOV.L R1, 08H[R0]
+000003CE                         L107:	; bb96.split51
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",558
+000003CE FBE2rrrrrrrr            		MOV.L #_gPulseKikanCounter, R14
+000003D4 5CE3                    		MOVU.W [R14], R3
+000003D6 A881                    		MOV.L 08H[R0], R1
+000003D8 6632                    		MOV.L #00000003H, R2
+000003DA 39rrrr               W  		BSR _pEditNum
+000003DD                         L108:	; bb96.split52
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",559
+000003DD A881                    		MOV.L 08H[R0], R1
+000003DF 6632                    		MOV.L #00000003H, R2
+000003E1 39rrrr               W  		BSR _pZeroSupress
+000003E4 6703                    		RTSD #0CH
+000003E6                         L109:	; return
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",562
+000003E6 6703                    		RTSD #0CH
+000003E8                         _pEditData:
+                                 		.STACK	_pEditData=20
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",570
+000003E8 7100F0                  		ADD #0FFFFFFF0H, R0
+000003EB A089                    		MOV.L R1, 0CH[R0]
+000003ED 828A                    		MOV.B R2, 0BH[R0]
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",575
+000003EF A889                    		MOV.L 0CH[R0], R1
+000003F1 6211                    		ADD #01H, R1
+000003F3 A009                    		MOV.L R1, 04H[R0]
+000003F5                         L111:	; entry.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",578
+000003F5 B289                    		MOVU.B 0BH[R0], R1
+000003F7 753130                  		OR #30H, R1
+000003FA 75213F                  		AND #3FH, R1
+000003FD 8089                    		MOV.B R1, 03H[R0]
+000003FF                         L112:	; entry.split1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",579
+000003FF B089                    		MOVU.B 03H[R0], R1
+00000401 A80A                    		MOV.L 04H[R0], R2
+00000403 C321                    		MOV.B R1, [R2]
+00000405                         L113:	; entry.split2
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",580
+00000405 A809                    		MOV.L 04H[R0], R1
+00000407 6011                    		SUB #01H, R1
+00000409 A009                    		MOV.L R1, 04H[R0]
+0000040B                         L114:	; entry.split3
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",583
+0000040B B289                    		MOVU.B 0BH[R0], R1
+0000040D 6841                    		SHLR #04H, R1
+0000040F 753130                  		OR #30H, R1
+00000412 8089                    		MOV.B R1, 03H[R0]
+00000414                         L115:	; entry.split4
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",584
+00000414 B089                    		MOVU.B 03H[R0], R1
+00000416 A80A                    		MOV.L 04H[R0], R2
+00000418 C321                    		MOV.B R1, [R2]
+0000041A 6704                    		RTSD #10H
+0000041C                         _pEditNum:
+                                 		.STACK	_pEditNum=24
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",593
+0000041C 7100EC                  		ADD #0FFFFFFECH, R0
+0000041F A101                    		MOV.L R1, 10H[R0]
+00000421 838A                    		MOV.B R2, 0FH[R0]
+00000423 9183                    		MOV.W R3, 0CH[R0]
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",599
+00000425 B389                    		MOVU.B 0FH[R0], R1
+00000427 06890104                		ADD 10H[R0].L, R1
+0000042B 6011                    		SUB #01H, R1
+0000042D A009                    		MOV.L R1, 04H[R0]
+0000042F                         L117:	; entry.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",600
+0000042F 3C0B00                  		MOV.B #00H, 0BH[R0]
+00000432 2Err                 B  		BRA L123
+00000434                         L118:	; bb
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",602
+00000434 B981                    		MOVU.W 0CH[R0], R1
+00000436 EF1E                    		MOV.L R1, R14
+00000438 FD749E0A                		DIVU #0AH, R14
+0000043C 63AE                    		MUL #0AH, R14
+0000043E 43E1                    		SUB R14, R1
+00000440 8089                    		MOV.B R1, 03H[R0]
+00000442                         L119:	; bb.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",603
+00000442 B089                    		MOVU.B 03H[R0], R1
+00000444 711130                  		ADD #30H, R1
+00000447 8089                    		MOV.B R1, 03H[R0]
+00000449                         L120:	; bb.split1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",604
+00000449 B089                    		MOVU.B 03H[R0], R1
+0000044B A80A                    		MOV.L 04H[R0], R2
+0000044D C321                    		MOV.B R1, [R2]
+0000044F                         L121:	; bb.split2
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",605
+0000044F A809                    		MOV.L 04H[R0], R1
+00000451 6011                    		SUB #01H, R1
+00000453 A009                    		MOV.L R1, 04H[R0]
+00000455                         L122:	; bb.split3
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",606
+00000455 B981                    		MOVU.W 0CH[R0], R1
+00000457 FD74910A                		DIVU #0AH, R1
+0000045B 9181                    		MOV.W R1, 0CH[R0]
+0000045D B289                    		MOVU.B 0BH[R0], R1
+0000045F 6211                    		ADD #01H, R1
+00000461 8289                    		MOV.B R1, 0BH[R0]
+00000463                         L123:	; bb29
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",600
+00000463 B289                    		MOVU.B 0BH[R0], R1
+00000465 45010F                  		CMP 0FH[R0].UB, R1
+00000468 29rr                    		BLT L118
+0000046A                         L124:	; return
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",608
+0000046A 6705                    		RTSD #14H
+0000046C                         _pEditNum2:
+                                 		.STACK	_pEditNum2=24
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",617
+0000046C 7100EC                  		ADD #0FFFFFFECH, R0
+0000046F A101                    		MOV.L R1, 10H[R0]
+00000471 838A                    		MOV.B R2, 0FH[R0]
+00000473 9183                    		MOV.W R3, 0CH[R0]
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",624
+00000475 E5000401                		MOV.L 10H[R0], 04H[R0]
+00000479                         L126:	; entry.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",625
+00000479 3C0B00                  		MOV.B #00H, 0BH[R0]
+0000047C                         L127:	; entry.split1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",626
+0000047C 3C0A00                  		MOV.B #00H, 0AH[R0]
+0000047F 2Err                 B  		BRA L141
+00000481                         L128:	; bb
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",629
+00000481 B981                    		MOVU.W 0CH[R0], R1
+00000483 EF1E                    		MOV.L R1, R14
+00000485 FD749E0A                		DIVU #0AH, R14
+00000489 63AE                    		MUL #0AH, R14
+0000048B 43E1                    		SUB R14, R1
+0000048D 8089                    		MOV.B R1, 03H[R0]
+0000048F                         L129:	; bb.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",630
+0000048F B089                    		MOVU.B 03H[R0], R1
+00000491 711130                  		ADD #30H, R1
+00000494 8089                    		MOV.B R1, 03H[R0]
+00000496                         L130:	; bb.split2
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",631
+00000496 B089                    		MOVU.B 03H[R0], R1
+00000498 A80A                    		MOV.L 04H[R0], R2
+0000049A C321                    		MOV.B R1, [R2]
+0000049C                         L131:	; bb.split3
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",632
+0000049C A809                    		MOV.L 04H[R0], R1
+0000049E 6011                    		SUB #01H, R1
+000004A0 A009                    		MOV.L R1, 04H[R0]
+000004A2                         L132:	; bb.split4
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",633
+000004A2 B981                    		MOVU.W 0CH[R0], R1
+000004A4 FD74910A                		DIVU #0AH, R1
+000004A8 9181                    		MOV.W R1, 0CH[R0]
+000004AA                         L133:	; bb.split5
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",634
+000004AA B289                    		MOVU.B 0BH[R0], R1
+000004AC 6211                    		ADD #01H, R1
+000004AE 8289                    		MOV.B R1, 0BH[R0]
+000004B0                         L134:	; bb.split6
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",635
+000004B0 B281                    		MOVU.B 0AH[R0], R1
+000004B2 6211                    		ADD #01H, R1
+000004B4 8281                    		MOV.B R1, 0AH[R0]
+000004B6                         L135:	; bb.split7
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",636
+000004B6 B289                    		MOVU.B 0BH[R0], R1
+000004B8 6131                    		CMP #03H, R1
+000004BA 21rr                    		BNE L141
+000004BC                         L136:	; bb29
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",638
+000004BC 3C0B00                  		MOV.B #00H, 0BH[R0]
+000004BF                         L137:	; bb29.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",639
+000004BF B281                    		MOVU.B 0AH[R0], R1
+000004C1 45010F                  		CMP 0FH[R0].UB, R1
+000004C4 28rr                    		BGE L141
+000004C6                         L138:	; bb31
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",641
+000004C6 A809                    		MOV.L 04H[R0], R1
+000004C8 F8142C                  		MOV.B #2CH, [R1]
+000004CB                         L139:	; bb31.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",642
+000004CB A809                    		MOV.L 04H[R0], R1
+000004CD 6011                    		SUB #01H, R1
+000004CF A009                    		MOV.L R1, 04H[R0]
+000004D1                         L140:	; bb31.split8
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",643
+000004D1 B281                    		MOVU.B 0AH[R0], R1
+000004D3 6211                    		ADD #01H, R1
+000004D5 8281                    		MOV.B R1, 0AH[R0]
+000004D7                         L141:	; bb50
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",627
+000004D7 B281                    		MOVU.B 0AH[R0], R1
+000004D9 45010F                  		CMP 0FH[R0].UB, R1
+000004DC 29rr                    		BLT L128
+000004DE                         L142:	; return
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",647
+000004DE 6705                    		RTSD #14H
+000004E0                         _pZeroSupress:
+                                 		.STACK	_pZeroSupress=20
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",655
+000004E0 7100F0                  		ADD #0FFFFFFF0H, R0
+000004E3 A089                    		MOV.L R1, 0CH[R0]
+000004E5 828A                    		MOV.B R2, 0BH[R0]
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",660
+000004E7 E5000301                		MOV.L 0CH[R0], 04H[R0]
+000004EB                         L144:	; entry.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",661
+000004EB 3C0A00                  		MOV.B #00H, 0AH[R0]
+000004EE                         L145:	; entry.split1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",663
+000004EE 3C0A00                  		MOV.B #00H, 0AH[R0]
+000004F1 2Err                 B  		BRA L153
+000004F3                         L146:	; bb5
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",666
+000004F3 A809                    		MOV.L 04H[R0], R1
+000004F5 581E                    		MOVU.B [R1], R14
+000004F7 755E30                  		CMP #30H, R14
+000004FA 20rr                    		BEQ L150
+000004FC 2Err                 B  		BRA L149
+000004FE                         L147:	; bb6
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",668
+000004FE A809                    		MOV.L 04H[R0], R1
+00000500 F81420                  		MOV.B #20H, [R1]
+00000503                         L148:	; bb6.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",674
+00000503 A809                    		MOV.L 04H[R0], R1
+00000505 6211                    		ADD #01H, R1
+00000507 A009                    		MOV.L R1, 04H[R0]
+00000509 B281                    		MOVU.B 0AH[R0], R1
+0000050B 6211                    		ADD #01H, R1
+0000050D 8281                    		MOV.B R1, 0AH[R0]
+0000050F 2Err                 B  		BRA L153
+00000511                         L149:	; bb15
+00000511 A809                    		MOV.L 04H[R0], R1
+00000513 581E                    		MOVU.B [R1], R14
+00000515 755E2C                  		CMP #2CH, R14
+00000518 18                   S  		BNE L151
+00000519                         L150:	; bb21
+00000519 F80601                  		MOV.L #00000001H, [R0]
+0000051C 08                   S  		BRA L152
+0000051D                         L151:	; bb22
+0000051D F80600                  		MOV.L #00000000H, [R0]
+00000520                         L152:	; bb23
+00000520 EC01                    		MOV.L [R0], R1
+00000522 6101                    		CMP #00H, R1
+00000524 21rr                    		BNE L147
+00000526 2Err                 B  		BRA L154
+00000528                         L153:	; bb32
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",663
+00000528 B289                    		MOVU.B 0BH[R0], R1
+0000052A 6011                    		SUB #01H, R1
+0000052C B282                    		MOVU.B 0AH[R0], R2
+0000052E 4712                    		CMP R1, R2
+00000530 29rr                    		BLT L146
+00000532                         L154:	; return
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\printer.c",676
+00000532 6704                    		RTSD #10H
+                                 		.SECTION	C_1,ROMDATA
+00000000                         _tPrinData_Header:
+00000000 181C                    		.byte	18H,1CH
+00000002 43                      		.byte	"C"
+00000003 001B                    		.byte	00H,1BH
+00000005 41                      		.byte	"A"
+00000006 011B                    		.byte	01H,1BH
+00000008 20                      		.byte	" "
+00000009 000E1B                  		.byte	00H,0EH,1BH
+0000000C 4B282E28                		.byte	"K(.(,(,(,(,(,(/"
+         2C282C28                
+         2C282C28                
+         2C282F                  
+0000001B 1B                      		.byte	1BH
+0000001C 48                      		.byte	"H"
+0000001D 0D0A0E1B                		.byte	0DH,0AH,0EH,1BH
+00000021 4B282D                  		.byte	"K(-"
+00000024 1B                      		.byte	1BH
+00000025 4820                    		.byte	"H "
+00000027 1B                      		.byte	1BH
+00000028 4B4B673F                		.byte	"KKg?t3NG'"
+         74334E47                
+         27                      
+00000031 1B                      		.byte	1BH
+00000032 4820                    		.byte	"H "
+00000034 1B                      		.byte	1BH
+00000035 4B282D                  		.byte	"K(-"
+00000038 1B                      		.byte	1BH
+00000039 48                      		.byte	"H"
+0000003A 0D0A0E1B                		.byte	0DH,0AH,0EH,1BH
+0000003E 4B283128                		.byte	"K(1(,(,(,(,(,(0"
+         2C282C28                
+         2C282C28                
+         2C2830                  
+0000004D 1B                      		.byte	1BH
+0000004E 48                      		.byte	"H"
+0000004F 0D0A1B                  		.byte	0DH,0AH,1BH
+00000052 20                      		.byte	" "
+00000053 010B                    		.byte	01H,0BH
+00000055                         _tPrinData_Body:
+00000055 1B                      		.byte	1BH
+00000056 4B347C34                		.byte	"K4|4V"
+         56                      
+0000005B 1B                      		.byte	1BH
+0000005C 48                      		.byte	"H"
+0000005D 0D0A                    		.byte	0DH,0AH
+0000005F 20203230                		.byte	"  20**"
+         2A2A                    
+00000065 1B                      		.byte	1BH
+00000066 4B472F                  		.byte	"KG/"
+00000069 1B                      		.byte	1BH
+0000006A 482A2A                  		.byte	"H**"
+0000006D 1B                      		.byte	1BH
+0000006E 4B376E                  		.byte	"K7n"
+00000071 1B                      		.byte	1BH
+00000072 482A2A                  		.byte	"H**"
+00000075 1B                      		.byte	1BH
+00000076 4B467C                  		.byte	"KF|"
+00000079 1B                      		.byte	1BH
+0000007A 482A2A                  		.byte	"H**"
+0000007D 1B                      		.byte	1BH
+0000007E 4B3B7E                  		.byte	"K;~"
+00000081 1B                      		.byte	1BH
+00000082 482A2A                  		.byte	"H**"
+00000085 1B                      		.byte	1BH
+00000086 4B4A2C                  		.byte	"KJ,"
+00000089 1B                      		.byte	1BH
+0000008A 48                      		.byte	"H"
+0000008B 0D0A                    		.byte	0DH,0AH
+0000008D 20202020                		.byte	"                "
+         20202020                
+         20202020                
+         20202020                
+0000009D 1B                      		.byte	1BH
+0000009E 4B242B24                		.byte	"K$+$i"
+         69                      
+000000A3 1B                      		.byte	1BH
+000000A4 48                      		.byte	"H"
+000000A5 0D0A                    		.byte	0DH,0AH
+000000A7 20203230                		.byte	"  20**"
+         2A2A                    
+000000AD 1B                      		.byte	1BH
+000000AE 4B472F                  		.byte	"KG/"
+000000B1 1B                      		.byte	1BH
+000000B2 482A2A                  		.byte	"H**"
+000000B5 1B                      		.byte	1BH
+000000B6 4B376E                  		.byte	"K7n"
+000000B9 1B                      		.byte	1BH
+000000BA 482A2A                  		.byte	"H**"
+000000BD 1B                      		.byte	1BH
+000000BE 4B467C                  		.byte	"KF|"
+000000C1 1B                      		.byte	1BH
+000000C2 482A2A                  		.byte	"H**"
+000000C5 1B                      		.byte	1BH
+000000C6 4B3B7E                  		.byte	"K;~"
+000000C9 1B                      		.byte	1BH
+000000CA 482A2A                  		.byte	"H**"
+000000CD 1B                      		.byte	1BH
+000000CE 4B4A2C                  		.byte	"KJ,"
+000000D1 1B                      		.byte	1BH
+000000D2 48                      		.byte	"H"
+000000D3 0D0A                    		.byte	0DH,0AH
+000000D5 20202020                		.byte	"                "
+         20202020                
+         20202020                
+         20202020                
+000000E5 1B                      		.byte	1BH
+000000E6 4B245E24                		.byte	"K$^$G"
+         47                      
+000000EB 1B                      		.byte	1BH
+000000EC 48                      		.byte	"H"
+000000ED 0D0A0D0A                		.byte	0DH,0AH,0DH,0AH,1BH
+         1B                      
+000000F2 4B352133                		.byte	"K5!3#"
+         23                      
+000000F7 1B                      		.byte	1BH
+000000F8 484E6F20                		.byte	"HNo               **"
+         20202020                
+         20202020                
+         20202020                
+         20202A2A                
+0000010C 0D0A0D0A                		.byte	0DH,0AH,0DH,0AH,0BH
+         0B                      
+00000111                         _tPrinData_Body2:
+00000111 1B                      		.byte	1BH
+00000112 4B4E3E42                		.byte	"KN>BX"
+         58                      
+00000117 1B                      		.byte	1BH
+00000118 48202020                		.byte	"H                ***"
+         20202020                
+         20202020                
+         20202020                
+         202A2A2A                
+0000012C 1B                      		.byte	1BH
+0000012D 4B3273                  		.byte	"K2s"
+00000130 1B                      		.byte	1BH
+00000131 48                      		.byte	"H"
+00000132 0D0A0D0A                		.byte	0DH,0AH,0DH,0AH,1BH
+         1B                      
+00000137 4B484E47                		.byte	"KHNGd"
+         64                      
+0000013C 1B                      		.byte	1BH
+0000013D 48                      		.byte	"H"
+0000013E 0D0A                    		.byte	0DH,0AH
+00000140 2020                    		.byte	"  "
+00000142 1B                      		.byte	1BH
+00000143 4B3E2649                		.byte	"K>&IJ"
+         4A                      
+00000148 1B                      		.byte	1BH
+00000149 48312020                		.byte	"H1             ***"
+         20202020                
+         20202020                
+         2020202A                
+         2A2A                    
+0000015B 1B                      		.byte	1BH
+0000015C 4B3273                  		.byte	"K2s"
+0000015F 1B                      		.byte	1BH
+00000160 48                      		.byte	"H"
+00000161 0D0A                    		.byte	0DH,0AH
+00000163 20202020                		.byte	"                    ***"
+         20202020                
+         20202020                
+         20202020                
+         20202020                
+         2A2A2A                  
+0000017A 1B                      		.byte	1BH
+0000017B 4B3844                  		.byte	"K8D"
+0000017E 1B                      		.byte	1BH
+0000017F 48                      		.byte	"H"
+00000180 0D0A                    		.byte	0DH,0AH
+00000182 2020                    		.byte	"  "
+00000184 1B                      		.byte	1BH
+00000185 4B3E2649                		.byte	"K>&IJ"
+         4A                      
+0000018A 1B                      		.byte	1BH
+0000018B 48322020                		.byte	"H2             ***"
+         20202020                
+         20202020                
+         2020202A                
+         2A2A                    
+0000019D 1B                      		.byte	1BH
+0000019E 4B3273                  		.byte	"K2s"
+000001A1 1B                      		.byte	1BH
+000001A2 48                      		.byte	"H"
+000001A3 0D0A                    		.byte	0DH,0AH
+000001A5 20202020                		.byte	"                    ***"
+         20202020                
+         20202020                
+         20202020                
+         20202020                
+         2A2A2A                  
+000001BC 1B                      		.byte	1BH
+000001BD 4B3844                  		.byte	"K8D"
+000001C0 1B                      		.byte	1BH
+000001C1 48                      		.byte	"H"
+000001C2 0D0A0D0A                		.byte	0DH,0AH,0DH,0AH,0BH
+         0B                      
+000001C7                         _tPrinData_Body3:
+000001C7 1B                      		.byte	1BH
+000001C8 4B467E36                		.byte	"KF~6b"
+         62                      
+000001CD 1B                      		.byte	1BH
+000001CE 48                      		.byte	"H"
+000001CF 0D0A                    		.byte	0DH,0AH
+000001D1 20203130                		.byte	"  100"
+         30                      
+000001D6 1B                      		.byte	1BH
+000001D7 4B315F                  		.byte	"K1_"
+000001DA 1B                      		.byte	1BH
+000001DB 48202020                		.byte	"H             ***"
+         20202020                
+         20202020                
+         20202A2A                
+         2A                      
+000001EC 1B                      		.byte	1BH
+000001ED 4B4B67                  		.byte	"KKg"
+000001F0 1B                      		.byte	1BH
+000001F1 48                      		.byte	"H"
+000001F2 0D0A                    		.byte	0DH,0AH
+000001F4 20203530                		.byte	"  500"
+         30                      
+000001F9 1B                      		.byte	1BH
+000001FA 4B315F                  		.byte	"K1_"
+000001FD 1B                      		.byte	1BH
+000001FE 48202020                		.byte	"H             ***"
+         20202020                
+         20202020                
+         20202A2A                
+         2A                      
+0000020F 1B                      		.byte	1BH
+00000210 4B4B67                  		.byte	"KKg"
+00000213 1B                      		.byte	1BH
+00000214 48                      		.byte	"H"
+00000215 0D0A                    		.byte	0DH,0AH
+00000217 20203130                		.byte	"  1000"
+         3030                    
+0000021D 1B                      		.byte	1BH
+0000021E 4B315F                  		.byte	"K1_"
+00000221 1B                      		.byte	1BH
+00000222 48202020                		.byte	"H            ***"
+         20202020                
+         20202020                
+         202A2A2A                
+00000232 1B                      		.byte	1BH
+00000233 4B4B67                  		.byte	"KKg"
+00000236 1B                      		.byte	1BH
+00000237 48                      		.byte	"H"
+00000238 0D0A0D0A                		.byte	0DH,0AH,0DH,0AH,1BH
+         1B                      
+0000023D 4B4A5635                		.byte	"KJV5Q"
+         51                      
+00000242 1B                      		.byte	1BH
+00000243 48202020                		.byte	"H                ***"
+         20202020                
+         20202020                
+         20202020                
+         202A2A2A                
+00000257 1B                      		.byte	1BH
+00000258 4B3273                  		.byte	"K2s"
+0000025B 1B                      		.byte	1BH
+0000025C 48                      		.byte	"H"
+0000025D 0D0A0D0A                		.byte	0DH,0AH,0DH,0AH
+00000261 313030                  		.byte	"100"
+00000264 1B                      		.byte	1BH
+00000265 4B315F4A                		.byte	"K1_J'$$=P$7"
+         2724243D                
+         502437                  
+00000270 1B                      		.byte	1BH
+00000271 48202020                		.byte	"H       ***"
+         20202020                
+         2A2A2A                  
+0000027C 1B                      		.byte	1BH
+0000027D 4B4B67                  		.byte	"KKg"
+00000280 1B                      		.byte	1BH
+00000281 48                      		.byte	"H"
+00000282 0D0A0D0A                		.byte	0DH,0AH,0DH,0AH,1BH
+         1B                      
+00000287 4B333049                		.byte	"K30It%Q%k%9"
+         74255125                
+         6B2539                  
+00000292 1B                      		.byte	1BH
+00000293 48202020                		.byte	"H          ***"
+         20202020                
+         2020202A                
+         2A2A                    
+000002A1 1B                      		.byte	1BH
+000002A2 4B3273                  		.byte	"K2s"
+000002A5 1B                      		.byte	1BH
+000002A6 48                      		.byte	"H"
+000002A7 0D0A0D0A                		.byte	0DH,0AH,0DH,0AH,0BH
+         0B                      
+000002AC                         _tPrinData_Footer:
+000002AC 0D0A0D0A                		.byte	0DH,0AH,0DH,0AH,0DH,0AH,0DH,0AH,0DH,0AH,0DH,0AH,0DH,0AH,0BH
+         0D0A0D0A                
+         0D0A0D0A                
+         0D0A0B                  
+                                 		.END
+
+Information List
+
+TOTAL ERROR(S)    00000
+TOTAL WARNING(S)  00000
+TOTAL LINE(S)     01035   LINES
+
+Section List
+
+Attr         Size               Name
+CODE     0000001332(00000534H)  P
+ROMDATA  0000000699(000002BBH)  C_1
+
+Cpu Type
+
+-ISA=RXV2 -NOFPU
+
+Command Parameter
+
+-subcommand=C:\Users\user\AppData\Local\Temp\$ccrx\$ccrx\printer.src.cmd
+    -nologo
+    -isa=rxv2
+    -nofpu
+    -define=__RXV2=1
+    -fint_register=0
+    -debug
+    -endian=little
+-listfile=C:\work\program\GEX32\GEX32_A1.03\DefaultBuild\printer.lst
+-output=C:\work\program\GEX32\GEX32_A1.03\DefaultBuild\printer.obj

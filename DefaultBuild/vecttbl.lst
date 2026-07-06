@@ -1,0 +1,90 @@
+* RX FAMILY ASSEMBLER V2.03.00.01 [24 Oct 2014] *  SOURCE LIST  Wed Aug 31 16:26:02 2016
+
+LOC.     OBJ.              0XMDA SOURCE STATEMENT
+
+                                 ;RX Family C/C++ Compiler (V2.03.00.03 [04 Dec 2014])  31-Aug-2016 16:26:02
+                                 
+                                 ;*** CPU TYPE ***
+                                 
+                                 ;-ISA=RXV2
+                                 
+                                 ;*** COMMAND PARAMETER ***
+                                 
+                                 ;-output=src=vecttbl.src
+                                 ;-isa=rxv2
+                                 ;-nofpu
+                                 ;-lang=c
+                                 ;-include=.
+                                 ;-obj_path=DefaultBuild
+                                 ;-debug
+                                 ;-listfile=DefaultBuild
+                                 ;-optimize=0
+                                 ;-nologo
+                                 ;vecttbl.c
+                                 
+                                 		.glb	_Fixed_Vectors
+                                 		.glb	_id_code
+                                 		.glb	__MDEreg
+                                 		.glb	_Excep_SuperVisorInst
+                                 		.glb	_Dummy
+                                 		.glb	_Excep_UndefinedInst
+                                 		.glb	_NonMaskableInterrupt
+                                 		.glb	_PowerON_Reset_PC
+                                 		.SECTION	FIXEDVECT,ROMDATA,ALIGN=4
+00000000                         _Fixed_Vectors:
+00000000 rrrrrrrr                		.lword	_Excep_SuperVisorInst
+00000004 rrrrrrrr                		.lword	_Dummy
+00000008 rrrrrrrr                		.lword	_Dummy
+0000000C rrrrrrrr                		.lword	_Excep_UndefinedInst
+00000010 rrrrrrrr                		.lword	_Dummy
+00000014 rrrrrrrr                		.lword	_Dummy
+00000018 rrrrrrrr                		.lword	_Dummy
+0000001C rrrrrrrr                		.lword	_Dummy
+00000020 rrrrrrrr                		.lword	_Dummy
+00000024 rrrrrrrr                		.lword	_Dummy
+00000028 rrrrrrrr                		.lword	_NonMaskableInterrupt
+0000002C rrrrrrrr                		.lword	_PowerON_Reset_PC
+                                 		.SECTION	$ADDR_C_FFFFFF80,ROMDATA
+                                 
+FFFFFF80                         		.ORG		0FFFFFF80H
+FFFFFF80                         __MDEreg:
+FFFFFF80 FFFFFFFF                		.lword	0FFFFFFFFH
+                                 		.SECTION	$ADDR_C_FFFFFFA0,ROMDATA
+                                 
+FFFFFFA0                         		.ORG		0FFFFFFA0H
+FFFFFFA0                         _id_code:
+FFFFFFA0 FFFFFFFF                		.lword	0FFFFFFFFH
+FFFFFFA4 FFFFFFFF                		.lword	0FFFFFFFFH
+FFFFFFA8 FFFFFFFF                		.lword	0FFFFFFFFH
+FFFFFFAC FFFFFFFF                		.lword	0FFFFFFFFH
+                                 		.END
+
+Information List
+
+TOTAL ERROR(S)    00000
+TOTAL WARNING(S)  00000
+TOTAL LINE(S)     00056   LINES
+
+Section List
+
+Attr         Size               Name
+ROMDATA  0000000048(00000030H)  FIXEDVECT
+ROMDATA  0000000004(00000004H)  $ADDR_C_FFFFFF80
+ROMDATA  0000000016(00000010H)  $ADDR_C_FFFFFFA0
+
+Cpu Type
+
+-ISA=RXV2 -NOFPU
+
+Command Parameter
+
+-subcommand=C:\Users\user\AppData\Local\Temp\$ccrx\$ccrx\vecttbl.src.cmd
+    -nologo
+    -isa=rxv2
+    -nofpu
+    -define=__RXV2=1
+    -fint_register=0
+    -debug
+    -endian=little
+-listfile=C:\work\program\GEX32\GEX32_A1.03\DefaultBuild\vecttbl.lst
+-output=C:\work\program\GEX32\GEX32_A1.03\DefaultBuild\vecttbl.obj

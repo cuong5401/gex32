@@ -1,0 +1,318 @@
+* RX FAMILY ASSEMBLER V2.03.00.01 [24 Oct 2014] *  SOURCE LIST  Wed Aug 31 16:26:06 2016
+
+LOC.     OBJ.              0XMDA SOURCE STATEMENT
+
+                                 ;RX Family C/C++ Compiler (V2.03.00.03 [04 Dec 2014])  31-Aug-2016 16:26:06
+                                 
+                                 ;*** CPU TYPE ***
+                                 
+                                 ;-ISA=RXV2
+                                 
+                                 ;*** COMMAND PARAMETER ***
+                                 
+                                 ;-output=src=timer.src
+                                 ;-isa=rxv2
+                                 ;-nofpu
+                                 ;-lang=c
+                                 ;-include=.
+                                 ;-obj_path=DefaultBuild
+                                 ;-debug
+                                 ;-listfile=DefaultBuild
+                                 ;-optimize=0
+                                 ;-nologo
+                                 ;timer.c
+                                 
+                                 		.glb	__gTimerStatus
+                                 		.glb	_gTmSwitch
+                                 		.glb	_gTmMode
+                                 		.glb	_gTmHopperNend
+                                 		.glb	_gTmBillConet
+                                 		.glb	_gTmBillDisp
+                                 		.glb	_gTmMoneyRun
+                                 		.glb	_gTmPulseWait
+                                 		.glb	_gTmItem
+                                 		.glb	_gTmItemBoard
+                                 		.glb	_gTmItemErr
+                                 		.glb	_gTmErrDisp
+                                 		.glb	_gTmReturn
+                                 		.glb	__gMainStatus
+                                 		.glb	__gErrStatus
+                                 		.glb	__gBillReq
+                                 		.glb	_gPrinCom
+                                 		.glb	_gPcCom
+                                 		.glb	_mTimer
+                                 		.SECTION	P,CODE
+00000000                         _mTimer:
+                                 		.STACK	_mTimer=4
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\timer.c",17
+00000000 FBE2rrrrrrrr            		MOV.L #__gTimerStatus, R14
+00000006 58EE                    		MOVU.B [R14], R14
+00000008 681E                    		SHLR #01H, R14
+0000000A 641E                    		AND #01H, R14
+0000000C 611E                    		CMP #01H, R14
+0000000E 3Brrrr               W  		BNE L51
+00000011                         L11:	; bb1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\timer.c",19
+00000011 FBE2rrrrrrrr            		MOV.L #__gTimerStatus, R14
+00000017 F0E9                    		BCLR #01H, [R14].B
+00000019                         L12:	; bb1.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\timer.c",22
+00000019 FBE2rrrrrrrr            		MOV.L #_gTmSwitch, R14
+0000001F 58EE                    		MOVU.B [R14], R14
+00000021 610E                    		CMP #00H, R14
+00000023 2Brr                    		BLE L19
+00000025                         L13:	; bb5
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\timer.c",24
+00000025 FBE2rrrrrrrr            		MOV.L #_gTmSwitch, R14
+0000002B 58EF                    		MOVU.B [R14], R15
+0000002D 601F                    		SUB #01H, R15
+0000002F C3EF                    		MOV.B R15, [R14]
+00000031                         L14:	; bb5.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\timer.c",27
+00000031 FBE2rrrrrrrr            		MOV.L #_gTmSwitch, R14
+00000037 58EE                    		MOVU.B [R14], R14
+00000039 610E                    		CMP #00H, R14
+0000003B 21rr                    		BNE L19
+0000003D                         L15:	; bb9
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\timer.c",29
+0000003D FBE2rrrrrrrr            		MOV.L #_gTmSwitch, R14
+00000043 F8E432                  		MOV.B #32H, [R14]
+00000046                         L16:	; bb9.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\timer.c",31
+00000046 FBE2rrrrrrrr            		MOV.L #__gMainStatus, R14
+0000004C 58EE                    		MOVU.B [R14], R14
+0000004E FD81EF                  		SHLR #01H, R14, R15
+00000051 7C0F                    		BTST #00H, R15
+00000053 7A1E                    		BCLR #01H, R14
+00000055 21rr                    		BNE L18
+00000057                         L17:	; bb11
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\timer.c",33
+00000057 781E                    		BSET #01H, R14
+00000059 FBF2rrrrrrrr            		MOV.L #__gMainStatus, R15
+0000005F C3FE                    		MOV.B R14, [R15]
+00000061 08                   S  		BRA L19
+00000062                         L18:	; bb15
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\timer.c",37
+00000062 FBF2rrrrrrrr            		MOV.L #__gMainStatus, R15
+00000068 C3FE                    		MOV.B R14, [R15]
+0000006A                         L19:	; bb38
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\timer.c",43
+0000006A FBE2rrrrrrrr            		MOV.L #_gTmMode, R14
+00000070 5CEE                    		MOVU.W [R14], R14
+00000072 610E                    		CMP #00H, R14
+00000074 2Brr                    		BLE L21
+00000076                         L20:	; bb39
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\timer.c",45
+00000076 FBE2rrrrrrrr            		MOV.L #_gTmMode, R14
+0000007C DCEF                    		MOV.W [R14], R15
+0000007E 601F                    		SUB #01H, R15
+00000080 D3EF                    		MOV.W R15, [R14]
+00000082                         L21:	; bb48
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\timer.c",49
+00000082 FBE2rrrrrrrr            		MOV.L #_gTmHopperNend, R14
+00000088 58EE                    		MOVU.B [R14], R14
+0000008A 610E                    		CMP #00H, R14
+0000008C 2Brr                    		BLE L23
+0000008E                         L22:	; bb49
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\timer.c",51
+0000008E FBE2rrrrrrrr            		MOV.L #_gTmHopperNend, R14
+00000094 58EF                    		MOVU.B [R14], R15
+00000096 601F                    		SUB #01H, R15
+00000098 C3EF                    		MOV.B R15, [R14]
+0000009A                         L23:	; bb58
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\timer.c",55
+0000009A FBE2rrrrrrrr            		MOV.L #_gTmMoneyRun, R14
+000000A0 58EE                    		MOVU.B [R14], R14
+000000A2 610E                    		CMP #00H, R14
+000000A4 2Brr                    		BLE L27
+000000A6                         L24:	; bb59
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\timer.c",57
+000000A6 FBE2rrrrrrrr            		MOV.L #_gTmMoneyRun, R14
+000000AC 58EF                    		MOVU.B [R14], R15
+000000AE 601F                    		SUB #01H, R15
+000000B0 C3EF                    		MOV.B R15, [R14]
+000000B2                         L25:	; bb59.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\timer.c",58
+000000B2 FBE2rrrrrrrr            		MOV.L #_gTmMoneyRun, R14
+000000B8 58EE                    		MOVU.B [R14], R14
+000000BA 610E                    		CMP #00H, R14
+000000BC 18                   S  		BNE L27
+000000BD                         L26:	; bb63
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\timer.c",60
+000000BD FBE2rrrrrrrr            		MOV.L #__gBillReq, R14
+000000C3 F0E0                    		BSET #00H, [R14].B
+000000C5                         L27:	; bb79
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\timer.c",65
+000000C5 FBE2rrrrrrrr            		MOV.L #_gTmBillDisp, R14
+000000CB 5CEE                    		MOVU.W [R14], R14
+000000CD 610E                    		CMP #00H, R14
+000000CF 2Brr                    		BLE L29
+000000D1                         L28:	; bb80
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\timer.c",67
+000000D1 FBE2rrrrrrrr            		MOV.L #_gTmBillDisp, R14
+000000D7 DCEF                    		MOV.W [R14], R15
+000000D9 601F                    		SUB #01H, R15
+000000DB D3EF                    		MOV.W R15, [R14]
+000000DD                         L29:	; bb89
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\timer.c",71
+000000DD FBE2rrrrrrrr            		MOV.L #_gTmBillConet, R14
+000000E3 5CEE                    		MOVU.W [R14], R14
+000000E5 610E                    		CMP #00H, R14
+000000E7 2Brr                    		BLE L33
+000000E9                         L30:	; bb90
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\timer.c",73
+000000E9 FBE2rrrrrrrr            		MOV.L #_gTmBillConet, R14
+000000EF DCEF                    		MOV.W [R14], R15
+000000F1 601F                    		SUB #01H, R15
+000000F3 D3EF                    		MOV.W R15, [R14]
+000000F5                         L31:	; bb90.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\timer.c",74
+000000F5 FBE2rrrrrrrr            		MOV.L #_gTmBillConet, R14
+000000FB 5CEE                    		MOVU.W [R14], R14
+000000FD 610E                    		CMP #00H, R14
+000000FF 18                   S  		BNE L33
+00000100                         L32:	; bb94
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\timer.c",76
+00000100 FBE2rrrrrrrr            		MOV.L #__gErrStatus, R14
+00000106 F0E3                    		BSET #03H, [R14].B
+00000108                         L33:	; bb110
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\timer.c",81
+00000108 FBE2rrrrrrrr            		MOV.L #_gPrinCom, R14
+0000010E 5CEE                    		MOVU.W [R14], R14
+00000110 610E                    		CMP #00H, R14
+00000112 2Brr                    		BLE L35
+00000114                         L34:	; bb111
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\timer.c",83
+00000114 FBE2rrrrrrrr            		MOV.L #_gPrinCom, R14
+0000011A DCEF                    		MOV.W [R14], R15
+0000011C 601F                    		SUB #01H, R15
+0000011E D3EF                    		MOV.W R15, [R14]
+00000120                         L35:	; bb120
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\timer.c",87
+00000120 FB12rrrrrrrr            		MOV.L #_gPcCom, R1
+00000126 B091                    		MOVU.B 02H[R1], R1
+00000128 6101                    		CMP #00H, R1
+0000012A 2Brr                    		BLE L37
+0000012C                         L36:	; bb121
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\timer.c",89
+0000012C FB12rrrrrrrr            		MOV.L #_gPcCom, R1
+00000132 B092                    		MOVU.B 02H[R1], R2
+00000134 6012                    		SUB #01H, R2
+00000136 8092                    		MOV.B R2, 02H[R1]
+00000138                         L37:	; bb130
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\timer.c",93
+00000138 FB12rrrrrrrr            		MOV.L #_gPcCom, R1
+0000013E B099                    		MOVU.B 03H[R1], R1
+00000140 6101                    		CMP #00H, R1
+00000142 2Brr                    		BLE L39
+00000144                         L38:	; bb131
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\timer.c",95
+00000144 FB12rrrrrrrr            		MOV.L #_gPcCom, R1
+0000014A B09A                    		MOVU.B 03H[R1], R2
+0000014C 6012                    		SUB #01H, R2
+0000014E 809A                    		MOV.B R2, 03H[R1]
+00000150                         L39:	; bb140
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\timer.c",99
+00000150 FBE2rrrrrrrr            		MOV.L #_gTmPulseWait, R14
+00000156 58EE                    		MOVU.B [R14], R14
+00000158 610E                    		CMP #00H, R14
+0000015A 2Brr                    		BLE L41
+0000015C                         L40:	; bb141
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\timer.c",101
+0000015C FBE2rrrrrrrr            		MOV.L #_gTmPulseWait, R14
+00000162 58EF                    		MOVU.B [R14], R15
+00000164 601F                    		SUB #01H, R15
+00000166 C3EF                    		MOV.B R15, [R14]
+00000168                         L41:	; bb150
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\timer.c",105
+00000168 FBE2rrrrrrrr            		MOV.L #_gTmItem, R14
+0000016E 58EE                    		MOVU.B [R14], R14
+00000170 610E                    		CMP #00H, R14
+00000172 2Brr                    		BLE L43
+00000174                         L42:	; bb151
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\timer.c",107
+00000174 FBE2rrrrrrrr            		MOV.L #_gTmItem, R14
+0000017A 58EF                    		MOVU.B [R14], R15
+0000017C 601F                    		SUB #01H, R15
+0000017E C3EF                    		MOV.B R15, [R14]
+00000180                         L43:	; bb160
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\timer.c",111
+00000180 FBE2rrrrrrrr            		MOV.L #_gTmItemBoard, R14
+00000186 58EE                    		MOVU.B [R14], R14
+00000188 610E                    		CMP #00H, R14
+0000018A 2Brr                    		BLE L45
+0000018C                         L44:	; bb161
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\timer.c",113
+0000018C FBE2rrrrrrrr            		MOV.L #_gTmItemBoard, R14
+00000192 58EF                    		MOVU.B [R14], R15
+00000194 601F                    		SUB #01H, R15
+00000196 C3EF                    		MOV.B R15, [R14]
+00000198                         L45:	; bb170
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\timer.c",117
+00000198 FBE2rrrrrrrr            		MOV.L #_gTmItemErr, R14
+0000019E 58EE                    		MOVU.B [R14], R14
+000001A0 610E                    		CMP #00H, R14
+000001A2 2Brr                    		BLE L47
+000001A4                         L46:	; bb171
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\timer.c",119
+000001A4 FBE2rrrrrrrr            		MOV.L #_gTmItemErr, R14
+000001AA 58EF                    		MOVU.B [R14], R15
+000001AC 601F                    		SUB #01H, R15
+000001AE C3EF                    		MOV.B R15, [R14]
+000001B0                         L47:	; bb180
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\timer.c",131
+000001B0 FBE2rrrrrrrr            		MOV.L #_gTmErrDisp, R14
+000001B6 5CEE                    		MOVU.W [R14], R14
+000001B8 610E                    		CMP #00H, R14
+000001BA 2Brr                    		BLE L49
+000001BC                         L48:	; bb181
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\timer.c",133
+000001BC FBE2rrrrrrrr            		MOV.L #_gTmErrDisp, R14
+000001C2 DCEF                    		MOV.W [R14], R15
+000001C4 601F                    		SUB #01H, R15
+000001C6 D3EF                    		MOV.W R15, [R14]
+000001C8                         L49:	; bb190
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\timer.c",138
+000001C8 FBE2rrrrrrrr            		MOV.L #_gTmReturn, R14
+000001CE 5CEE                    		MOVU.W [R14], R14
+000001D0 610E                    		CMP #00H, R14
+000001D2 2Brr                    		BLE L51
+000001D4                         L50:	; bb191
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\timer.c",140
+000001D4 FBE2rrrrrrrr            		MOV.L #_gTmReturn, R14
+000001DA DCEF                    		MOV.W [R14], R15
+000001DC 601F                    		SUB #01H, R15
+000001DE D3EF                    		MOV.W R15, [R14]
+000001E0 02                      		RTS
+000001E1                         L51:	; return
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\timer.c",143
+000001E1 02                      		RTS
+                                 		.END
+
+Information List
+
+TOTAL ERROR(S)    00000
+TOTAL WARNING(S)  00000
+TOTAL LINE(S)     00286   LINES
+
+Section List
+
+Attr         Size               Name
+CODE     0000000482(000001E2H)  P
+
+Cpu Type
+
+-ISA=RXV2 -NOFPU
+
+Command Parameter
+
+-subcommand=C:\Users\user\AppData\Local\Temp\$ccrx\$ccrx\timer.src.cmd
+    -nologo
+    -isa=rxv2
+    -nofpu
+    -define=__RXV2=1
+    -fint_register=0
+    -debug
+    -endian=little
+-listfile=C:\work\program\GEX32\GEX32_A1.03\DefaultBuild\timer.lst
+-output=C:\work\program\GEX32\GEX32_A1.03\DefaultBuild\timer.obj

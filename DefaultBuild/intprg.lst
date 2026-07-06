@@ -1,0 +1,3346 @@
+* RX FAMILY ASSEMBLER V2.03.00.01 [24 Oct 2014] *  SOURCE LIST  Wed Aug 31 16:26:01 2016
+
+LOC.     OBJ.              0XMDA SOURCE STATEMENT
+
+                                 ;RX Family C/C++ Compiler (V2.03.00.03 [04 Dec 2014])  31-Aug-2016 16:26:01
+                                 
+                                 ;*** CPU TYPE ***
+                                 
+                                 ;-ISA=RXV2
+                                 
+                                 ;*** COMMAND PARAMETER ***
+                                 
+                                 ;-output=src=intprg.src
+                                 ;-isa=rxv2
+                                 ;-nofpu
+                                 ;-lang=c
+                                 ;-include=.
+                                 ;-obj_path=DefaultBuild
+                                 ;-debug
+                                 ;-listfile=DefaultBuild
+                                 ;-optimize=0
+                                 ;-nologo
+                                 ;intprg.c
+                                 
+                                 		.glb	__gTimerStatus
+                                 		.glb	_gTmVer
+                                 		.glb	_gTm10ms
+                                 		.glb	_gTmHopper
+                                 		.glb	_gTmHopperOut
+                                 		.glb	_gTmPrinWait
+                                 		.glb	_gTmPcWait
+                                 		.glb	_gTmPulseA
+                                 		.glb	_gTmPulseB
+                                 		.glb	_gTmItemChk
+                                 		.glb	_gTm500Chk
+                                 		.glb	_gTmEeprom
+                                 		.glb	_gTmEepromWait
+                                 		.glb	_gSendCnt
+                                 		.glb	_gDispData
+                                 		.glb	_gBlueLED
+                                 		.glb	_gKeyInput
+                                 		.glb	_gKeyBuf
+                                 		.glb	_gKeyChat
+                                 		.glb	__gKeyFix
+                                 		.glb	__gMainStatus
+                                 		.glb	__gStandbyInput
+                                 		.glb	_gStandbyChat
+                                 		.glb	_gHopperCtrl
+                                 		.glb	_gBillCom
+                                 		.glb	_gBILLCOM_RX_BUF
+                                 		.glb	_gBILLCOM_RX_SIZE
+                                 		.glb	__gMoneyStatus
+                                 		.glb	_gPrinCom
+                                 		.glb	__gPrinterCom
+                                 		.glb	_gPcCom
+                                 		.glb	__gPcCom
+                                 		.glb	_gEepromTxBuf
+                                 		.glb	_gEepromRxBuf
+                                 		.glb	_gEepromTxPtr
+                                 		.glb	_gEepromRxPtr
+                                 		.glb	_gEepromSize
+                                 		.glb	_gEepromReadSize
+                                 		.glb	__gEepromStatus
+                                 		.glb	_Excep_SuperVisorInst
+                                 		.glb	_Excep_UndefinedInst
+                                 		.glb	_NonMaskableInterrupt
+                                 		.glb	_Dummy
+                                 		.glb	_Excep_BRK
+                                 		.glb	_Excep_BSC_BUSERR
+                                 		.glb	_Excep_FCU_FIFERR
+                                 		.glb	_Excep_FCU_FRDYI
+                                 		.glb	_Excep_ICU_SWINT
+                                 		.glb	_Excep_CMT0_CMI0
+                                 		.glb	_Excep_CMT1_CMI1
+                                 		.glb	_Excep_CMT2_CMI2
+                                 		.glb	_Excep_CMT3_CMI3
+                                 		.glb	_Excep_CAC_FERRF
+                                 		.glb	_Excep_CAC_MENDF
+                                 		.glb	_Excep_CAC_OVFF
+                                 		.glb	_Excep_RSPI0_SPEI0
+                                 		.glb	_Excep_RSPI0_SPRI0
+                                 		.glb	_Excep_RSPI0_SPTI0
+                                 		.glb	_Excep_RSPI0_SPII0
+                                 		.glb	_Excep_DOC_DOPCF
+                                 		.glb	_Excep_CMPB_CMPB0
+                                 		.glb	_Excep_CMPB_CMPB1
+                                 		.glb	_Excep_RTC_CUP
+                                 		.glb	_Excep_ICU_IRQ0
+                                 		.glb	_Excep_ICU_IRQ1
+                                 		.glb	_Excep_ICU_IRQ2
+                                 		.glb	_Excep_ICU_IRQ3
+                                 		.glb	_Excep_ICU_IRQ4
+                                 		.glb	_Excep_ICU_IRQ5
+                                 		.glb	_Excep_ICU_IRQ6
+                                 		.glb	_Excep_ICU_IRQ7
+                                 		.glb	_Excep_LVD_LVD1
+                                 		.glb	_Excep_LVD_LVD2
+                                 		.glb	_Excep_RTC_ALM
+                                 		.glb	_Excep_RTC_PRD
+                                 		.glb	_Excep_S12AD_S12ADI0
+                                 		.glb	_Excep_S12AD_GBADI
+                                 		.glb	_Excep_ELC_ELSR18I
+                                 		.glb	_Excep_ELC_ELSR19I
+                                 		.glb	_Excep_MTU0_TGIA0
+                                 		.glb	_Excep_MTU0_TGIB0
+                                 		.glb	_Excep_MTU0_TGIC0
+                                 		.glb	_Excep_MTU0_TGID0
+                                 		.glb	_Excep_MTU0_TCIV0
+                                 		.glb	_Excep_MTU0_TGIE0
+                                 		.glb	_Excep_MTU0_TGIF0
+                                 		.glb	_Excep_MTU1_TGIA1
+                                 		.glb	_Excep_MTU1_TGIB1
+                                 		.glb	_Excep_MTU1_TCIV1
+                                 		.glb	_Excep_MTU1_TCIU1
+                                 		.glb	_Excep_MTU2_TGIA2
+                                 		.glb	_Excep_MTU2_TGIB2
+                                 		.glb	_Excep_MTU2_TCIV2
+                                 		.glb	_Excep_MTU2_TCIU2
+                                 		.glb	_Excep_MTU3_TGIA3
+                                 		.glb	_Excep_MTU3_TGIB3
+                                 		.glb	_Excep_MTU3_TGIC3
+                                 		.glb	_Excep_MTU3_TGID3
+                                 		.glb	_Excep_MTU3_TCIV3
+                                 		.glb	_Excep_MTU4_TGIA4
+                                 		.glb	_Excep_MTU4_TGIB4
+                                 		.glb	_Excep_MTU4_TGIC4
+                                 		.glb	_Excep_MTU4_TGID4
+                                 		.glb	_Excep_MTU4_TCIV4
+                                 		.glb	_Excep_MTU5_TGIU5
+                                 		.glb	_Excep_MTU5_TGIV5
+                                 		.glb	_Excep_MTU5_TGIW5
+                                 		.glb	_Excep_TPU0_TGI0A
+                                 		.glb	_Excep_TPU0_TGI0B
+                                 		.glb	_Excep_TPU0_TGI0C
+                                 		.glb	_Excep_TPU0_TGI0D
+                                 		.glb	_Excep_TPU0_TCI0V
+                                 		.glb	_Excep_TPU1_TGI1A
+                                 		.glb	_Excep_TPU1_TGI1B
+                                 		.glb	_Excep_TPU1_TCI1V
+                                 		.glb	_Excep_TPU1_TCI1U
+                                 		.glb	_Excep_TPU2_TGI2A
+                                 		.glb	_Excep_TPU2_TGI2B
+                                 		.glb	_Excep_TPU2_TCI2V
+                                 		.glb	_Excep_TPU2_TCI2U
+                                 		.glb	_Excep_TPU3_TGI3A
+                                 		.glb	_Excep_TPU3_TGI3B
+                                 		.glb	_Excep_TPU3_TGI3C
+                                 		.glb	_Excep_TPU3_TGI3D
+                                 		.glb	_Excep_TPU3_TCI3V
+                                 		.glb	_Excep_TPU4_TGI4A
+                                 		.glb	_Excep_TPU4_TGI4B
+                                 		.glb	_Excep_TPU4_TCI4V
+                                 		.glb	_Excep_TPU4_TCI4U
+                                 		.glb	_Excep_TPU5_TGI5A
+                                 		.glb	_Excep_TPU5_TGI5B
+                                 		.glb	_Excep_TPU5_TCI5V
+                                 		.glb	_Excep_TPU5_TCI5U
+                                 		.glb	_Excep_POE_OEI1
+                                 		.glb	_Excep_POE_OEI2
+                                 		.glb	_Excep_TMR0_CMIA0
+                                 		.glb	_Excep_TMR0_CMIB0
+                                 		.glb	_Excep_TMR0_OVI0
+                                 		.glb	_Excep_TMR1_CMIA1
+                                 		.glb	_Excep_TMR1_CMIB1
+                                 		.glb	_Excep_TMR1_OVI1
+                                 		.glb	_Excep_TMR2_CMIA2
+                                 		.glb	_Excep_TMR2_CMIB2
+                                 		.glb	_Excep_TMR2_OVI2
+                                 		.glb	_Excep_TMR3_CMIA3
+                                 		.glb	_Excep_TMR3_CMIB3
+                                 		.glb	_Excep_TMR3_OVI3
+                                 		.glb	_Excep_SCI2_ERI2
+                                 		.glb	_Excep_SCI2_RXI2
+                                 		.glb	_Excep_SCI2_TXI2
+                                 		.glb	_Excep_SCI2_TEI2
+                                 		.glb	_Excep_SCI3_ERI3
+                                 		.glb	_Excep_SCI3_RXI3
+                                 		.glb	_Excep_SCI3_TXI3
+                                 		.glb	_Excep_SCI3_TEI3
+                                 		.glb	_Excep_SCI4_ERI4
+                                 		.glb	_Excep_SCI4_RXI4
+                                 		.glb	_Excep_SCI4_TXI4
+                                 		.glb	_Excep_SCI4_TEI4
+                                 		.glb	_Excep_DMAC_DMAC0I
+                                 		.glb	_Excep_DMAC_DMAC1I
+                                 		.glb	_Excep_DMAC_DMAC2I
+                                 		.glb	_Excep_DMAC_DMAC3I
+                                 		.glb	_Excep_SCI7_ERI7
+                                 		.glb	_Excep_SCI7_RXI7
+                                 		.glb	_Excep_SCI7_TXI7
+                                 		.glb	_Excep_SCI7_TEI7
+                                 		.glb	_Excep_SCI10_ERI10
+                                 		.glb	_Excep_SCI10_RXI10
+                                 		.glb	_Excep_SCI10_TXI10
+                                 		.glb	_Excep_SCI10_TEI10
+                                 		.glb	_Excep_SCI0_ERI0
+                                 		.glb	_Excep_SCI0_RXI0
+                                 		.glb	_Excep_SCI0_TXI0
+                                 		.glb	_Excep_SCI0_TEI0
+                                 		.glb	_Excep_SCI1_ERI1
+                                 		.glb	_Excep_SCI1_RXI1
+                                 		.glb	_Excep_SCI1_TXI1
+                                 		.glb	_Excep_SCI1_TEI1
+                                 		.glb	_Excep_SCI5_ERI5
+                                 		.glb	_Excep_SCI5_RXI5
+                                 		.glb	_Excep_SCI5_TXI5
+                                 		.glb	_Excep_SCI5_TEI5
+                                 		.glb	_Excep_SCI6_ERI6
+                                 		.glb	_Excep_SCI6_RXI6
+                                 		.glb	_Excep_SCI6_TXI6
+                                 		.glb	_Excep_SCI6_TEI6
+                                 		.glb	_Excep_SCI8_ERI8
+                                 		.glb	_Excep_SCI8_RXI8
+                                 		.glb	_Excep_SCI8_TXI8
+                                 		.glb	_Excep_SCI8_TEI8
+                                 		.glb	_Excep_SCI9_ERI9
+                                 		.glb	_Excep_SCI9_RXI9
+                                 		.glb	_Excep_SCI9_TXI9
+                                 		.glb	_Excep_SCI9_TEI9
+                                 		.glb	_Excep_SCI12_ERI12
+                                 		.glb	_Excep_SCI12_RXI12
+                                 		.glb	_Excep_SCI12_TXI12
+                                 		.glb	_Excep_SCI12_TEI12
+                                 		.glb	_Excep_SCI12_SCIX0
+                                 		.glb	_Excep_SCI12_SCIX1
+                                 		.glb	_Excep_SCI12_SCIX2
+                                 		.glb	_Excep_SCI12_SCIX3
+                                 		.glb	_Excep_RIIC0_EEI0
+                                 		.glb	_Excep_RIIC0_RXI0
+                                 		.glb	_Excep_RIIC0_TXI0
+                                 		.glb	_Excep_RIIC0_TEI0
+                                 		.glb	_Excep_SCI11_ERI11
+                                 		.glb	_Excep_SCI11_RXI11
+                                 		.glb	_Excep_SCI11_TXI11
+                                 		.glb	_Excep_SCI11_TEI11
+                                 		.SECTION	PIntPRG,CODE
+00000000                         _Excep_SuperVisorInst:
+                                 		.STACK	_Excep_SuperVisorInst=8
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",27
+00000000 7F95                    		RTE
+00000002                         _Excep_UndefinedInst:
+                                 		.STACK	_Excep_UndefinedInst=8
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",30
+00000002 7F95                    		RTE
+00000004                         _NonMaskableInterrupt:
+                                 		.STACK	_NonMaskableInterrupt=8
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",33
+00000004 7F95                    		RTE
+00000006                         _Dummy:
+                                 		.STACK	_Dummy=8
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",36
+00000006 7F95                    		RTE
+00000008                         _Excep_BRK:
+                                 		.STACK	_Excep_BRK=8
+                                 		.RVECTOR	0,_Excep_BRK
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",39
+00000008 7F96                    		WAIT
+0000000A 7F95                    		RTE
+0000000C                         _Excep_BSC_BUSERR:
+                                 		.STACK	_Excep_BSC_BUSERR=8
+                                 		.RVECTOR	16,_Excep_BSC_BUSERR
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",42
+0000000C 7F95                    		RTE
+0000000E                         _Excep_FCU_FIFERR:
+                                 		.STACK	_Excep_FCU_FIFERR=8
+                                 		.RVECTOR	21,_Excep_FCU_FIFERR
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",45
+0000000E 7F95                    		RTE
+00000010                         _Excep_FCU_FRDYI:
+                                 		.STACK	_Excep_FCU_FRDYI=8
+                                 		.RVECTOR	23,_Excep_FCU_FRDYI
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",48
+00000010 7F95                    		RTE
+00000012                         _Excep_ICU_SWINT:
+                                 		.STACK	_Excep_ICU_SWINT=8
+                                 		.RVECTOR	27,_Excep_ICU_SWINT
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",51
+00000012 7F95                    		RTE
+00000014                         _Excep_CMT0_CMI0:
+                                 		.STACK	_Excep_CMT0_CMI0=28
+                                 		.RVECTOR	28,_Excep_CMT0_CMI0
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",54
+00000014 6E13                    		PUSHM R1-R3
+00000016 6080                    		SUB #08H, R0
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",63
+00000018 FB12rrrrrrrr            		MOV.L #_gTmEeprom, R1
+0000001E 5811                    		MOVU.B [R1], R1
+00000020 6101                    		CMP #00H, R1
+00000022 2Brr                    		BLE L21
+00000024                         L20:	; bb3
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",65
+00000024 FB12rrrrrrrr            		MOV.L #_gTmEeprom, R1
+0000002A 5812                    		MOVU.B [R1], R2
+0000002C 6012                    		SUB #01H, R2
+0000002E C312                    		MOV.B R2, [R1]
+00000030                         L21:	; bb10
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",69
+00000030 FB12rrrrrrrr            		MOV.L #_gTmEepromWait, R1
+00000036 5811                    		MOVU.B [R1], R1
+00000038 6101                    		CMP #00H, R1
+0000003A 2Brr                    		BLE L23
+0000003C                         L22:	; bb11
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",71
+0000003C FB12rrrrrrrr            		MOV.L #_gTmEepromWait, R1
+00000042 5812                    		MOVU.B [R1], R2
+00000044 6012                    		SUB #01H, R2
+00000046 C312                    		MOV.B R2, [R1]
+00000048                         L23:	; bb20
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",75
+00000048 FB12rrrrrrrr            		MOV.L #_gTmHopper, R1
+0000004E 5C11                    		MOVU.W [R1], R1
+00000050 6101                    		CMP #00H, R1
+00000052 2Brr                    		BLE L25
+00000054                         L24:	; bb21
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",77
+00000054 FB12rrrrrrrr            		MOV.L #_gTmHopper, R1
+0000005A DC12                    		MOV.W [R1], R2
+0000005C 6012                    		SUB #01H, R2
+0000005E D312                    		MOV.W R2, [R1]
+00000060                         L25:	; bb30
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",82
+00000060 FB12rrrrrrrr            		MOV.L #_gHopperCtrl, R1
+00000066 EC11                    		MOV.L [R1], R1
+00000068 6101                    		CMP #00H, R1
+0000006A 21rr                    		BNE L27
+0000006C 2Err                 B  		BRA L29
+0000006E                         L26:	; bb31
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",84
+0000006E FB12rrrrrrrr            		MOV.L #_gTmHopperOut, R1
+00000074 DC12                    		MOV.W [R1], R2
+00000076 6212                    		ADD #01H, R2
+00000078 D312                    		MOV.W R2, [R1]
+0000007A 2Err                 B  		BRA L31
+0000007C                         L27:	; bb37
+0000007C FB1E22C008              		MOV.L #0008C022H, R1
+00000081 591120                  		MOVU.B 20H[R1], R1
+00000084 6841                    		SHLR #04H, R1
+00000086 6411                    		AND #01H, R1
+00000088 6111                    		CMP #01H, R1
+0000008A 18                   S  		BNE L29
+0000008B                         L28:	; bb44
+0000008B F80601                  		MOV.L #00000001H, [R0]
+0000008E 08                   S  		BRA L30
+0000008F                         L29:	; bb45
+0000008F F80600                  		MOV.L #00000000H, [R0]
+00000092                         L30:	; bb46
+00000092 EC01                    		MOV.L [R0], R1
+00000094 6101                    		CMP #00H, R1
+00000096 21rr                    		BNE L26
+00000098                         L31:	; bb52
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",88
+00000098 FB12rrrrrrrr            		MOV.L #__gStandbyInput, R1
+0000009E 5811                    		MOVU.B [R1], R1
+000000A0 6811                    		SHLR #01H, R1
+000000A2 6411                    		AND #01H, R1
+000000A4 6111                    		CMP #01H, R1
+000000A6 3Brrrr               W  		BNE L125
+000000A9                         L32:	; bb54
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",91
+000000A9 FB12rrrrrrrr            		MOV.L #_gTmVer, R1
+000000AF 5C11                    		MOVU.W [R1], R1
+000000B1 6101                    		CMP #00H, R1
+000000B3 2Brr                    		BLE L34
+000000B5                         L33:	; bb55
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",93
+000000B5 FB12rrrrrrrr            		MOV.L #_gTmVer, R1
+000000BB DC12                    		MOV.W [R1], R2
+000000BD 6012                    		SUB #01H, R2
+000000BF D312                    		MOV.W R2, [R1]
+000000C1                         L34:	; bb65
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",97
+000000C1 FB12rrrrrrrr            		MOV.L #_gTm10ms, R1
+000000C7 5811                    		MOVU.B [R1], R1
+000000C9 6101                    		CMP #00H, R1
+000000CB 2Brr                    		BLE L40
+000000CD                         L35:	; bb66
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",99
+000000CD FB12rrrrrrrr            		MOV.L #_gTm10ms, R1
+000000D3 5812                    		MOVU.B [R1], R2
+000000D5 6012                    		SUB #01H, R2
+000000D7 C312                    		MOV.B R2, [R1]
+000000D9                         L36:	; bb66.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",101
+000000D9 FB12rrrrrrrr            		MOV.L #_gTm10ms, R1
+000000DF 5811                    		MOVU.B [R1], R1
+000000E1 6101                    		CMP #00H, R1
+000000E3 21rr                    		BNE L40
+000000E5                         L37:	; bb70
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",103
+000000E5 FB12rrrrrrrr            		MOV.L #_gTm10ms, R1
+000000EB F81405                  		MOV.B #05H, [R1]
+000000EE                         L38:	; bb70.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",105
+000000EE FB12rrrrrrrr            		MOV.L #__gTimerStatus, R1
+000000F4 F011                    		BSET #01H, [R1].B
+000000F6                         L39:	; bb70.split1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",106
+000000F6 FB12rrrrrrrr            		MOV.L #__gTimerStatus, R1
+000000FC F012                    		BSET #02H, [R1].B
+000000FE                         L40:	; bb89
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",111
+000000FE FB12rrrrrrrr            		MOV.L #_gBillCom, R1
+00000104 B019                    		MOVU.B 01H[R1], R1
+00000106 6101                    		CMP #00H, R1
+00000108 2Brr                    		BLE L42
+0000010A                         L41:	; bb90
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",113
+0000010A FB12rrrrrrrr            		MOV.L #_gBillCom, R1
+00000110 B01A                    		MOVU.B 01H[R1], R2
+00000112 6012                    		SUB #01H, R2
+00000114 801A                    		MOV.B R2, 01H[R1]
+00000116                         L42:	; bb99
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",117
+00000116 FB12rrrrrrrr            		MOV.L #_gTmPrinWait, R1
+0000011C 5811                    		MOVU.B [R1], R1
+0000011E 6101                    		CMP #00H, R1
+00000120 2Brr                    		BLE L44
+00000122                         L43:	; bb100
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",119
+00000122 FB12rrrrrrrr            		MOV.L #_gTmPrinWait, R1
+00000128 5812                    		MOVU.B [R1], R2
+0000012A 6012                    		SUB #01H, R2
+0000012C C312                    		MOV.B R2, [R1]
+0000012E                         L44:	; bb109
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",123
+0000012E FB12rrrrrrrr            		MOV.L #_gTmPcWait, R1
+00000134 5811                    		MOVU.B [R1], R1
+00000136 6101                    		CMP #00H, R1
+00000138 2Brr                    		BLE L46
+0000013A                         L45:	; bb110
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",125
+0000013A FB12rrrrrrrr            		MOV.L #_gTmPcWait, R1
+00000140 5812                    		MOVU.B [R1], R2
+00000142 6012                    		SUB #01H, R2
+00000144 C312                    		MOV.B R2, [R1]
+00000146                         L46:	; bb119
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",129
+00000146 FB12rrrrrrrr            		MOV.L #_gTmItemChk, R1
+0000014C 5811                    		MOVU.B [R1], R1
+0000014E 6101                    		CMP #00H, R1
+00000150 2Brr                    		BLE L48
+00000152                         L47:	; bb120
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",131
+00000152 FB12rrrrrrrr            		MOV.L #_gTmItemChk, R1
+00000158 5812                    		MOVU.B [R1], R2
+0000015A 6012                    		SUB #01H, R2
+0000015C C312                    		MOV.B R2, [R1]
+0000015E                         L48:	; bb129
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",135
+0000015E FB12rrrrrrrr            		MOV.L #_gTm500Chk, R1
+00000164 5811                    		MOVU.B [R1], R1
+00000166 6101                    		CMP #00H, R1
+00000168 2Brr                    		BLE L50
+0000016A                         L49:	; bb130
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",137
+0000016A FB12rrrrrrrr            		MOV.L #_gTm500Chk, R1
+00000170 5812                    		MOVU.B [R1], R2
+00000172 6012                    		SUB #01H, R2
+00000174 C312                    		MOV.B R2, [R1]
+00000176                         L50:	; bb138
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",141
+00000176 FB12rrrrrrrr            		MOV.L #__gStandbyInput, R1
+0000017C 5811                    		MOVU.B [R1], R1
+0000017E 6821                    		SHLR #02H, R1
+00000180 6411                    		AND #01H, R1
+00000182 8181                    		MOV.B R1, 06H[R0]
+00000184                         L51:	; bb138.split
+00000184 FB1E40C008              		MOV.L #0008C040H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",142
+00000189 5811                    		MOVU.B [R1], R1
+0000018B 6851                    		SHLR #05H, R1
+0000018D 6411                    		AND #01H, R1
+0000018F 8189                    		MOV.B R1, 07H[R0]
+00000191                         L52:	; bb138.split2
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",143
+00000191 B189                    		MOVU.B 07H[R0], R1
+00000193 FB2E40C008              		MOV.L #0008C040H, R2
+00000198 5822                    		MOVU.B [R2], R2
+0000019A 6852                    		SHLR #05H, R2
+0000019C 6412                    		AND #01H, R2
+0000019E 4721                    		CMP R2, R1
+000001A0 21rr                    		BNE L55
+000001A2                         L53:	; bb147
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",145
+000001A2 B189                    		MOVU.B 07H[R0], R1
+000001A4 FB2E40C008              		MOV.L #0008C040H, R2
+000001A9 5822                    		MOVU.B [R2], R2
+000001AB 6852                    		SHLR #05H, R2
+000001AD 6412                    		AND #01H, R2
+000001AF 4721                    		CMP R2, R1
+000001B1 18                   S  		BNE L55
+000001B2                         L54:	; bb148
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",147
+000001B2 C5000706                		MOV.B 07H[R0], 06H[R0]
+000001B6                         L55:	; bb170
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",151
+000001B6 FB12rrrrrrrr            		MOV.L #__gStandbyInput, R1
+000001BC 5811                    		MOVU.B [R1], R1
+000001BE 6821                    		SHLR #02H, R1
+000001C0 6411                    		AND #01H, R1
+000001C2 B182                    		MOVU.B 06H[R0], R2
+000001C4 4712                    		CMP R1, R2
+000001C6 20rr                    		BEQ L62
+000001C8 2Err                 B  		BRA L64
+000001CA                         L56:	; bb172
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",153
+000001CA FB12rrrrrrrr            		MOV.L #_gStandbyChat, R1
+000001D0 5811                    		MOVU.B [R1], R1
+000001D2 6101                    		CMP #00H, R1
+000001D4 2Brr                    		BLE L66
+000001D6                         L57:	; bb173
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",155
+000001D6 FB12rrrrrrrr            		MOV.L #_gStandbyChat, R1
+000001DC 5812                    		MOVU.B [R1], R2
+000001DE 6012                    		SUB #01H, R2
+000001E0 C312                    		MOV.B R2, [R1]
+000001E2                         L58:	; bb173.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",156
+000001E2 FB12rrrrrrrr            		MOV.L #_gStandbyChat, R1
+000001E8 5811                    		MOVU.B [R1], R1
+000001EA 6101                    		CMP #00H, R1
+000001EC 21rr                    		BNE L66
+000001EE                         L59:	; bb177
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",158
+000001EE FB12rrrrrrrr            		MOV.L #__gStandbyInput, R1
+000001F4 5812                    		MOVU.B [R1], R2
+000001F6 EF23                    		MOV.L R2, R3
+000001F8 7623FD00                		AND #0FDH, R3
+000001FC 6812                    		SHLR #01H, R2
+000001FE 6422                    		AND #02H, R2
+00000200 5723                    		OR R2, R3
+00000202 C313                    		MOV.B R3, [R1]
+00000204 2Err                 B  		BRA L66
+00000206                         L60:	; bb198
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",164
+00000206 FB12rrrrrrrr            		MOV.L #__gStandbyInput, R1
+0000020C 7542FB                  		MOV.L #000000FBH, R2
+0000020F 5012                    		AND [R1].UB, R2
+00000211 B183                    		MOVU.B 06H[R0], R3
+00000213 6C23                    		SHLL #02H, R3
+00000215 6443                    		AND #04H, R3
+00000217 5732                    		OR R3, R2
+00000219 C312                    		MOV.B R2, [R1]
+0000021B                         L61:	; bb198.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",165
+0000021B FB12rrrrrrrr            		MOV.L #_gStandbyChat, R1
+00000221 F81404                  		MOV.B #04H, [R1]
+00000224 2Err                 B  		BRA L66
+00000226                         L62:	; bb213
+00000226 FB12rrrrrrrr            		MOV.L #__gStandbyInput, R1
+0000022C 5811                    		MOVU.B [R1], R1
+0000022E 6821                    		SHLR #02H, R1
+00000230 7C01                    		BTST #00H, R1
+00000232 18                   S  		BNE L64
+00000233                         L63:	; bb220
+00000233 F80601                  		MOV.L #00000001H, [R0]
+00000236 08                   S  		BRA L65
+00000237                         L64:	; bb221
+00000237 F80600                  		MOV.L #00000000H, [R0]
+0000023A                         L65:	; bb222
+0000023A EC01                    		MOV.L [R0], R1
+0000023C 6101                    		CMP #00H, R1
+0000023E 21rr                    		BNE L56
+00000240 2Err                 B  		BRA L60
+00000242                         L66:	; bb228
+00000242 FB1E4DC008              		MOV.L #0008C04DH, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",171
+00000247 5811                    		MOVU.B [R1], R1
+00000249 6841                    		SHLR #04H, R1
+0000024B 7C01                    		BTST #00H, R1
+0000024D 3Arrrr               W  		BEQ L78
+00000250 38rrrr               W  		BRA L80
+00000253                         L67:	; bb229
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",173
+00000253 FB12rrrrrrrr            		MOV.L #_gTmPulseA, R1
+00000259 DC12                    		MOV.W [R1], R2
+0000025B 6212                    		ADD #01H, R2
+0000025D D312                    		MOV.W R2, [R1]
+0000025F                         L68:	; bb229.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",176
+0000025F FB12rrrrrrrr            		MOV.L #_gTmPulseA, R1
+00000265 5C11                    		MOVU.W [R1], R1
+00000267 7601F501                		CMP #01F5H, R1
+0000026B 28rr                  * 		BLT L82
+         38rrrr                  
+00000270                         L69:	; bb233
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",178
+00000270 FB12rrrrrrrr            		MOV.L #_gTmPulseA, R1
+00000276 F81500                  		MOV.W #0000H, [R1]
+00000279 2Err                 B  		BRA L82
+0000027B                         L70:	; bb241
+0000027B 754180                  		MOV.L #00000080H, R1
+0000027E FB2E4DC008              		MOV.L #0008C04DH, R2
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",183
+00000283 5021                    		AND [R2].UB, R1
+00000285 6871                    		SHLR #07H, R1
+00000287 6101                    		CMP #00H, R1
+00000289 20rr                    		BEQ L74
+0000028B 2Err                 B  		BRA L76
+0000028D                         L71:	; bb242
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",185
+0000028D FB12rrrrrrrr            		MOV.L #_gTmPulseB, R1
+00000293 DC12                    		MOV.W [R1], R2
+00000295 6212                    		ADD #01H, R2
+00000297 D312                    		MOV.W R2, [R1]
+00000299                         L72:	; bb242.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",188
+00000299 FB12rrrrrrrr            		MOV.L #_gTmPulseB, R1
+0000029F 5C11                    		MOVU.W [R1], R1
+000002A1 7601F501                		CMP #01F5H, R1
+000002A5 29rr                    		BLT L82
+000002A7                         L73:	; bb246
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",190
+000002A7 FB12rrrrrrrr            		MOV.L #_gTmPulseB, R1
+000002AD F81500                  		MOV.W #0000H, [R1]
+000002B0 2Err                 B  		BRA L82
+000002B2                         L74:	; bb258
+000002B2 FB1E4DC008              		MOV.L #0008C04DH, R1
+000002B7 5811                    		MOVU.B [R1], R1
+000002B9 6841                    		SHLR #04H, R1
+000002BB 6411                    		AND #01H, R1
+000002BD 6111                    		CMP #01H, R1
+000002BF 18                   S  		BNE L76
+000002C0                         L75:	; bb265
+000002C0 F80601                  		MOV.L #00000001H, [R0]
+000002C3 08                   S  		BRA L77
+000002C4                         L76:	; bb266
+000002C4 F80600                  		MOV.L #00000000H, [R0]
+000002C7                         L77:	; bb267
+000002C7 EC01                    		MOV.L [R0], R1
+000002C9 6101                    		CMP #00H, R1
+000002CB 21rr                    		BNE L71
+000002CD 2Err                 B  		BRA L82
+000002CF                         L78:	; bb279
+000002CF 754180                  		MOV.L #00000080H, R1
+000002D2 FB2E4DC008              		MOV.L #0008C04DH, R2
+000002D7 5021                    		AND [R2].UB, R1
+000002D9 6871                    		SHLR #07H, R1
+000002DB 6101                    		CMP #00H, R1
+000002DD 18                   S  		BNE L80
+000002DE                         L79:	; bb285
+000002DE F80601                  		MOV.L #00000001H, [R0]
+000002E1 08                   S  		BRA L81
+000002E2                         L80:	; bb286
+000002E2 F80600                  		MOV.L #00000000H, [R0]
+000002E5                         L81:	; bb287
+000002E5 EC01                    		MOV.L [R0], R1
+000002E7 6101                    		CMP #00H, R1
+000002E9 3Brrrr               W  		BNE L67
+000002EC 2Err                 B  		BRA L70
+000002EE                         L82:	; bb292
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",195
+000002EE FB1E22C008              		MOV.L #0008C022H, R1
+000002F3 591120                  		MOVU.B 20H[R1], R1
+000002F6 6831                    		SHLR #03H, R1
+000002F8 6411                    		AND #01H, R1
+000002FA 8181                    		MOV.B R1, 06H[R0]
+000002FC                         L83:	; bb292.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",196
+000002FC FB12rrrrrrrr            		MOV.L #_gSendCnt, R1
+00000302 5811                    		MOVU.B [R1], R1
+00000304 B182                    		MOVU.B 06H[R0], R2
+00000306 FD6212                  		SHLL R1, R2
+00000309 8182                    		MOV.B R2, 06H[R0]
+0000030B                         L84:	; bb292.split3
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",197
+0000030B FB12rrrrrrrr            		MOV.L #_gKeyInput, R1
+00000311 5812                    		MOVU.B [R1], R2
+00000313 550206                  		OR 06H[R0].UB, R2
+00000316 C312                    		MOV.B R2, [R1]
+00000318                         L85:	; bb292.split4
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",200
+00000318 FB12rrrrrrrr            		MOV.L #_gSendCnt, R1
+0000031E 5812                    		MOVU.B [R1], R2
+00000320 6212                    		ADD #01H, R2
+00000322 C312                    		MOV.B R2, [R1]
+00000324                         L86:	; bb292.split5
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",201
+00000324 FB12rrrrrrrr            		MOV.L #_gSendCnt, R1
+0000032A 5811                    		MOVU.B [R1], R1
+0000032C 6181                    		CMP #08H, R1
+0000032E 29rr                    		BLT L88
+00000330                         L87:	; bb311
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",203
+00000330 FB12rrrrrrrr            		MOV.L #_gSendCnt, R1
+00000336 F81400                  		MOV.B #00H, [R1]
+00000339                         L88:	; bb317
+00000339 FB1E21C008              		MOV.L #0008C021H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",207
+0000033E F014                    		BSET #04H, [R1].B
+00000340                         L89:	; bb317.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",209
+00000340 FB12rrrrrrrr            		MOV.L #_gSendCnt, R1
+00000346 5811                    		MOVU.B [R1], R1
+00000348 FB22rrrrrrrr            		MOV.L #_gDispData, R2
+0000034E FEC211                  		MOVU.B [R2,R1], R1
+00000351 8181                    		MOV.B R1, 06H[R0]
+00000353                         L90:	; bb317.split6
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",210
+00000353 3C0700                  		MOV.B #00H, 07H[R0]
+00000356 2Err                 B  		BRA L97
+00000358                         L91:	; bb325
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",212
+00000358 FB1E22C008              		MOV.L #0008C022H, R1
+0000035D F01A                    		BCLR #02H, [R1].B
+0000035F                         L92:	; bb325.split
+0000035F 754180                  		MOV.L #00000080H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",214
+00000362 510106                  		AND 06H[R0].UB, R1
+00000365 6101                    		CMP #00H, R1
+00000367 2Brr                    		BLE L94
+00000369                         L93:	; bb330
+00000369 FB1E21C008              		MOV.L #0008C021H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",216
+0000036E F017                    		BSET #07H, [R1].B
+00000370 08                   S  		BRA L95
+00000371                         L94:	; bb334
+00000371 FB1E21C008              		MOV.L #0008C021H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",220
+00000376 F01F                    		BCLR #07H, [R1].B
+00000378                         L95:	; bb344
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",222
+00000378 B181                    		MOVU.B 06H[R0], R1
+0000037A 6C11                    		SHLL #01H, R1
+0000037C 8181                    		MOV.B R1, 06H[R0]
+0000037E                         L96:	; bb344.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",224
+0000037E FB1E22C008              		MOV.L #0008C022H, R1
+00000383 F012                    		BSET #02H, [R1].B
+00000385 B189                    		MOVU.B 07H[R0], R1
+00000387 6211                    		ADD #01H, R1
+00000389 8189                    		MOV.B R1, 07H[R0]
+0000038B                         L97:	; bb354
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",210
+0000038B B189                    		MOVU.B 07H[R0], R1
+0000038D 6181                    		CMP #08H, R1
+0000038F 29rr                    		BLT L91
+00000391                         L98:	; bb360
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",227
+00000391 3C0601                  		MOV.B #01H, 06H[R0]
+00000394                         L99:	; bb360.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",228
+00000394 FB12rrrrrrrr            		MOV.L #_gSendCnt, R1
+0000039A 5811                    		MOVU.B [R1], R1
+0000039C B182                    		MOVU.B 06H[R0], R2
+0000039E FD6212                  		SHLL R1, R2
+000003A1 8182                    		MOV.B R2, 06H[R0]
+000003A3                         L100:	; bb360.split7
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",229
+000003A3 FB12rrrrrrrr            		MOV.L #_gBlueLED, R1
+000003A9 5811                    		MOVU.B [R1], R1
+000003AB 6111                    		CMP #01H, R1
+000003AD B181                    		MOVU.B 06H[R0], R1
+000003AF 18                   S  		BNE L102
+000003B0                         L101:	; bb368
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",231
+000003B0 7871                    		BSET #07H, R1
+000003B2 8181                    		MOV.B R1, 06H[R0]
+000003B4 08                   S  		BRA L103
+000003B5                         L102:	; bb373
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",235
+000003B5 75217F                  		AND #7FH, R1
+000003B8 8181                    		MOV.B R1, 06H[R0]
+000003BA                         L103:	; bb383
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",238
+000003BA 3C0700                  		MOV.B #00H, 07H[R0]
+000003BD 2Err                 B  		BRA L110
+000003BF                         L104:	; bb384
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",240
+000003BF FB1E22C008              		MOV.L #0008C022H, R1
+000003C4 F01A                    		BCLR #02H, [R1].B
+000003C6                         L105:	; bb384.split
+000003C6 754180                  		MOV.L #00000080H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",242
+000003C9 510106                  		AND 06H[R0].UB, R1
+000003CC 6101                    		CMP #00H, R1
+000003CE 2Brr                    		BLE L107
+000003D0                         L106:	; bb389
+000003D0 FB1E21C008              		MOV.L #0008C021H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",244
+000003D5 F017                    		BSET #07H, [R1].B
+000003D7 08                   S  		BRA L108
+000003D8                         L107:	; bb393
+000003D8 FB1E21C008              		MOV.L #0008C021H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",248
+000003DD F01F                    		BCLR #07H, [R1].B
+000003DF                         L108:	; bb403
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",250
+000003DF B181                    		MOVU.B 06H[R0], R1
+000003E1 6C11                    		SHLL #01H, R1
+000003E3 8181                    		MOV.B R1, 06H[R0]
+000003E5                         L109:	; bb403.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",252
+000003E5 FB1E22C008              		MOV.L #0008C022H, R1
+000003EA F012                    		BSET #02H, [R1].B
+000003EC B189                    		MOVU.B 07H[R0], R1
+000003EE 6211                    		ADD #01H, R1
+000003F0 8189                    		MOV.B R1, 07H[R0]
+000003F2                         L110:	; bb413
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",238
+000003F2 B189                    		MOVU.B 07H[R0], R1
+000003F4 6181                    		CMP #08H, R1
+000003F6 29rr                    		BLT L104
+000003F8                         L111:	; bb419
+000003F8 FB1E21C008              		MOV.L #0008C021H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",255
+000003FD F016                    		BSET #06H, [R1].B
+000003FF                         L112:	; bb419.split
+000003FF FB1E21C008              		MOV.L #0008C021H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",256
+00000404 F01E                    		BCLR #06H, [R1].B
+00000406                         L113:	; bb419.split8
+00000406 FB1E21C008              		MOV.L #0008C021H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",257
+0000040B F01C                    		BCLR #04H, [R1].B
+0000040D                         L114:	; bb419.split9
+0000040D FB1E21C008              		MOV.L #0008C021H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",258
+00000412 F01F                    		BCLR #07H, [R1].B
+00000414                         L115:	; bb419.split10
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",261
+00000414 FB12rrrrrrrr            		MOV.L #_gSendCnt, R1
+0000041A 5811                    		MOVU.B [R1], R1
+0000041C 6101                    		CMP #00H, R1
+0000041E 21rr                    		BNE L125
+00000420                         L116:	; bb433
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",263
+00000420 FB12rrrrrrrr            		MOV.L #_gKeyInput, R1
+00000426 5812                    		MOVU.B [R1], R2
+00000428 64F2                    		AND #0FH, R2
+0000042A C312                    		MOV.B R2, [R1]
+0000042C                         L117:	; bb433.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",264
+0000042C FB12rrrrrrrr            		MOV.L #_gKeyInput, R1
+00000432 5811                    		MOVU.B [R1], R1
+00000434 FB22rrrrrrrr            		MOV.L #_gKeyBuf, R2
+0000043A 4421                    		CMP [R2].UB, R1
+0000043C 21rr                    		BNE L122
+0000043E                         L118:	; bb440
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",266
+0000043E FB12rrrrrrrr            		MOV.L #_gKeyChat, R1
+00000444 5811                    		MOVU.B [R1], R1
+00000446 6101                    		CMP #00H, R1
+00000448 2Brr                    		BLE L124
+0000044A                         L119:	; bb441
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",268
+0000044A FB12rrrrrrrr            		MOV.L #_gKeyChat, R1
+00000450 5812                    		MOVU.B [R1], R2
+00000452 6012                    		SUB #01H, R2
+00000454 C312                    		MOV.B R2, [R1]
+00000456                         L120:	; bb441.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",269
+00000456 FB12rrrrrrrr            		MOV.L #_gKeyChat, R1
+0000045C 5811                    		MOVU.B [R1], R1
+0000045E 6101                    		CMP #00H, R1
+00000460 21rr                    		BNE L124
+00000462                         L121:	; bb445
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",271
+00000462 FB12rrrrrrrr            		MOV.L #__gKeyFix, R1
+00000468 FB22rrrrrrrr            		MOV.L #_gKeyBuf, R2
+0000046E C021                    		MOV.B [R2], [R1]
+00000470 2Err                 B  		BRA L124
+00000472                         L122:	; bb459
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",277
+00000472 FB12rrrrrrrr            		MOV.L #_gKeyChat, R1
+00000478 F81403                  		MOV.B #03H, [R1]
+0000047B                         L123:	; bb459.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",278
+0000047B FB12rrrrrrrr            		MOV.L #_gKeyBuf, R1
+00000481 FB22rrrrrrrr            		MOV.L #_gKeyInput, R2
+00000487 C021                    		MOV.B [R2], [R1]
+00000489                         L124:	; bb468
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",280
+00000489 FB12rrrrrrrr            		MOV.L #_gKeyInput, R1
+0000048F F81400                  		MOV.B #00H, [R1]
+00000492 6280                    		ADD #08H, R0
+00000494 6F13                    		POPM R1-R3
+00000496 7F95                    		RTE
+00000498                         L125:	; return
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",283
+00000498 6280                    		ADD #08H, R0
+0000049A 6F13                    		POPM R1-R3
+0000049C 7F95                    		RTE
+0000049E                         _Excep_CMT1_CMI1:
+                                 		.STACK	_Excep_CMT1_CMI1=16
+                                 		.RVECTOR	29,_Excep_CMT1_CMI1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",286
+0000049E 6E12                    		PUSHM R1-R2
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",292
+000004A0 FB12rrrrrrrr            		MOV.L #__gMoneyStatus, R1
+000004A6 5811                    		MOVU.B [R1], R1
+000004A8 6841                    		SHLR #04H, R1
+000004AA 6411                    		AND #01H, R1
+000004AC 6111                    		CMP #01H, R1
+000004AE 3Brrrr               W  		BNE L146
+000004B1                         L127:	; bb1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",294
+000004B1 FB12rrrrrrrr            		MOV.L #__gMoneyStatus, R1
+000004B7 F01C                    		BCLR #04H, [R1].B
+000004B9                         L128:	; bb1.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",295
+000004B9 FB12rrrrrrrr            		MOV.L #_gBillCom, R1
+000004BF 3C1400                  		MOV.B #00H, 04H[R1]
+000004C2                         L129:	; bb1.split1
+000004C2 FB1E02B308              		MOV.L #0008B302H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",298
+000004C7 F017                    		BSET #07H, [R1].B
+000004C9                         L130:	; bb1.split2
+000004C9 FB1E02B308              		MOV.L #0008B302H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",299
+000004CE F015                    		BSET #05H, [R1].B
+000004D0                         L131:	; bb1.split3
+000004D0 FB1E6EC008              		MOV.L #0008C06EH, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",300
+000004D5 F011                    		BSET #01H, [R1].B
+000004D7                         L132:	; bb1.split4
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",301
+000004D7 FB1E1D7008              		MOV.L #0008701DH, R1
+000004DC F2100102                		BSET #00H, 0201H[R1].B
+000004E0                         L133:	; bb1.split5
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",304
+000004E0 FB1E100008              		MOV.L #00080010H, R1
+000004E5 FA19F70102A5            		MOV.W #0A502H, 03EEH[R1]
+000004EB                         L134:	; bb1.split6
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",306
+000004EB FB1E100008              		MOV.L #00080010H, R1
+000004F0 EC12                    		MOV.L [R1], R2
+000004F2 7AF2                    		BCLR #0FH, R2
+000004F4 E312                    		MOV.L R2, [R1]
+000004F6                         L135:	; bb1.split7
+000004F6 FB1E008008              		MOV.L #00088000H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",307
+000004FB 5C12                    		MOVU.W [R1], R2
+000004FD 7722FDFF00              		AND #0FFFDH, R2
+00000502 D312                    		MOV.W R2, [R1]
+00000504                         L136:	; bb1.split8
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",309
+00000504 FB1E088008              		MOV.L #00088008H, R1
+00000509 3D10C0                  		MOV.W #00C0H, 00H[R1]
+0000050C                         L137:	; bb1.split9
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",311
+0000050C FB1E088008              		MOV.L #00088008H, R1
+00000511 3D1100                  		MOV.W #0000H, 02H[R1]
+00000514                         L138:	; bb1.split10
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",312
+00000514 FB1E088008              		MOV.L #00088008H, R1
+00000519 F919024208              		MOV.W #0842H, 04H[R1]
+0000051E 08                   S  		BRA L140
+0000051F                         L139:	; bb22
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",317
+0000051F FB1E1D7008              		MOV.L #0008701DH, R1
+00000524 F018                    		BCLR #00H, [R1].B
+00000526                         L140:	; bb26
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",315
+00000526 FB1E1D7008              		MOV.L #0008701DH, R1
+0000052B 5811                    		MOVU.B [R1], R1
+0000052D 6411                    		AND #01H, R1
+0000052F 6111                    		CMP #01H, R1
+00000531 20rr                    		BEQ L139
+00000533                         L141:	; bb33
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",321
+00000533 FB1E1D7008              		MOV.L #0008701DH, R1
+00000538 5A12E802                		MOVU.B 02E8H[R1], R2
+0000053C 7812                    		BSET #01H, R2
+0000053E 7622F200                		AND #0F2H, R2
+00000542 CB12E802                		MOV.B R2, 02E8H[R1]
+00000546                         L142:	; bb33.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",322
+00000546 FB1E1D7008              		MOV.L #0008701DH, R1
+0000054B F215E601                		BSET #05H, 01E6H[R1].B
+0000054F                         L143:	; bb33.split11
+0000054F FB1E008008              		MOV.L #00088000H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",324
+00000554 DC12                    		MOV.W [R1], R2
+00000556 7812                    		BSET #01H, R2
+00000558 D312                    		MOV.W R2, [R1]
+0000055A                         L144:	; bb33.split12
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",326
+0000055A FB1E100008              		MOV.L #00080010H, R1
+0000055F FA19F70100A5            		MOV.W #0A500H, 03EEH[R1]
+00000565                         L145:	; bb33.split13
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",328
+00000565 FB12rrrrrrrr            		MOV.L #_gBillCom, R1
+0000056B 3C110A                  		MOV.B #0AH, 01H[R1]
+0000056E 6F12                    		POPM R1-R2
+00000570 7F95                    		RTE
+00000572                         L146:	; bb43
+00000572 FB1E008008              		MOV.L #00088000H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",332
+00000577 5C12                    		MOVU.W [R1], R2
+00000579 7722FDFF00              		AND #0FFFDH, R2
+0000057E D312                    		MOV.W R2, [R1]
+00000580                         L147:	; bb43.split
+00000580 FB1E2AC008              		MOV.L #0008C02AH, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",333
+00000585 F015                    		BSET #05H, [R1].B
+00000587 6F12                    		POPM R1-R2
+00000589 7F95                    		RTE
+0000058B                         _Excep_CMT2_CMI2:
+                                 		.STACK	_Excep_CMT2_CMI2=8
+                                 		.RVECTOR	30,_Excep_CMT2_CMI2
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",338
+0000058B 7F95                    		RTE
+0000058D                         _Excep_CMT3_CMI3:
+                                 		.STACK	_Excep_CMT3_CMI3=8
+                                 		.RVECTOR	31,_Excep_CMT3_CMI3
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",341
+0000058D 7F95                    		RTE
+0000058F                         _Excep_CAC_FERRF:
+                                 		.STACK	_Excep_CAC_FERRF=8
+                                 		.RVECTOR	32,_Excep_CAC_FERRF
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",344
+0000058F 7F95                    		RTE
+00000591                         _Excep_CAC_MENDF:
+                                 		.STACK	_Excep_CAC_MENDF=8
+                                 		.RVECTOR	33,_Excep_CAC_MENDF
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",347
+00000591 7F95                    		RTE
+00000593                         _Excep_CAC_OVFF:
+                                 		.STACK	_Excep_CAC_OVFF=8
+                                 		.RVECTOR	34,_Excep_CAC_OVFF
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",350
+00000593 7F95                    		RTE
+00000595                         _Excep_RSPI0_SPEI0:
+                                 		.STACK	_Excep_RSPI0_SPEI0=8
+                                 		.RVECTOR	44,_Excep_RSPI0_SPEI0
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",353
+00000595 7F95                    		RTE
+00000597                         _Excep_RSPI0_SPRI0:
+                                 		.STACK	_Excep_RSPI0_SPRI0=8
+                                 		.RVECTOR	45,_Excep_RSPI0_SPRI0
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",356
+00000597 7F95                    		RTE
+00000599                         _Excep_RSPI0_SPTI0:
+                                 		.STACK	_Excep_RSPI0_SPTI0=8
+                                 		.RVECTOR	46,_Excep_RSPI0_SPTI0
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",359
+00000599 7F95                    		RTE
+0000059B                         _Excep_RSPI0_SPII0:
+                                 		.STACK	_Excep_RSPI0_SPII0=8
+                                 		.RVECTOR	47,_Excep_RSPI0_SPII0
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",362
+0000059B 7F95                    		RTE
+0000059D                         _Excep_DOC_DOPCF:
+                                 		.STACK	_Excep_DOC_DOPCF=8
+                                 		.RVECTOR	57,_Excep_DOC_DOPCF
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",365
+0000059D 7F95                    		RTE
+0000059F                         _Excep_CMPB_CMPB0:
+                                 		.STACK	_Excep_CMPB_CMPB0=8
+                                 		.RVECTOR	58,_Excep_CMPB_CMPB0
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",368
+0000059F 7F95                    		RTE
+000005A1                         _Excep_CMPB_CMPB1:
+                                 		.STACK	_Excep_CMPB_CMPB1=8
+                                 		.RVECTOR	59,_Excep_CMPB_CMPB1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",371
+000005A1 7F95                    		RTE
+000005A3                         _Excep_RTC_CUP:
+                                 		.STACK	_Excep_RTC_CUP=8
+                                 		.RVECTOR	63,_Excep_RTC_CUP
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",374
+000005A3 7F95                    		RTE
+000005A5                         _Excep_ICU_IRQ0:
+                                 		.STACK	_Excep_ICU_IRQ0=8
+                                 		.RVECTOR	64,_Excep_ICU_IRQ0
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",377
+000005A5 7F95                    		RTE
+000005A7                         _Excep_ICU_IRQ1:
+                                 		.STACK	_Excep_ICU_IRQ1=8
+                                 		.RVECTOR	65,_Excep_ICU_IRQ1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",380
+000005A7 7F95                    		RTE
+000005A9                         _Excep_ICU_IRQ2:
+                                 		.STACK	_Excep_ICU_IRQ2=8
+                                 		.RVECTOR	66,_Excep_ICU_IRQ2
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",383
+000005A9 7F95                    		RTE
+000005AB                         _Excep_ICU_IRQ3:
+                                 		.STACK	_Excep_ICU_IRQ3=8
+                                 		.RVECTOR	67,_Excep_ICU_IRQ3
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",386
+000005AB 7F95                    		RTE
+000005AD                         _Excep_ICU_IRQ4:
+                                 		.STACK	_Excep_ICU_IRQ4=8
+                                 		.RVECTOR	68,_Excep_ICU_IRQ4
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",389
+000005AD 7F95                    		RTE
+000005AF                         _Excep_ICU_IRQ5:
+                                 		.STACK	_Excep_ICU_IRQ5=8
+                                 		.RVECTOR	69,_Excep_ICU_IRQ5
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",392
+000005AF 7F95                    		RTE
+000005B1                         _Excep_ICU_IRQ6:
+                                 		.STACK	_Excep_ICU_IRQ6=8
+                                 		.RVECTOR	70,_Excep_ICU_IRQ6
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",395
+000005B1 7F95                    		RTE
+000005B3                         _Excep_ICU_IRQ7:
+                                 		.STACK	_Excep_ICU_IRQ7=8
+                                 		.RVECTOR	71,_Excep_ICU_IRQ7
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",398
+000005B3 7F95                    		RTE
+000005B5                         _Excep_LVD_LVD1:
+                                 		.STACK	_Excep_LVD_LVD1=8
+                                 		.RVECTOR	88,_Excep_LVD_LVD1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",401
+000005B5 7F95                    		RTE
+000005B7                         _Excep_LVD_LVD2:
+                                 		.STACK	_Excep_LVD_LVD2=8
+                                 		.RVECTOR	89,_Excep_LVD_LVD2
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",404
+000005B7 7F95                    		RTE
+000005B9                         _Excep_RTC_ALM:
+                                 		.STACK	_Excep_RTC_ALM=8
+                                 		.RVECTOR	92,_Excep_RTC_ALM
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",415
+000005B9 7F95                    		RTE
+000005BB                         _Excep_RTC_PRD:
+                                 		.STACK	_Excep_RTC_PRD=8
+                                 		.RVECTOR	93,_Excep_RTC_PRD
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",418
+000005BB 7F95                    		RTE
+000005BD                         _Excep_S12AD_S12ADI0:
+                                 		.STACK	_Excep_S12AD_S12ADI0=8
+                                 		.RVECTOR	102,_Excep_S12AD_S12ADI0
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",421
+000005BD 7F95                    		RTE
+000005BF                         _Excep_S12AD_GBADI:
+                                 		.STACK	_Excep_S12AD_GBADI=8
+                                 		.RVECTOR	103,_Excep_S12AD_GBADI
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",424
+000005BF 7F95                    		RTE
+000005C1                         _Excep_ELC_ELSR18I:
+                                 		.STACK	_Excep_ELC_ELSR18I=8
+                                 		.RVECTOR	106,_Excep_ELC_ELSR18I
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",427
+000005C1 7F95                    		RTE
+000005C3                         _Excep_ELC_ELSR19I:
+                                 		.STACK	_Excep_ELC_ELSR19I=8
+                                 		.RVECTOR	107,_Excep_ELC_ELSR19I
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",430
+000005C3 7F95                    		RTE
+000005C5                         _Excep_MTU0_TGIA0:
+                                 		.STACK	_Excep_MTU0_TGIA0=8
+                                 		.RVECTOR	114,_Excep_MTU0_TGIA0
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",433
+000005C5 7F95                    		RTE
+000005C7                         _Excep_MTU0_TGIB0:
+                                 		.STACK	_Excep_MTU0_TGIB0=8
+                                 		.RVECTOR	115,_Excep_MTU0_TGIB0
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",436
+000005C7 7F95                    		RTE
+000005C9                         _Excep_MTU0_TGIC0:
+                                 		.STACK	_Excep_MTU0_TGIC0=8
+                                 		.RVECTOR	116,_Excep_MTU0_TGIC0
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",439
+000005C9 7F95                    		RTE
+000005CB                         _Excep_MTU0_TGID0:
+                                 		.STACK	_Excep_MTU0_TGID0=8
+                                 		.RVECTOR	117,_Excep_MTU0_TGID0
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",442
+000005CB 7F95                    		RTE
+000005CD                         _Excep_MTU0_TCIV0:
+                                 		.STACK	_Excep_MTU0_TCIV0=8
+                                 		.RVECTOR	118,_Excep_MTU0_TCIV0
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",445
+000005CD 7F95                    		RTE
+000005CF                         _Excep_MTU0_TGIE0:
+                                 		.STACK	_Excep_MTU0_TGIE0=8
+                                 		.RVECTOR	119,_Excep_MTU0_TGIE0
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",448
+000005CF 7F95                    		RTE
+000005D1                         _Excep_MTU0_TGIF0:
+                                 		.STACK	_Excep_MTU0_TGIF0=8
+                                 		.RVECTOR	120,_Excep_MTU0_TGIF0
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",451
+000005D1 7F95                    		RTE
+000005D3                         _Excep_MTU1_TGIA1:
+                                 		.STACK	_Excep_MTU1_TGIA1=8
+                                 		.RVECTOR	121,_Excep_MTU1_TGIA1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",454
+000005D3 7F95                    		RTE
+000005D5                         _Excep_MTU1_TGIB1:
+                                 		.STACK	_Excep_MTU1_TGIB1=8
+                                 		.RVECTOR	122,_Excep_MTU1_TGIB1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",457
+000005D5 7F95                    		RTE
+000005D7                         _Excep_MTU1_TCIV1:
+                                 		.STACK	_Excep_MTU1_TCIV1=8
+                                 		.RVECTOR	123,_Excep_MTU1_TCIV1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",460
+000005D7 7F95                    		RTE
+000005D9                         _Excep_MTU1_TCIU1:
+                                 		.STACK	_Excep_MTU1_TCIU1=8
+                                 		.RVECTOR	124,_Excep_MTU1_TCIU1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",463
+000005D9 7F95                    		RTE
+000005DB                         _Excep_MTU2_TGIA2:
+                                 		.STACK	_Excep_MTU2_TGIA2=8
+                                 		.RVECTOR	125,_Excep_MTU2_TGIA2
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",466
+000005DB 7F95                    		RTE
+000005DD                         _Excep_MTU2_TGIB2:
+                                 		.STACK	_Excep_MTU2_TGIB2=8
+                                 		.RVECTOR	126,_Excep_MTU2_TGIB2
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",469
+000005DD 7F95                    		RTE
+000005DF                         _Excep_MTU2_TCIV2:
+                                 		.STACK	_Excep_MTU2_TCIV2=8
+                                 		.RVECTOR	127,_Excep_MTU2_TCIV2
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",472
+000005DF 7F95                    		RTE
+000005E1                         _Excep_MTU2_TCIU2:
+                                 		.STACK	_Excep_MTU2_TCIU2=8
+                                 		.RVECTOR	128,_Excep_MTU2_TCIU2
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",475
+000005E1 7F95                    		RTE
+000005E3                         _Excep_MTU3_TGIA3:
+                                 		.STACK	_Excep_MTU3_TGIA3=8
+                                 		.RVECTOR	129,_Excep_MTU3_TGIA3
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",478
+000005E3 7F95                    		RTE
+000005E5                         _Excep_MTU3_TGIB3:
+                                 		.STACK	_Excep_MTU3_TGIB3=8
+                                 		.RVECTOR	130,_Excep_MTU3_TGIB3
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",481
+000005E5 7F95                    		RTE
+000005E7                         _Excep_MTU3_TGIC3:
+                                 		.STACK	_Excep_MTU3_TGIC3=8
+                                 		.RVECTOR	131,_Excep_MTU3_TGIC3
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",484
+000005E7 7F95                    		RTE
+000005E9                         _Excep_MTU3_TGID3:
+                                 		.STACK	_Excep_MTU3_TGID3=8
+                                 		.RVECTOR	132,_Excep_MTU3_TGID3
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",487
+000005E9 7F95                    		RTE
+000005EB                         _Excep_MTU3_TCIV3:
+                                 		.STACK	_Excep_MTU3_TCIV3=8
+                                 		.RVECTOR	133,_Excep_MTU3_TCIV3
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",490
+000005EB 7F95                    		RTE
+000005ED                         _Excep_MTU4_TGIA4:
+                                 		.STACK	_Excep_MTU4_TGIA4=8
+                                 		.RVECTOR	134,_Excep_MTU4_TGIA4
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",493
+000005ED 7F95                    		RTE
+000005EF                         _Excep_MTU4_TGIB4:
+                                 		.STACK	_Excep_MTU4_TGIB4=8
+                                 		.RVECTOR	135,_Excep_MTU4_TGIB4
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",496
+000005EF 7F95                    		RTE
+000005F1                         _Excep_MTU4_TGIC4:
+                                 		.STACK	_Excep_MTU4_TGIC4=8
+                                 		.RVECTOR	136,_Excep_MTU4_TGIC4
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",499
+000005F1 7F95                    		RTE
+000005F3                         _Excep_MTU4_TGID4:
+                                 		.STACK	_Excep_MTU4_TGID4=8
+                                 		.RVECTOR	137,_Excep_MTU4_TGID4
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",502
+000005F3 7F95                    		RTE
+000005F5                         _Excep_MTU4_TCIV4:
+                                 		.STACK	_Excep_MTU4_TCIV4=8
+                                 		.RVECTOR	138,_Excep_MTU4_TCIV4
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",505
+000005F5 7F95                    		RTE
+000005F7                         _Excep_MTU5_TGIU5:
+                                 		.STACK	_Excep_MTU5_TGIU5=8
+                                 		.RVECTOR	139,_Excep_MTU5_TGIU5
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",508
+000005F7 7F95                    		RTE
+000005F9                         _Excep_MTU5_TGIV5:
+                                 		.STACK	_Excep_MTU5_TGIV5=8
+                                 		.RVECTOR	140,_Excep_MTU5_TGIV5
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",511
+000005F9 7F95                    		RTE
+000005FB                         _Excep_MTU5_TGIW5:
+                                 		.STACK	_Excep_MTU5_TGIW5=8
+                                 		.RVECTOR	141,_Excep_MTU5_TGIW5
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",514
+000005FB 7F95                    		RTE
+000005FD                         _Excep_TPU0_TGI0A:
+                                 		.STACK	_Excep_TPU0_TGI0A=8
+                                 		.RVECTOR	142,_Excep_TPU0_TGI0A
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",517
+000005FD 7F95                    		RTE
+000005FF                         _Excep_TPU0_TGI0B:
+                                 		.STACK	_Excep_TPU0_TGI0B=8
+                                 		.RVECTOR	143,_Excep_TPU0_TGI0B
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",520
+000005FF 7F95                    		RTE
+00000601                         _Excep_TPU0_TGI0C:
+                                 		.STACK	_Excep_TPU0_TGI0C=8
+                                 		.RVECTOR	144,_Excep_TPU0_TGI0C
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",523
+00000601 7F95                    		RTE
+00000603                         _Excep_TPU0_TGI0D:
+                                 		.STACK	_Excep_TPU0_TGI0D=8
+                                 		.RVECTOR	145,_Excep_TPU0_TGI0D
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",526
+00000603 7F95                    		RTE
+00000605                         _Excep_TPU0_TCI0V:
+                                 		.STACK	_Excep_TPU0_TCI0V=8
+                                 		.RVECTOR	146,_Excep_TPU0_TCI0V
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",529
+00000605 7F95                    		RTE
+00000607                         _Excep_TPU1_TGI1A:
+                                 		.STACK	_Excep_TPU1_TGI1A=8
+                                 		.RVECTOR	147,_Excep_TPU1_TGI1A
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",532
+00000607 7F95                    		RTE
+00000609                         _Excep_TPU1_TGI1B:
+                                 		.STACK	_Excep_TPU1_TGI1B=8
+                                 		.RVECTOR	148,_Excep_TPU1_TGI1B
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",535
+00000609 7F95                    		RTE
+0000060B                         _Excep_TPU1_TCI1V:
+                                 		.STACK	_Excep_TPU1_TCI1V=8
+                                 		.RVECTOR	149,_Excep_TPU1_TCI1V
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",538
+0000060B 7F95                    		RTE
+0000060D                         _Excep_TPU1_TCI1U:
+                                 		.STACK	_Excep_TPU1_TCI1U=8
+                                 		.RVECTOR	150,_Excep_TPU1_TCI1U
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",541
+0000060D 7F95                    		RTE
+0000060F                         _Excep_TPU2_TGI2A:
+                                 		.STACK	_Excep_TPU2_TGI2A=8
+                                 		.RVECTOR	151,_Excep_TPU2_TGI2A
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",544
+0000060F 7F95                    		RTE
+00000611                         _Excep_TPU2_TGI2B:
+                                 		.STACK	_Excep_TPU2_TGI2B=8
+                                 		.RVECTOR	152,_Excep_TPU2_TGI2B
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",547
+00000611 7F95                    		RTE
+00000613                         _Excep_TPU2_TCI2V:
+                                 		.STACK	_Excep_TPU2_TCI2V=8
+                                 		.RVECTOR	153,_Excep_TPU2_TCI2V
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",550
+00000613 7F95                    		RTE
+00000615                         _Excep_TPU2_TCI2U:
+                                 		.STACK	_Excep_TPU2_TCI2U=8
+                                 		.RVECTOR	154,_Excep_TPU2_TCI2U
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",553
+00000615 7F95                    		RTE
+00000617                         _Excep_TPU3_TGI3A:
+                                 		.STACK	_Excep_TPU3_TGI3A=8
+                                 		.RVECTOR	155,_Excep_TPU3_TGI3A
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",556
+00000617 7F95                    		RTE
+00000619                         _Excep_TPU3_TGI3B:
+                                 		.STACK	_Excep_TPU3_TGI3B=8
+                                 		.RVECTOR	156,_Excep_TPU3_TGI3B
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",559
+00000619 7F95                    		RTE
+0000061B                         _Excep_TPU3_TGI3C:
+                                 		.STACK	_Excep_TPU3_TGI3C=8
+                                 		.RVECTOR	157,_Excep_TPU3_TGI3C
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",562
+0000061B 7F95                    		RTE
+0000061D                         _Excep_TPU3_TGI3D:
+                                 		.STACK	_Excep_TPU3_TGI3D=8
+                                 		.RVECTOR	158,_Excep_TPU3_TGI3D
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",565
+0000061D 7F95                    		RTE
+0000061F                         _Excep_TPU3_TCI3V:
+                                 		.STACK	_Excep_TPU3_TCI3V=8
+                                 		.RVECTOR	159,_Excep_TPU3_TCI3V
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",568
+0000061F 7F95                    		RTE
+00000621                         _Excep_TPU4_TGI4A:
+                                 		.STACK	_Excep_TPU4_TGI4A=8
+                                 		.RVECTOR	160,_Excep_TPU4_TGI4A
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",571
+00000621 7F95                    		RTE
+00000623                         _Excep_TPU4_TGI4B:
+                                 		.STACK	_Excep_TPU4_TGI4B=8
+                                 		.RVECTOR	161,_Excep_TPU4_TGI4B
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",574
+00000623 7F95                    		RTE
+00000625                         _Excep_TPU4_TCI4V:
+                                 		.STACK	_Excep_TPU4_TCI4V=8
+                                 		.RVECTOR	162,_Excep_TPU4_TCI4V
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",577
+00000625 7F95                    		RTE
+00000627                         _Excep_TPU4_TCI4U:
+                                 		.STACK	_Excep_TPU4_TCI4U=8
+                                 		.RVECTOR	163,_Excep_TPU4_TCI4U
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",580
+00000627 7F95                    		RTE
+00000629                         _Excep_TPU5_TGI5A:
+                                 		.STACK	_Excep_TPU5_TGI5A=8
+                                 		.RVECTOR	164,_Excep_TPU5_TGI5A
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",583
+00000629 7F95                    		RTE
+0000062B                         _Excep_TPU5_TGI5B:
+                                 		.STACK	_Excep_TPU5_TGI5B=8
+                                 		.RVECTOR	165,_Excep_TPU5_TGI5B
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",586
+0000062B 7F95                    		RTE
+0000062D                         _Excep_TPU5_TCI5V:
+                                 		.STACK	_Excep_TPU5_TCI5V=8
+                                 		.RVECTOR	166,_Excep_TPU5_TCI5V
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",589
+0000062D 7F95                    		RTE
+0000062F                         _Excep_TPU5_TCI5U:
+                                 		.STACK	_Excep_TPU5_TCI5U=8
+                                 		.RVECTOR	167,_Excep_TPU5_TCI5U
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",592
+0000062F 7F95                    		RTE
+00000631                         _Excep_POE_OEI1:
+                                 		.STACK	_Excep_POE_OEI1=8
+                                 		.RVECTOR	170,_Excep_POE_OEI1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",595
+00000631 7F95                    		RTE
+00000633                         _Excep_POE_OEI2:
+                                 		.STACK	_Excep_POE_OEI2=8
+                                 		.RVECTOR	171,_Excep_POE_OEI2
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",598
+00000633 7F95                    		RTE
+00000635                         _Excep_TMR0_CMIA0:
+                                 		.STACK	_Excep_TMR0_CMIA0=8
+                                 		.RVECTOR	174,_Excep_TMR0_CMIA0
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",601
+00000635 7F95                    		RTE
+00000637                         _Excep_TMR0_CMIB0:
+                                 		.STACK	_Excep_TMR0_CMIB0=8
+                                 		.RVECTOR	175,_Excep_TMR0_CMIB0
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",604
+00000637 7F95                    		RTE
+00000639                         _Excep_TMR0_OVI0:
+                                 		.STACK	_Excep_TMR0_OVI0=8
+                                 		.RVECTOR	176,_Excep_TMR0_OVI0
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",607
+00000639 7F95                    		RTE
+0000063B                         _Excep_TMR1_CMIA1:
+                                 		.STACK	_Excep_TMR1_CMIA1=8
+                                 		.RVECTOR	177,_Excep_TMR1_CMIA1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",610
+0000063B 7F95                    		RTE
+0000063D                         _Excep_TMR1_CMIB1:
+                                 		.STACK	_Excep_TMR1_CMIB1=8
+                                 		.RVECTOR	178,_Excep_TMR1_CMIB1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",613
+0000063D 7F95                    		RTE
+0000063F                         _Excep_TMR1_OVI1:
+                                 		.STACK	_Excep_TMR1_OVI1=8
+                                 		.RVECTOR	179,_Excep_TMR1_OVI1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",616
+0000063F 7F95                    		RTE
+00000641                         _Excep_TMR2_CMIA2:
+                                 		.STACK	_Excep_TMR2_CMIA2=8
+                                 		.RVECTOR	180,_Excep_TMR2_CMIA2
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",619
+00000641 7F95                    		RTE
+00000643                         _Excep_TMR2_CMIB2:
+                                 		.STACK	_Excep_TMR2_CMIB2=8
+                                 		.RVECTOR	181,_Excep_TMR2_CMIB2
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",622
+00000643 7F95                    		RTE
+00000645                         _Excep_TMR2_OVI2:
+                                 		.STACK	_Excep_TMR2_OVI2=8
+                                 		.RVECTOR	182,_Excep_TMR2_OVI2
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",625
+00000645 7F95                    		RTE
+00000647                         _Excep_TMR3_CMIA3:
+                                 		.STACK	_Excep_TMR3_CMIA3=8
+                                 		.RVECTOR	183,_Excep_TMR3_CMIA3
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",628
+00000647 7F95                    		RTE
+00000649                         _Excep_TMR3_CMIB3:
+                                 		.STACK	_Excep_TMR3_CMIB3=8
+                                 		.RVECTOR	184,_Excep_TMR3_CMIB3
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",631
+00000649 7F95                    		RTE
+0000064B                         _Excep_TMR3_OVI3:
+                                 		.STACK	_Excep_TMR3_OVI3=8
+                                 		.RVECTOR	185,_Excep_TMR3_OVI3
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",634
+0000064B 7F95                    		RTE
+0000064D                         _Excep_SCI2_ERI2:
+                                 		.STACK	_Excep_SCI2_ERI2=8
+                                 		.RVECTOR	186,_Excep_SCI2_ERI2
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",637
+0000064D 7F95                    		RTE
+0000064F                         _Excep_SCI2_RXI2:
+                                 		.STACK	_Excep_SCI2_RXI2=8
+                                 		.RVECTOR	187,_Excep_SCI2_RXI2
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",640
+0000064F 7F95                    		RTE
+00000651                         _Excep_SCI2_TXI2:
+                                 		.STACK	_Excep_SCI2_TXI2=8
+                                 		.RVECTOR	188,_Excep_SCI2_TXI2
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",643
+00000651 7F95                    		RTE
+00000653                         _Excep_SCI2_TEI2:
+                                 		.STACK	_Excep_SCI2_TEI2=8
+                                 		.RVECTOR	189,_Excep_SCI2_TEI2
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",646
+00000653 7F95                    		RTE
+00000655                         _Excep_SCI3_ERI3:
+                                 		.STACK	_Excep_SCI3_ERI3=8
+                                 		.RVECTOR	190,_Excep_SCI3_ERI3
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",649
+00000655 7F95                    		RTE
+00000657                         _Excep_SCI3_RXI3:
+                                 		.STACK	_Excep_SCI3_RXI3=8
+                                 		.RVECTOR	191,_Excep_SCI3_RXI3
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",652
+00000657 7F95                    		RTE
+00000659                         _Excep_SCI3_TXI3:
+                                 		.STACK	_Excep_SCI3_TXI3=8
+                                 		.RVECTOR	192,_Excep_SCI3_TXI3
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",655
+00000659 7F95                    		RTE
+0000065B                         _Excep_SCI3_TEI3:
+                                 		.STACK	_Excep_SCI3_TEI3=8
+                                 		.RVECTOR	193,_Excep_SCI3_TEI3
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",658
+0000065B 7F95                    		RTE
+0000065D                         _Excep_SCI4_ERI4:
+                                 		.STACK	_Excep_SCI4_ERI4=8
+                                 		.RVECTOR	194,_Excep_SCI4_ERI4
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",661
+0000065D 7F95                    		RTE
+0000065F                         _Excep_SCI4_RXI4:
+                                 		.STACK	_Excep_SCI4_RXI4=8
+                                 		.RVECTOR	195,_Excep_SCI4_RXI4
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",664
+0000065F 7F95                    		RTE
+00000661                         _Excep_SCI4_TXI4:
+                                 		.STACK	_Excep_SCI4_TXI4=8
+                                 		.RVECTOR	196,_Excep_SCI4_TXI4
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",667
+00000661 7F95                    		RTE
+00000663                         _Excep_SCI4_TEI4:
+                                 		.STACK	_Excep_SCI4_TEI4=8
+                                 		.RVECTOR	197,_Excep_SCI4_TEI4
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",670
+00000663 7F95                    		RTE
+00000665                         _Excep_DMAC_DMAC0I:
+                                 		.STACK	_Excep_DMAC_DMAC0I=8
+                                 		.RVECTOR	198,_Excep_DMAC_DMAC0I
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",673
+00000665 7F95                    		RTE
+00000667                         _Excep_DMAC_DMAC1I:
+                                 		.STACK	_Excep_DMAC_DMAC1I=8
+                                 		.RVECTOR	199,_Excep_DMAC_DMAC1I
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",676
+00000667 7F95                    		RTE
+00000669                         _Excep_DMAC_DMAC2I:
+                                 		.STACK	_Excep_DMAC_DMAC2I=8
+                                 		.RVECTOR	200,_Excep_DMAC_DMAC2I
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",679
+00000669 7F95                    		RTE
+0000066B                         _Excep_DMAC_DMAC3I:
+                                 		.STACK	_Excep_DMAC_DMAC3I=8
+                                 		.RVECTOR	201,_Excep_DMAC_DMAC3I
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",682
+0000066B 7F95                    		RTE
+0000066D                         _Excep_SCI7_ERI7:
+                                 		.STACK	_Excep_SCI7_ERI7=8
+                                 		.RVECTOR	206,_Excep_SCI7_ERI7
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",685
+0000066D 7F95                    		RTE
+0000066F                         _Excep_SCI7_RXI7:
+                                 		.STACK	_Excep_SCI7_RXI7=8
+                                 		.RVECTOR	207,_Excep_SCI7_RXI7
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",688
+0000066F 7F95                    		RTE
+00000671                         _Excep_SCI7_TXI7:
+                                 		.STACK	_Excep_SCI7_TXI7=8
+                                 		.RVECTOR	208,_Excep_SCI7_TXI7
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",691
+00000671 7F95                    		RTE
+00000673                         _Excep_SCI7_TEI7:
+                                 		.STACK	_Excep_SCI7_TEI7=8
+                                 		.RVECTOR	209,_Excep_SCI7_TEI7
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",694
+00000673 7F95                    		RTE
+00000675                         _Excep_SCI10_ERI10:
+                                 		.STACK	_Excep_SCI10_ERI10=8
+                                 		.RVECTOR	210,_Excep_SCI10_ERI10
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",697
+00000675 7F95                    		RTE
+00000677                         _Excep_SCI10_RXI10:
+                                 		.STACK	_Excep_SCI10_RXI10=8
+                                 		.RVECTOR	211,_Excep_SCI10_RXI10
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",700
+00000677 7F95                    		RTE
+00000679                         _Excep_SCI10_TXI10:
+                                 		.STACK	_Excep_SCI10_TXI10=8
+                                 		.RVECTOR	212,_Excep_SCI10_TXI10
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",703
+00000679 7F95                    		RTE
+0000067B                         _Excep_SCI10_TEI10:
+                                 		.STACK	_Excep_SCI10_TEI10=8
+                                 		.RVECTOR	213,_Excep_SCI10_TEI10
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",706
+0000067B 7F95                    		RTE
+0000067D                         _Excep_SCI0_ERI0:
+                                 		.STACK	_Excep_SCI0_ERI0=8
+                                 		.RVECTOR	214,_Excep_SCI0_ERI0
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",709
+0000067D 7F95                    		RTE
+0000067F                         _Excep_SCI0_RXI0:
+                                 		.STACK	_Excep_SCI0_RXI0=8
+                                 		.RVECTOR	215,_Excep_SCI0_RXI0
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",712
+0000067F 7F95                    		RTE
+00000681                         _Excep_SCI0_TXI0:
+                                 		.STACK	_Excep_SCI0_TXI0=8
+                                 		.RVECTOR	216,_Excep_SCI0_TXI0
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",715
+00000681 7F95                    		RTE
+00000683                         _Excep_SCI0_TEI0:
+                                 		.STACK	_Excep_SCI0_TEI0=8
+                                 		.RVECTOR	217,_Excep_SCI0_TEI0
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",718
+00000683 7F95                    		RTE
+00000685                         _Excep_SCI1_ERI1:
+                                 		.STACK	_Excep_SCI1_ERI1=8
+                                 		.RVECTOR	218,_Excep_SCI1_ERI1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",721
+00000685 7F95                    		RTE
+00000687                         _Excep_SCI1_RXI1:
+                                 		.STACK	_Excep_SCI1_RXI1=8
+                                 		.RVECTOR	219,_Excep_SCI1_RXI1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",724
+00000687 7F95                    		RTE
+00000689                         _Excep_SCI1_TXI1:
+                                 		.STACK	_Excep_SCI1_TXI1=8
+                                 		.RVECTOR	220,_Excep_SCI1_TXI1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",727
+00000689 7F95                    		RTE
+0000068B                         _Excep_SCI1_TEI1:
+                                 		.STACK	_Excep_SCI1_TEI1=8
+                                 		.RVECTOR	221,_Excep_SCI1_TEI1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",730
+0000068B 7F95                    		RTE
+0000068D                         _Excep_SCI5_ERI5:
+                                 		.STACK	_Excep_SCI5_ERI5=24
+                                 		.RVECTOR	222,_Excep_SCI5_ERI5
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",733
+0000068D 6E12                    		PUSHM R1-R2
+0000068F 6080                    		SUB #08H, R0
+00000691                         L278:	; bb2
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",744
+00000691 FB1EA4A008              		MOV.L #0008A0A4H, R1
+00000696 5811                    		MOVU.B [R1], R1
+00000698 6851                    		SHLR #05H, R1
+0000069A 6411                    		AND #01H, R1
+0000069C 6111                    		CMP #01H, R1
+0000069E 20rr                    		BEQ L281
+000006A0 2Err                 B  		BRA L280
+000006A2                         L279:	; bb3
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",746
+000006A2 FB1EA4A008              		MOV.L #0008A0A4H, R1
+000006A7 5811                    		MOVU.B [R1], R1
+000006A9 FB22rrrrrrrr            		MOV.L #_gPrinCom, R2
+000006AF 90A9                    		MOV.W R1, 06H[R2]
+000006B1 2Err                 B  		BRA L284
+000006B3                         L280:	; bb11
+000006B3 FB1EA4A008              		MOV.L #0008A0A4H, R1
+000006B8 5811                    		MOVU.B [R1], R1
+000006BA 6841                    		SHLR #04H, R1
+000006BC 6411                    		AND #01H, R1
+000006BE 6111                    		CMP #01H, R1
+000006C0 18                   S  		BNE L282
+000006C1                         L281:	; bb18
+000006C1 F80601                  		MOV.L #00000001H, [R0]
+000006C4 08                   S  		BRA L283
+000006C5                         L282:	; bb19
+000006C5 F80600                  		MOV.L #00000000H, [R0]
+000006C8                         L283:	; bb20
+000006C8 EC01                    		MOV.L [R0], R1
+000006CA 6101                    		CMP #00H, R1
+000006CC 21rr                    		BNE L279
+000006CE                         L284:	; bb24
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",749
+000006CE FB1EA4A008              		MOV.L #0008A0A4H, R1
+000006D3 C5100107                		MOV.B 01H[R1], 07H[R0]
+000006D7                         L285:	; bb24.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",752
+000006D7 FB1EA4A008              		MOV.L #0008A0A4H, R1
+000006DC 7542C0                  		MOV.L #000000C0H, R2
+000006DF 5412                    		OR [R1].UB, R2
+000006E1 7622C700                		AND #0C7H, R2
+000006E5 C312                    		MOV.B R2, [R1]
+000006E7 2Err                 B  		BRA L287
+000006E9                         L286:	; bb31
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",755
+000006E9 03                      		NOP
+000006EA                         L287:	; bb32
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",753
+000006EA FB1EA4A008              		MOV.L #0008A0A4H, R1
+000006EF 754238                  		MOV.L #00000038H, R2
+000006F2 FC3012                  		TST [R1].UB, R2
+000006F5 21rr                    		BNE L286
+000006F7                         L288:	; bb39
+000006F7 FB1EDE7008              		MOV.L #000870DEH, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",741
+000006FC F410                    		BTST #00H, [R1].B
+000006FE 21rr                    		BNE L278
+00000700                         L289:	; return
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",759
+00000700 6280                    		ADD #08H, R0
+00000702 6F12                    		POPM R1-R2
+00000704 7F95                    		RTE
+00000706                         _Excep_SCI5_RXI5:
+                                 		.STACK	_Excep_SCI5_RXI5=16
+                                 		.RVECTOR	223,_Excep_SCI5_RXI5
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",762
+00000706 6E12                    		PUSHM R1-R2
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",767
+00000708 FB12rrrrrrrr            		MOV.L #_gPrinCom, R1
+0000070E FB2EA5A008              		MOV.L #0008A0A5H, R2
+00000713 C42108                  		MOV.B [R2], 08H[R1]
+00000716                         L291:	; entry.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",768
+00000716 FB12rrrrrrrr            		MOV.L #__gPrinterCom, R1
+0000071C F010                    		BSET #00H, [R1].B
+0000071E 6F12                    		POPM R1-R2
+00000720 7F95                    		RTE
+00000722                         _Excep_SCI5_TXI5:
+                                 		.STACK	_Excep_SCI5_TXI5=16
+                                 		.RVECTOR	224,_Excep_SCI5_TXI5
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",772
+00000722 6E12                    		PUSHM R1-R2
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",778
+00000724 FB12rrrrrrrr            		MOV.L #_gPrinCom, R1
+0000072A B892                    		MOVU.W 04H[R1], R2
+0000072C 06C51201                		CMP 02H[R1].UW, R2
+00000730 28rr                    		BGE L297
+00000732                         L293:	; bb2
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",781
+00000732 FB1EA2A008              		MOV.L #0008A0A2H, R1
+00000737 B091                    		MOVU.B 02H[R1], R1
+00000739 6821                    		SHLR #02H, R1
+0000073B 7C01                    		BTST #00H, R1
+0000073D 21rr                    		BNE L295
+0000073F                         L294:	; bb3
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",783
+0000073F 03                      		NOP
+00000740                         L295:	; bb9
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",787
+00000740 FB12rrrrrrrr            		MOV.L #_gPrinCom, R1
+00000746 06C91102                		ADD 04H[R1].UW, R1
+0000074A FB2EA2A008              		MOV.L #0008A0A2H, R2
+0000074F C5120901                		MOV.B 09H[R1], 01H[R2]
+00000753                         L296:	; bb9.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",788
+00000753 FB12rrrrrrrr            		MOV.L #_gPrinCom, R1
+00000759 9892                    		MOV.W 04H[R1], R2
+0000075B 6212                    		ADD #01H, R2
+0000075D 9092                    		MOV.W R2, 04H[R1]
+0000075F 6F12                    		POPM R1-R2
+00000761 7F95                    		RTE
+00000763                         L297:	; bb16
+00000763 FB1E1C7208              		MOV.L #0008721CH, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",793
+00000768 F018                    		BCLR #00H, [R1].B
+0000076A                         L298:	; bb16.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",794
+0000076A FB1EA2A008              		MOV.L #0008A0A2H, R1
+0000076F F01F                    		BCLR #07H, [R1].B
+00000771 2Err                 B  		BRA L300
+00000773                         L299:	; bb23
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",797
+00000773 03                      		NOP
+00000774                         L300:	; bb24
+00000774 754180                  		MOV.L #00000080H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",795
+00000777 FB2EA2A008              		MOV.L #0008A0A2H, R2
+0000077C 5021                    		AND [R2].UB, R1
+0000077E 6871                    		SHLR #07H, R1
+00000780 6101                    		CMP #00H, R1
+00000782 21rr                    		BNE L299
+00000784                         L301:	; bb31
+00000784 FB1EE07008              		MOV.L #000870E0H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",801
+00000789 F018                    		BCLR #00H, [R1].B
+0000078B                         L302:	; bb31.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",802
+0000078B FB1EA2A008              		MOV.L #0008A0A2H, R1
+00000790 F012                    		BSET #02H, [R1].B
+00000792                         L303:	; bb31.split1
+00000792 FB1E1C7208              		MOV.L #0008721CH, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",803
+00000797 F011                    		BSET #01H, [R1].B
+00000799 6F12                    		POPM R1-R2
+0000079B 7F95                    		RTE
+0000079D                         _Excep_SCI5_TEI5:
+                                 		.STACK	_Excep_SCI5_TEI5=16
+                                 		.RVECTOR	225,_Excep_SCI5_TEI5
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",808
+0000079D 7EA1                    		PUSH.L R1
+0000079F 6040                    		SUB #04H, R0
+000007A1 2Err                 B  		BRA L312
+000007A3                         L305:	; bb1
+000007A3 FB1E6AC008              		MOV.L #0008C06AH, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",818
+000007A8 F01C                    		BCLR #04H, [R1].B
+000007AA                         L306:	; bb1.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",821
+000007AA FB1EA2A008              		MOV.L #0008A0A2H, R1
+000007AF F01D                    		BCLR #05H, [R1].B
+000007B1                         L307:	; bb1.split1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",822
+000007B1 FB1EA2A008              		MOV.L #0008A0A2H, R1
+000007B6 F01F                    		BCLR #07H, [R1].B
+000007B8                         L308:	; bb1.split2
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",823
+000007B8 FB1EE17008              		MOV.L #000870E1H, R1
+000007BD F2193B01                		BCLR #01H, 013BH[R1].B
+000007C1                         L309:	; bb1.split3
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",824
+000007C1 FB1EA2A008              		MOV.L #0008A0A2H, R1
+000007C6 F01A                    		BCLR #02H, [R1].B
+000007C8 2Err                 B  		BRA L311
+000007CA                         L310:	; bb16
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",827
+000007CA 03                      		NOP
+000007CB                         L311:	; bb17
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",825
+000007CB FB1EA2A008              		MOV.L #0008A0A2H, R1
+000007D0 5811                    		MOVU.B [R1], R1
+000007D2 6821                    		SHLR #02H, R1
+000007D4 7C01                    		BTST #00H, R1
+000007D6 21rr                    		BNE L310
+000007D8                         L312:	; bb25
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",816
+000007D8 FB1EA2A008              		MOV.L #0008A0A2H, R1
+000007DD 5811                    		MOVU.B [R1], R1
+000007DF 6821                    		SHLR #02H, R1
+000007E1 7C01                    		BTST #00H, R1
+000007E3 20rr                    		BEQ L315
+000007E5                         L313:	; bb32
+000007E5 FB1EA2A008              		MOV.L #0008A0A2H, R1
+000007EA B091                    		MOVU.B 02H[R1], R1
+000007EC 6821                    		SHLR #02H, R1
+000007EE 7C01                    		BTST #00H, R1
+000007F0 10                   S  		BEQ L315
+000007F1                         L314:	; bb39
+000007F1 F80601                  		MOV.L #00000001H, [R0]
+000007F4 08                   S  		BRA L316
+000007F5                         L315:	; bb40
+000007F5 F80600                  		MOV.L #00000000H, [R0]
+000007F8                         L316:	; bb41
+000007F8 EC01                    		MOV.L [R0], R1
+000007FA 6101                    		CMP #00H, R1
+000007FC 21rr                    		BNE L305
+000007FE                         L317:	; bb46
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",814
+000007FE FB1EE17008              		MOV.L #000870E1H, R1
+00000803 F410                    		BTST #00H, [R1].B
+00000805 21rr                    		BNE L312
+00000807                         L318:	; return
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",832
+00000807 6240                    		ADD #04H, R0
+00000809 7EB1                    		POP R1
+0000080B 7F95                    		RTE
+0000080D                         _Excep_SCI6_ERI6:
+                                 		.STACK	_Excep_SCI6_ERI6=24
+                                 		.RVECTOR	226,_Excep_SCI6_ERI6
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",835
+0000080D 6E12                    		PUSHM R1-R2
+0000080F 6080                    		SUB #08H, R0
+00000811                         L320:	; bb2
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",846
+00000811 FB1EC4A008              		MOV.L #0008A0C4H, R1
+00000816 5811                    		MOVU.B [R1], R1
+00000818 6851                    		SHLR #05H, R1
+0000081A 6411                    		AND #01H, R1
+0000081C 6111                    		CMP #01H, R1
+0000081E 20rr                    		BEQ L323
+00000820 2Err                 B  		BRA L322
+00000822                         L321:	; bb3
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",848
+00000822 FB1EC4A008              		MOV.L #0008A0C4H, R1
+00000827 5811                    		MOVU.B [R1], R1
+00000829 FB22rrrrrrrr            		MOV.L #_gPcCom, R2
+0000082F 9121                    		MOV.W R1, 08H[R2]
+00000831 2Err                 B  		BRA L326
+00000833                         L322:	; bb11
+00000833 FB1EC4A008              		MOV.L #0008A0C4H, R1
+00000838 5811                    		MOVU.B [R1], R1
+0000083A 6841                    		SHLR #04H, R1
+0000083C 6411                    		AND #01H, R1
+0000083E 6111                    		CMP #01H, R1
+00000840 18                   S  		BNE L324
+00000841                         L323:	; bb18
+00000841 F80601                  		MOV.L #00000001H, [R0]
+00000844 08                   S  		BRA L325
+00000845                         L324:	; bb19
+00000845 F80600                  		MOV.L #00000000H, [R0]
+00000848                         L325:	; bb20
+00000848 EC01                    		MOV.L [R0], R1
+0000084A 6101                    		CMP #00H, R1
+0000084C 21rr                    		BNE L321
+0000084E                         L326:	; bb24
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",851
+0000084E FB1EC4A008              		MOV.L #0008A0C4H, R1
+00000853 C5100107                		MOV.B 01H[R1], 07H[R0]
+00000857                         L327:	; bb24.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",854
+00000857 FB1EC4A008              		MOV.L #0008A0C4H, R1
+0000085C 7542C0                  		MOV.L #000000C0H, R2
+0000085F 5412                    		OR [R1].UB, R2
+00000861 7622C700                		AND #0C7H, R2
+00000865 C312                    		MOV.B R2, [R1]
+00000867 2Err                 B  		BRA L329
+00000869                         L328:	; bb31
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",857
+00000869 03                      		NOP
+0000086A                         L329:	; bb32
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",855
+0000086A FB1EC4A008              		MOV.L #0008A0C4H, R1
+0000086F 754238                  		MOV.L #00000038H, R2
+00000872 FC3012                  		TST [R1].UB, R2
+00000875 21rr                    		BNE L328
+00000877                         L330:	; bb39
+00000877 FB1EE27008              		MOV.L #000870E2H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",843
+0000087C F410                    		BTST #00H, [R1].B
+0000087E 21rr                    		BNE L320
+00000880                         L331:	; return
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",861
+00000880 6280                    		ADD #08H, R0
+00000882 6F12                    		POPM R1-R2
+00000884 7F95                    		RTE
+00000886                         _Excep_SCI6_RXI6:
+                                 		.STACK	_Excep_SCI6_RXI6=20
+                                 		.RVECTOR	227,_Excep_SCI6_RXI6
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",864
+00000886 6E12                    		PUSHM R1-R2
+00000888 6040                    		SUB #04H, R0
+0000088A FB1EC5A008              		MOV.L #0008A0C5H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",871
+0000088F C41003                  		MOV.B [R1], 03H[R0]
+00000892                         L333:	; entry.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",873
+00000892 FB12rrrrrrrr            		MOV.L #__gMainStatus, R1
+00000898 F410                    		BTST #00H, [R1].B
+0000089A 21rr                    		BNE L337
+0000089C                         L334:	; bb2
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",876
+0000089C FB12rrrrrrrr            		MOV.L #_gPcCom, R1
+000008A2 06C811                  		ADD [R1].UW, R1
+000008A5 C501030A                		MOV.B 03H[R0], 0AH[R1]
+000008A9                         L335:	; bb2.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",877
+000008A9 FB12rrrrrrrr            		MOV.L #_gPcCom, R1
+000008AF DC12                    		MOV.W [R1], R2
+000008B1 6212                    		ADD #01H, R2
+000008B3 D312                    		MOV.W R2, [R1]
+000008B5                         L336:	; bb2.split1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",879
+000008B5 FB12rrrrrrrr            		MOV.L #_gPcCom, R1
+000008BB 3C131E                  		MOV.B #1EH, 03H[R1]
+000008BE 6240                    		ADD #04H, R0
+000008C0 6F12                    		POPM R1-R2
+000008C2 7F95                    		RTE
+000008C4                         L337:	; bb9
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",884
+000008C4 FB12rrrrrrrr            		MOV.L #_gPcCom, R1
+000008CA C501030A                		MOV.B 03H[R0], 0AH[R1]
+000008CE                         L338:	; bb9.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",885
+000008CE FB12rrrrrrrr            		MOV.L #__gPcCom, R1
+000008D4 F010                    		BSET #00H, [R1].B
+000008D6 6240                    		ADD #04H, R0
+000008D8 6F12                    		POPM R1-R2
+000008DA 7F95                    		RTE
+000008DC                         _Excep_SCI6_TXI6:
+                                 		.STACK	_Excep_SCI6_TXI6=16
+                                 		.RVECTOR	228,_Excep_SCI6_TXI6
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",890
+000008DC 6E12                    		PUSHM R1-R2
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",896
+000008DE FB12rrrrrrrr            		MOV.L #_gPcCom, R1
+000008E4 B89A                    		MOVU.W 06H[R1], R2
+000008E6 06C51202                		CMP 04H[R1].UW, R2
+000008EA 28rr                    		BGE L344
+000008EC                         L340:	; bb2
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",899
+000008EC FB1EC2A008              		MOV.L #0008A0C2H, R1
+000008F1 B091                    		MOVU.B 02H[R1], R1
+000008F3 6821                    		SHLR #02H, R1
+000008F5 7C01                    		BTST #00H, R1
+000008F7 21rr                    		BNE L342
+000008F9                         L341:	; bb3
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",901
+000008F9 03                      		NOP
+000008FA                         L342:	; bb9
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",905
+000008FA FB12rrrrrrrr            		MOV.L #_gPcCom, R1
+00000900 06C91103                		ADD 06H[R1].UW, R1
+00000904 FB2EC2A008              		MOV.L #0008A0C2H, R2
+00000909 C5121201                		MOV.B 12H[R1], 01H[R2]
+0000090D                         L343:	; bb9.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",906
+0000090D FB12rrrrrrrr            		MOV.L #_gPcCom, R1
+00000913 989A                    		MOV.W 06H[R1], R2
+00000915 6212                    		ADD #01H, R2
+00000917 909A                    		MOV.W R2, 06H[R1]
+00000919 6F12                    		POPM R1-R2
+0000091B 7F95                    		RTE
+0000091D                         L344:	; bb16
+0000091D FB1E1C7208              		MOV.L #0008721CH, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",911
+00000922 F01C                    		BCLR #04H, [R1].B
+00000924                         L345:	; bb16.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",912
+00000924 FB1EC2A008              		MOV.L #0008A0C2H, R1
+00000929 F01F                    		BCLR #07H, [R1].B
+0000092B 2Err                 B  		BRA L347
+0000092D                         L346:	; bb23
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",915
+0000092D 03                      		NOP
+0000092E                         L347:	; bb24
+0000092E 754180                  		MOV.L #00000080H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",913
+00000931 FB2EC2A008              		MOV.L #0008A0C2H, R2
+00000936 5021                    		AND [R2].UB, R1
+00000938 6871                    		SHLR #07H, R1
+0000093A 6101                    		CMP #00H, R1
+0000093C 21rr                    		BNE L346
+0000093E                         L348:	; bb31
+0000093E FB1EE47008              		MOV.L #000870E4H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",919
+00000943 F018                    		BCLR #00H, [R1].B
+00000945                         L349:	; bb31.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",920
+00000945 FB1EC2A008              		MOV.L #0008A0C2H, R1
+0000094A F012                    		BSET #02H, [R1].B
+0000094C                         L350:	; bb31.split1
+0000094C FB1E1C7208              		MOV.L #0008721CH, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",921
+00000951 F015                    		BSET #05H, [R1].B
+00000953 6F12                    		POPM R1-R2
+00000955 7F95                    		RTE
+00000957                         _Excep_SCI6_TEI6:
+                                 		.STACK	_Excep_SCI6_TEI6=16
+                                 		.RVECTOR	229,_Excep_SCI6_TEI6
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",926
+00000957 7EA1                    		PUSH.L R1
+00000959 6040                    		SUB #04H, R0
+0000095B 2Err                 B  		BRA L359
+0000095D                         L352:	; bb1
+0000095D FB1E6BC008              		MOV.L #0008C06BH, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",936
+00000962 F019                    		BCLR #01H, [R1].B
+00000964                         L353:	; bb1.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",939
+00000964 FB1EC2A008              		MOV.L #0008A0C2H, R1
+00000969 F01D                    		BCLR #05H, [R1].B
+0000096B                         L354:	; bb1.split1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",940
+0000096B FB1EC2A008              		MOV.L #0008A0C2H, R1
+00000970 F01F                    		BCLR #07H, [R1].B
+00000972                         L355:	; bb1.split2
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",941
+00000972 FB1EE57008              		MOV.L #000870E5H, R1
+00000977 F21D3701                		BCLR #05H, 0137H[R1].B
+0000097B                         L356:	; bb1.split3
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",942
+0000097B FB1EC2A008              		MOV.L #0008A0C2H, R1
+00000980 F01A                    		BCLR #02H, [R1].B
+00000982 2Err                 B  		BRA L358
+00000984                         L357:	; bb16
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",945
+00000984 03                      		NOP
+00000985                         L358:	; bb17
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",943
+00000985 FB1EC2A008              		MOV.L #0008A0C2H, R1
+0000098A 5811                    		MOVU.B [R1], R1
+0000098C 6821                    		SHLR #02H, R1
+0000098E 7C01                    		BTST #00H, R1
+00000990 21rr                    		BNE L357
+00000992                         L359:	; bb25
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",934
+00000992 FB1EC2A008              		MOV.L #0008A0C2H, R1
+00000997 5811                    		MOVU.B [R1], R1
+00000999 6821                    		SHLR #02H, R1
+0000099B 7C01                    		BTST #00H, R1
+0000099D 20rr                    		BEQ L362
+0000099F                         L360:	; bb32
+0000099F FB1EC2A008              		MOV.L #0008A0C2H, R1
+000009A4 B091                    		MOVU.B 02H[R1], R1
+000009A6 6821                    		SHLR #02H, R1
+000009A8 7C01                    		BTST #00H, R1
+000009AA 10                   S  		BEQ L362
+000009AB                         L361:	; bb39
+000009AB F80601                  		MOV.L #00000001H, [R0]
+000009AE 08                   S  		BRA L363
+000009AF                         L362:	; bb40
+000009AF F80600                  		MOV.L #00000000H, [R0]
+000009B2                         L363:	; bb41
+000009B2 EC01                    		MOV.L [R0], R1
+000009B4 6101                    		CMP #00H, R1
+000009B6 21rr                    		BNE L352
+000009B8                         L364:	; bb46
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",932
+000009B8 FB1EE57008              		MOV.L #000870E5H, R1
+000009BD F410                    		BTST #00H, [R1].B
+000009BF 21rr                    		BNE L359
+000009C1                         L365:	; bb54
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",951
+000009C1 FB12rrrrrrrr            		MOV.L #__gPcCom, R1
+000009C7 F019                    		BCLR #01H, [R1].B
+000009C9 6240                    		ADD #04H, R0
+000009CB 7EB1                    		POP R1
+000009CD 7F95                    		RTE
+000009CF                         _Excep_SCI8_ERI8:
+                                 		.STACK	_Excep_SCI8_ERI8=8
+                                 		.RVECTOR	230,_Excep_SCI8_ERI8
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",955
+000009CF 7F95                    		RTE
+000009D1                         _Excep_SCI8_RXI8:
+                                 		.STACK	_Excep_SCI8_RXI8=8
+                                 		.RVECTOR	231,_Excep_SCI8_RXI8
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",958
+000009D1 7F95                    		RTE
+000009D3                         _Excep_SCI8_TXI8:
+                                 		.STACK	_Excep_SCI8_TXI8=8
+                                 		.RVECTOR	232,_Excep_SCI8_TXI8
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",961
+000009D3 7F95                    		RTE
+000009D5                         _Excep_SCI8_TEI8:
+                                 		.STACK	_Excep_SCI8_TEI8=8
+                                 		.RVECTOR	233,_Excep_SCI8_TEI8
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",964
+000009D5 7F95                    		RTE
+000009D7                         _Excep_SCI9_ERI9:
+                                 		.STACK	_Excep_SCI9_ERI9=8
+                                 		.RVECTOR	234,_Excep_SCI9_ERI9
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",967
+000009D7 7F95                    		RTE
+000009D9                         _Excep_SCI9_RXI9:
+                                 		.STACK	_Excep_SCI9_RXI9=8
+                                 		.RVECTOR	235,_Excep_SCI9_RXI9
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",970
+000009D9 7F95                    		RTE
+000009DB                         _Excep_SCI9_TXI9:
+                                 		.STACK	_Excep_SCI9_TXI9=8
+                                 		.RVECTOR	236,_Excep_SCI9_TXI9
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",973
+000009DB 7F95                    		RTE
+000009DD                         _Excep_SCI9_TEI9:
+                                 		.STACK	_Excep_SCI9_TEI9=8
+                                 		.RVECTOR	237,_Excep_SCI9_TEI9
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",976
+000009DD 7F95                    		RTE
+000009DF                         _Excep_SCI12_ERI12:
+                                 		.STACK	_Excep_SCI12_ERI12=24
+                                 		.RVECTOR	238,_Excep_SCI12_ERI12
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",979
+000009DF 6E12                    		PUSHM R1-R2
+000009E1 6080                    		SUB #08H, R0
+000009E3                         L375:	; bb2
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",990
+000009E3 FB1E04B308              		MOV.L #0008B304H, R1
+000009E8 5811                    		MOVU.B [R1], R1
+000009EA 6851                    		SHLR #05H, R1
+000009EC 6411                    		AND #01H, R1
+000009EE 6111                    		CMP #01H, R1
+000009F0 20rr                    		BEQ L378
+000009F2 2Err                 B  		BRA L377
+000009F4                         L376:	; bb3
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",992
+000009F4 FB12rrrrrrrr            		MOV.L #_gBillCom, R1
+000009FA FB2E04B308              		MOV.L #0008B304H, R2
+000009FF C42105                  		MOV.B [R2], 05H[R1]
+00000A02 2Err                 B  		BRA L381
+00000A04                         L377:	; bb10
+00000A04 FB1E04B308              		MOV.L #0008B304H, R1
+00000A09 5811                    		MOVU.B [R1], R1
+00000A0B 6841                    		SHLR #04H, R1
+00000A0D 6411                    		AND #01H, R1
+00000A0F 6111                    		CMP #01H, R1
+00000A11 18                   S  		BNE L379
+00000A12                         L378:	; bb17
+00000A12 F80601                  		MOV.L #00000001H, [R0]
+00000A15 08                   S  		BRA L380
+00000A16                         L379:	; bb18
+00000A16 F80600                  		MOV.L #00000000H, [R0]
+00000A19                         L380:	; bb19
+00000A19 EC01                    		MOV.L [R0], R1
+00000A1B 6101                    		CMP #00H, R1
+00000A1D 21rr                    		BNE L376
+00000A1F                         L381:	; bb23
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",995
+00000A1F FB1E04B308              		MOV.L #0008B304H, R1
+00000A24 C5100107                		MOV.B 01H[R1], 07H[R0]
+00000A28                         L382:	; bb23.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",998
+00000A28 FB1E04B308              		MOV.L #0008B304H, R1
+00000A2D 7542C0                  		MOV.L #000000C0H, R2
+00000A30 5412                    		OR [R1].UB, R2
+00000A32 7622C700                		AND #0C7H, R2
+00000A36 C312                    		MOV.B R2, [R1]
+00000A38 2Err                 B  		BRA L384
+00000A3A                         L383:	; bb30
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1001
+00000A3A 03                      		NOP
+00000A3B                         L384:	; bb31
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",999
+00000A3B FB1E04B308              		MOV.L #0008B304H, R1
+00000A40 754238                  		MOV.L #00000038H, R2
+00000A43 FC3012                  		TST [R1].UB, R2
+00000A46 21rr                    		BNE L383
+00000A48                         L385:	; bb38
+00000A48 FB1EEE7008              		MOV.L #000870EEH, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",987
+00000A4D F410                    		BTST #00H, [R1].B
+00000A4F 21rr                    		BNE L375
+00000A51                         L386:	; return
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1005
+00000A51 6280                    		ADD #08H, R0
+00000A53 6F12                    		POPM R1-R2
+00000A55 7F95                    		RTE
+00000A57                         _Excep_SCI12_RXI12:
+                                 		.STACK	_Excep_SCI12_RXI12=28
+                                 		.RVECTOR	239,_Excep_SCI12_RXI12
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1008
+00000A57 6E13                    		PUSHM R1-R3
+00000A59 6080                    		SUB #08H, R0
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1015
+00000A5B FB1E02B308              		MOV.L #0008B302H, R1
+00000A60 C5100307                		MOV.B 03H[R1], 07H[R0]
+00000A64                         L388:	; entry.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1018
+00000A64 FB12rrrrrrrr            		MOV.L #_gBillCom, R1
+00000A6A 5811                    		MOVU.B [R1], R1
+00000A6C 6101                    		CMP #00H, R1
+00000A6E 3Arrrr               W  		BEQ L433
+00000A71 38rrrr               W  		BRA L435
+00000A74                         L389:	; bb3
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1021
+00000A74 FB12rrrrrrrr            		MOV.L #_gBillCom, R1
+00000A7A B191                    		MOVU.B 06H[R1], R1
+00000A7C 6121                    		CMP #02H, R1
+00000A7E 2Brr                  * 		BGT L420
+         38rrrr                  
+00000A83 38rrrr               W  		BRA L422
+00000A86                         L390:	; bb5
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1024
+00000A86 FB12rrrrrrrr            		MOV.L #_gBillCom, R1
+00000A8C B191                    		MOVU.B 06H[R1], R1
+00000A8E 6151                    		CMP #05H, R1
+00000A90 21rr                    		BNE L393
+00000A92                         L391:	; bb6
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1026
+00000A92 FB12rrrrrrrr            		MOV.L #_gBillCom, R1
+00000A98 4811                    		ADD [R1].UB, R1
+00000A9A C5010707                		MOV.B 07H[R0], 07H[R1]
+00000A9E                         L392:	; bb6.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1027
+00000A9E FB12rrrrrrrr            		MOV.L #_gBillCom, R1
+00000AA4 5812                    		MOVU.B [R1], R2
+00000AA6 6212                    		ADD #01H, R2
+00000AA8 C312                    		MOV.B R2, [R1]
+00000AAA 38rrrr               W  		BRA L437
+00000AAD                         L393:	; bb14
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1032
+00000AAD B189                    		MOVU.B 07H[R0], R1
+00000AAF 755144                  		CMP #44H, R1
+00000AB2 21rr                    		BNE L395
+00000AB4                         L394:	; bb15
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1034
+00000AB4 FB12rrrrrrrr            		MOV.L #_gBillCom, R1
+00000ABA 3C1602                  		MOV.B #02H, 06H[R1]
+00000ABD 38rrrr               W  		BRA L437
+00000AC0                         L395:	; bb17
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1037
+00000AC0 B189                    		MOVU.B 07H[R0], R1
+00000AC2 755155                  		CMP #55H, R1
+00000AC5 21rr                    		BNE L397
+00000AC7                         L396:	; bb18
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1039
+00000AC7 FB12rrrrrrrr            		MOV.L #_gBillCom, R1
+00000ACD 3C1600                  		MOV.B #00H, 06H[R1]
+00000AD0 38rrrr               W  		BRA L437
+00000AD3                         L397:	; bb20
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1042
+00000AD3 B189                    		MOVU.B 07H[R0], R1
+00000AD5 7551EE                  		CMP #0EEH, R1
+00000AD8 21rr                    		BNE L399
+00000ADA                         L398:	; bb21
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1044
+00000ADA FB12rrrrrrrr            		MOV.L #_gBillCom, R1
+00000AE0 3C1601                  		MOV.B #01H, 06H[R1]
+00000AE3 38rrrr               W  		BRA L437
+00000AE6                         L399:	; bb23
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1049
+00000AE6 FB12rrrrrrrr            		MOV.L #_gBillCom, R1
+00000AEC B191                    		MOVU.B 06H[R1], R1
+00000AEE 6181                    		CMP #08H, R1
+00000AF0 21rr                    		BNE L401
+00000AF2                         L400:	; bb24
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1051
+00000AF2 FB12rrrrrrrr            		MOV.L #_gBillCom, R1
+00000AF8 3C1600                  		MOV.B #00H, 06H[R1]
+00000AFB 38rrrr               W  		BRA L437
+00000AFE                         L401:	; bb26
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1054
+00000AFE FB12rrrrrrrr            		MOV.L #_gBillCom, R1
+00000B04 B191                    		MOVU.B 06H[R1], R1
+00000B06 6131                    		CMP #03H, R1
+00000B08 21rr                    		BNE L407
+00000B0A                         L402:	; bb27
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1057
+00000B0A FB12rrrrrrrr            		MOV.L #_gBillCom, R1
+00000B10 C5010752                		MOV.B 07H[R0], 52H[R1]
+00000B14                         L403:	; bb27.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1058
+00000B14 B189                    		MOVU.B 07H[R0], R1
+00000B16 755111                  		CMP #11H, R1
+00000B19 21rr                    		BNE L405
+00000B1B                         L404:	; bb30
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1060
+00000B1B FB12rrrrrrrr            		MOV.L #_gBillCom, R1
+00000B21 3C1600                  		MOV.B #00H, 06H[R1]
+00000B24 38rrrr               W  		BRA L437
+00000B27                         L405:	; bb31
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1064
+00000B27 FB12rrrrrrrr            		MOV.L #_gBillCom, R1
+00000B2D F81400                  		MOV.B #00H, [R1]
+00000B30                         L406:	; bb31.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1065
+00000B30 FB12rrrrrrrr            		MOV.L #_gBillCom, R1
+00000B36 3C1605                  		MOV.B #05H, 06H[R1]
+00000B39 38rrrr               W  		BRA L437
+00000B3C                         L407:	; bb38
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1069
+00000B3C FB12rrrrrrrr            		MOV.L #_gBillCom, R1
+00000B42 B191                    		MOVU.B 06H[R1], R1
+00000B44 6141                    		CMP #04H, R1
+00000B46 21rr                    		BNE L411
+00000B48                         L408:	; bb39
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1071
+00000B48 FB12rrrrrrrr            		MOV.L #_gBillCom, R1
+00000B4E C5010752                		MOV.B 07H[R0], 52H[R1]
+00000B52                         L409:	; bb39.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1072
+00000B52 FB12rrrrrrrr            		MOV.L #_gBillCom, R1
+00000B58 F81400                  		MOV.B #00H, [R1]
+00000B5B                         L410:	; bb39.split1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1073
+00000B5B FB12rrrrrrrr            		MOV.L #_gBillCom, R1
+00000B61 3C1605                  		MOV.B #05H, 06H[R1]
+00000B64 38rrrr               W  		BRA L437
+00000B67                         L411:	; bb42
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1076
+00000B67 FB12rrrrrrrr            		MOV.L #_gBillCom, R1
+00000B6D B191                    		MOVU.B 06H[R1], R1
+00000B6F 6161                    		CMP #06H, R1
+00000B71 21rr                    		BNE L418
+00000B73                         L412:	; bb43
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1078
+00000B73 FB12rrrrrrrr            		MOV.L #_gBillCom, R1
+00000B79 3C1400                  		MOV.B #00H, 04H[R1]
+00000B7C                         L413:	; bb43.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1081
+00000B7C FB1E02B308              		MOV.L #0008B302H, R1
+00000B81 F017                    		BSET #07H, [R1].B
+00000B83                         L414:	; bb43.split2
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1082
+00000B83 FB1E02B308              		MOV.L #0008B302H, R1
+00000B88 F015                    		BSET #05H, [R1].B
+00000B8A                         L415:	; bb43.split3
+00000B8A FB1E6EC008              		MOV.L #0008C06EH, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1083
+00000B8F F011                    		BSET #01H, [R1].B
+00000B91                         L416:	; bb43.split4
+00000B91 FB1E1E7208              		MOV.L #0008721EH, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1084
+00000B96 F010                    		BSET #00H, [R1].B
+00000B98                         L417:	; bb43.split5
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1086
+00000B98 FB12rrrrrrrr            		MOV.L #_gBillCom, R1
+00000B9E 3C1607                  		MOV.B #07H, 06H[R1]
+00000BA1 38rrrr               W  		BRA L437
+00000BA4                         L418:	; bb57
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1089
+00000BA4 FB12rrrrrrrr            		MOV.L #_gBillCom, R1
+00000BAA B191                    		MOVU.B 06H[R1], R1
+00000BAC 6171                    		CMP #07H, R1
+00000BAE 3Brrrr               W  		BNE L437
+00000BB1                         L419:	; bb58
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1091
+00000BB1 FB12rrrrrrrr            		MOV.L #_gBillCom, R1
+00000BB7 3C1600                  		MOV.B #00H, 06H[R1]
+00000BBA 38rrrr               W  		BRA L437
+00000BBD                         L420:	; bb117
+00000BBD FB12rrrrrrrr            		MOV.L #_gBillCom, R1
+00000BC3 B191                    		MOVU.B 06H[R1], R1
+00000BC5 6181                    		CMP #08H, R1
+00000BC7 2Arr                    		BGT L422
+00000BC9                         L421:	; bb122
+00000BC9 F80601                  		MOV.L #00000001H, [R0]
+00000BCC 08                   S  		BRA L423
+00000BCD                         L422:	; bb123
+00000BCD F80600                  		MOV.L #00000000H, [R0]
+00000BD0                         L423:	; bb124
+00000BD0 EC01                    		MOV.L [R0], R1
+00000BD2 6101                    		CMP #00H, R1
+00000BD4 3Brrrr               W  		BNE L390
+00000BD7 38rrrr               W  		BRA L437
+00000BDA                         L424:	; bb130
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1100
+00000BDA FB12rrrrrrrr            		MOV.L #_gBillCom, R1
+00000BE0 4811                    		ADD [R1].UB, R1
+00000BE2 C5010707                		MOV.B 07H[R0], 07H[R1]
+00000BE6                         L425:	; bb130.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1101
+00000BE6 FB12rrrrrrrr            		MOV.L #_gBillCom, R1
+00000BEC 5812                    		MOVU.B [R1], R2
+00000BEE 6212                    		ADD #01H, R2
+00000BF0 C312                    		MOV.B R2, [R1]
+00000BF2                         L426:	; bb130.split6
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1102
+00000BF2 FB12rrrrrrrr            		MOV.L #_gBillCom, R1
+00000BF8 5812                    		MOVU.B [R1], R2
+00000BFA B199                    		MOVU.B 07H[R1], R1
+00000BFC 6221                    		ADD #02H, R1
+00000BFE 4712                    		CMP R1, R2
+00000C00 29rr                    		BLT L437
+00000C02                         L427:	; bb138
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1104
+00000C02 3C0700                  		MOV.B #00H, 07H[R0]
+00000C05 2Err                 B  		BRA L429
+00000C07                         L428:	; bb139
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1106
+00000C07 B189                    		MOVU.B 07H[R0], R1
+00000C09 FB22rrrrrrrr            		MOV.L #_gBillCom, R2
+00000C0F 4B12                    		ADD R1, R2
+00000C11 B1AA                    		MOVU.B 07H[R2], R2
+00000C13 FB32rrrrrrrr            		MOV.L #_gBILLCOM_RX_BUF, R3
+00000C19 FE0312                  		MOV.B R2, [R3,R1]
+00000C1C B189                    		MOVU.B 07H[R0], R1
+00000C1E 6211                    		ADD #01H, R1
+00000C20 8189                    		MOV.B R1, 07H[R0]
+00000C22                         L429:	; bb149
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1104
+00000C22 FB12rrrrrrrr            		MOV.L #_gBillCom, R1
+00000C28 B18A                    		MOVU.B 07H[R0], R2
+00000C2A 4412                    		CMP [R1].UB, R2
+00000C2C 29rr                    		BLT L428
+00000C2E                         L430:	; bb157
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1108
+00000C2E FB12rrrrrrrr            		MOV.L #_gBILLCOM_RX_SIZE, R1
+00000C34 FB22rrrrrrrr            		MOV.L #_gBillCom, R2
+00000C3A C021                    		MOV.B [R2], [R1]
+00000C3C                         L431:	; bb157.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1109
+00000C3C FB12rrrrrrrr            		MOV.L #_gBillCom, R1
+00000C42 F81400                  		MOV.B #00H, [R1]
+00000C45                         L432:	; bb157.split7
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1110
+00000C45 FB12rrrrrrrr            		MOV.L #_gBillCom, R1
+00000C4B 3C1600                  		MOV.B #00H, 06H[R1]
+00000C4E 2Err                 B  		BRA L437
+00000C50                         L433:	; bb172
+00000C50 FB12rrrrrrrr            		MOV.L #_gBillCom, R1
+00000C56 B191                    		MOVU.B 06H[R1], R1
+00000C58 6151                    		CMP #05H, R1
+00000C5A 10                   S  		BEQ L435
+00000C5B                         L434:	; bb177
+00000C5B F80601                  		MOV.L #00000001H, [R0]
+00000C5E 08                   S  		BRA L436
+00000C5F                         L435:	; bb178
+00000C5F F80600                  		MOV.L #00000000H, [R0]
+00000C62                         L436:	; bb179
+00000C62 EC01                    		MOV.L [R0], R1
+00000C64 6101                    		CMP #00H, R1
+00000C66 3Brrrr               W  		BNE L389
+00000C69 38rrrr               W  		BRA L424
+00000C6C                         L437:	; bb184
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1114
+00000C6C FB12rrrrrrrr            		MOV.L #_gBillCom, R1
+00000C72 3C110A                  		MOV.B #0AH, 01H[R1]
+00000C75 6280                    		ADD #08H, R0
+00000C77 6F13                    		POPM R1-R3
+00000C79 7F95                    		RTE
+00000C7B                         _Excep_SCI12_TXI12:
+                                 		.STACK	_Excep_SCI12_TXI12=24
+                                 		.RVECTOR	240,_Excep_SCI12_TXI12
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1118
+00000C7B 6E12                    		PUSHM R1-R2
+00000C7D 6080                    		SUB #08H, R0
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1124
+00000C7F 3C0700                  		MOV.B #00H, 07H[R0]
+00000C82                         L439:	; entry.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1126
+00000C82 FB12rrrrrrrr            		MOV.L #_gBillCom, R1
+00000C88 B191                    		MOVU.B 06H[R1], R1
+00000C8A 6131                    		CMP #03H, R1
+00000C8C 3Arrrr               W  		BEQ L451
+00000C8F 2Err                 B  		BRA L450
+00000C91                         L440:	; bb3
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1131
+00000C91 FB12rrrrrrrr            		MOV.L #_gBillCom, R1
+00000C97 B099                    		MOVU.B 03H[R1], R1
+00000C99 6111                    		CMP #01H, R1
+00000C9B 2Arr                    		BGT L444
+00000C9D                         L441:	; bb5
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1134
+00000C9D FB1E02B308              		MOV.L #0008B302H, R1
+00000CA2 B091                    		MOVU.B 02H[R1], R1
+00000CA4                         L442:	; bb5.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1140
+00000CA4 FB12rrrrrrrr            		MOV.L #_gBillCom, R1
+00000CAA 491103                  		ADD 03H[R1].UB, R1
+00000CAD FB2E02B308              		MOV.L #0008B302H, R2
+00000CB2 C5125301                		MOV.B 53H[R1], 01H[R2]
+00000CB6                         L443:	; bb5.split1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1141
+00000CB6 FB12rrrrrrrr            		MOV.L #_gBillCom, R1
+00000CBC B09A                    		MOVU.B 03H[R1], R2
+00000CBE 6212                    		ADD #01H, R2
+00000CC0 809A                    		MOV.B R2, 03H[R1]
+00000CC2 38rrrr               W  		BRA L462
+00000CC5                         L444:	; bb19
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1146
+00000CC5 3C0701                  		MOV.B #01H, 07H[R0]
+00000CC8 38rrrr               W  		BRA L462
+00000CCB                         L445:	; bb27
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1151
+00000CCB FB12rrrrrrrr            		MOV.L #_gBillCom, R1
+00000CD1 B112                    		MOVU.B 04H[R1], R2
+00000CD3 451202                  		CMP 02H[R1].UB, R2
+00000CD6 28rr                    		BGE L449
+00000CD8                         L446:	; bb29
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1154
+00000CD8 FB1E02B308              		MOV.L #0008B302H, R1
+00000CDD B091                    		MOVU.B 02H[R1], R1
+00000CDF                         L447:	; bb29.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1160
+00000CDF FB12rrrrrrrr            		MOV.L #_gBillCom, R1
+00000CE5 491104                  		ADD 04H[R1].UB, R1
+00000CE8 FB2E02B308              		MOV.L #0008B302H, R2
+00000CED C5125501                		MOV.B 55H[R1], 01H[R2]
+00000CF1                         L448:	; bb29.split2
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1161
+00000CF1 FB12rrrrrrrr            		MOV.L #_gBillCom, R1
+00000CF7 B112                    		MOVU.B 04H[R1], R2
+00000CF9 6212                    		ADD #01H, R2
+00000CFB 8112                    		MOV.B R2, 04H[R1]
+00000CFD 2Err                 B  		BRA L462
+00000CFF                         L449:	; bb45
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1166
+00000CFF 3C0701                  		MOV.B #01H, 07H[R0]
+00000D02 2Err                 B  		BRA L462
+00000D04                         L450:	; bb58
+00000D04 FB12rrrrrrrr            		MOV.L #_gBillCom, R1
+00000D0A B191                    		MOVU.B 06H[R1], R1
+00000D0C 6141                    		CMP #04H, R1
+00000D0E 18                   S  		BNE L452
+00000D0F                         L451:	; bb63
+00000D0F F80601                  		MOV.L #00000001H, [R0]
+00000D12 08                   S  		BRA L453
+00000D13                         L452:	; bb64
+00000D13 F80600                  		MOV.L #00000000H, [R0]
+00000D16                         L453:	; bb65
+00000D16 EC01                    		MOV.L [R0], R1
+00000D18 6101                    		CMP #00H, R1
+00000D1A 21rr                    		BNE L455
+00000D1C                         L454:	; bb69
+00000D1C FB12rrrrrrrr            		MOV.L #_gBillCom, R1
+00000D22 B191                    		MOVU.B 06H[R1], R1
+00000D24 6161                    		CMP #06H, R1
+00000D26 18                   S  		BNE L456
+00000D27                         L455:	; bb74
+00000D27 F80601                  		MOV.L #00000001H, [R0]
+00000D2A 08                   S  		BRA L457
+00000D2B                         L456:	; bb75
+00000D2B F80600                  		MOV.L #00000000H, [R0]
+00000D2E                         L457:	; bb76
+00000D2E EC01                    		MOV.L [R0], R1
+00000D30 6101                    		CMP #00H, R1
+00000D32 21rr                    		BNE L459
+00000D34                         L458:	; bb80
+00000D34 FB12rrrrrrrr            		MOV.L #_gBillCom, R1
+00000D3A B191                    		MOVU.B 06H[R1], R1
+00000D3C 6181                    		CMP #08H, R1
+00000D3E 18                   S  		BNE L460
+00000D3F                         L459:	; bb85
+00000D3F F80601                  		MOV.L #00000001H, [R0]
+00000D42 08                   S  		BRA L461
+00000D43                         L460:	; bb86
+00000D43 F80600                  		MOV.L #00000000H, [R0]
+00000D46                         L461:	; bb87
+00000D46 EC01                    		MOV.L [R0], R1
+00000D48 6101                    		CMP #00H, R1
+00000D4A 3Brrrr               W  		BNE L440
+00000D4D 38rrrr               W  		BRA L445
+00000D50                         L462:	; bb93
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1171
+00000D50 B189                    		MOVU.B 07H[R0], R1
+00000D52 6111                    		CMP #01H, R1
+00000D54 21rr                    		BNE L470
+00000D56                         L463:	; bb94
+00000D56 FB1E1E7208              		MOV.L #0008721EH, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1173
+00000D5B F018                    		BCLR #00H, [R1].B
+00000D5D                         L464:	; bb94.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1174
+00000D5D FB1E02B308              		MOV.L #0008B302H, R1
+00000D62 F01F                    		BCLR #07H, [R1].B
+00000D64 2Err                 B  		BRA L466
+00000D66                         L465:	; bb101
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1177
+00000D66 03                      		NOP
+00000D67                         L466:	; bb102
+00000D67 754180                  		MOV.L #00000080H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1175
+00000D6A FB2E02B308              		MOV.L #0008B302H, R2
+00000D6F 5021                    		AND [R2].UB, R1
+00000D71 6871                    		SHLR #07H, R1
+00000D73 6101                    		CMP #00H, R1
+00000D75 21rr                    		BNE L465
+00000D77                         L467:	; bb109
+00000D77 FB1EF07008              		MOV.L #000870F0H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1180
+00000D7C F018                    		BCLR #00H, [R1].B
+00000D7E                         L468:	; bb109.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1181
+00000D7E FB1E02B308              		MOV.L #0008B302H, R1
+00000D83 F012                    		BSET #02H, [R1].B
+00000D85                         L469:	; bb109.split3
+00000D85 FB1E1E7208              		MOV.L #0008721EH, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1182
+00000D8A F011                    		BSET #01H, [R1].B
+00000D8C                         L470:	; bb124
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1185
+00000D8C FB12rrrrrrrr            		MOV.L #_gBillCom, R1
+00000D92 3C110A                  		MOV.B #0AH, 01H[R1]
+00000D95 6280                    		ADD #08H, R0
+00000D97 6F12                    		POPM R1-R2
+00000D99 7F95                    		RTE
+00000D9B                         _Excep_SCI12_TEI12:
+                                 		.STACK	_Excep_SCI12_TEI12=16
+                                 		.RVECTOR	241,_Excep_SCI12_TEI12
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1189
+00000D9B 7EA1                    		PUSH.L R1
+00000D9D 6040                    		SUB #04H, R0
+00000D9F 2Err                 B  		BRA L479
+00000DA1                         L472:	; bb1
+00000DA1 FB1E6EC008              		MOV.L #0008C06EH, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1199
+00000DA6 F019                    		BCLR #01H, [R1].B
+00000DA8                         L473:	; bb1.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1201
+00000DA8 FB1E02B308              		MOV.L #0008B302H, R1
+00000DAD F01D                    		BCLR #05H, [R1].B
+00000DAF                         L474:	; bb1.split1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1202
+00000DAF FB1E02B308              		MOV.L #0008B302H, R1
+00000DB4 F01F                    		BCLR #07H, [R1].B
+00000DB6                         L475:	; bb1.split2
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1203
+00000DB6 FB1EF17008              		MOV.L #000870F1H, R1
+00000DBB F2192D01                		BCLR #01H, 012DH[R1].B
+00000DBF                         L476:	; bb1.split3
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1204
+00000DBF FB1E02B308              		MOV.L #0008B302H, R1
+00000DC4 F01A                    		BCLR #02H, [R1].B
+00000DC6 2Err                 B  		BRA L478
+00000DC8                         L477:	; bb16
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1207
+00000DC8 03                      		NOP
+00000DC9                         L478:	; bb17
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1205
+00000DC9 FB1E02B308              		MOV.L #0008B302H, R1
+00000DCE 5811                    		MOVU.B [R1], R1
+00000DD0 6821                    		SHLR #02H, R1
+00000DD2 7C01                    		BTST #00H, R1
+00000DD4 21rr                    		BNE L477
+00000DD6                         L479:	; bb25
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1197
+00000DD6 FB1E02B308              		MOV.L #0008B302H, R1
+00000DDB 5811                    		MOVU.B [R1], R1
+00000DDD 6821                    		SHLR #02H, R1
+00000DDF 7C01                    		BTST #00H, R1
+00000DE1 20rr                    		BEQ L482
+00000DE3                         L480:	; bb32
+00000DE3 FB1E02B308              		MOV.L #0008B302H, R1
+00000DE8 B091                    		MOVU.B 02H[R1], R1
+00000DEA 6821                    		SHLR #02H, R1
+00000DEC 7C01                    		BTST #00H, R1
+00000DEE 10                   S  		BEQ L482
+00000DEF                         L481:	; bb39
+00000DEF F80601                  		MOV.L #00000001H, [R0]
+00000DF2 08                   S  		BRA L483
+00000DF3                         L482:	; bb40
+00000DF3 F80600                  		MOV.L #00000000H, [R0]
+00000DF6                         L483:	; bb41
+00000DF6 EC01                    		MOV.L [R0], R1
+00000DF8 6101                    		CMP #00H, R1
+00000DFA 21rr                    		BNE L472
+00000DFC                         L484:	; bb46
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1195
+00000DFC FB1EF17008              		MOV.L #000870F1H, R1
+00000E01 F410                    		BTST #00H, [R1].B
+00000E03 21rr                    		BNE L479
+00000E05                         L485:	; bb54
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1213
+00000E05 FB12rrrrrrrr            		MOV.L #_gBillCom, R1
+00000E0B F9148B00                		MOV.B #00H, 8BH[R1]
+00000E0F 6240                    		ADD #04H, R0
+00000E11 7EB1                    		POP R1
+00000E13 7F95                    		RTE
+00000E15                         _Excep_SCI12_SCIX0:
+                                 		.STACK	_Excep_SCI12_SCIX0=8
+                                 		.RVECTOR	242,_Excep_SCI12_SCIX0
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1217
+00000E15 7F95                    		RTE
+00000E17                         _Excep_SCI12_SCIX1:
+                                 		.STACK	_Excep_SCI12_SCIX1=8
+                                 		.RVECTOR	243,_Excep_SCI12_SCIX1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1220
+00000E17 7F95                    		RTE
+00000E19                         _Excep_SCI12_SCIX2:
+                                 		.STACK	_Excep_SCI12_SCIX2=8
+                                 		.RVECTOR	244,_Excep_SCI12_SCIX2
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1223
+00000E19 7F95                    		RTE
+00000E1B                         _Excep_SCI12_SCIX3:
+                                 		.STACK	_Excep_SCI12_SCIX3=8
+                                 		.RVECTOR	245,_Excep_SCI12_SCIX3
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1226
+00000E1B 7F95                    		RTE
+00000E1D                         _Excep_RIIC0_EEI0:
+                                 		.STACK	_Excep_RIIC0_EEI0=24
+                                 		.RVECTOR	246,_Excep_RIIC0_EEI0
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1229
+00000E1D 6E12                    		PUSHM R1-R2
+00000E1F 6080                    		SUB #08H, R0
+00000E21 38rrrr               W  		BRA L509
+00000E24                         L491:	; bb2
+00000E24 FB1E078308              		MOV.L #00088307H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1242
+00000E29 F01C                    		BCLR #04H, [R1].B
+00000E2B                         L492:	; bb2.split
+00000E2B FB1E1E7208              		MOV.L #0008721EH, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1245
+00000E30 F01F                    		BCLR #07H, [R1].B
+00000E32                         L493:	; bb2.split1
+00000E32 FB1E078308              		MOV.L #00088307H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1246
+00000E37 F01D                    		BCLR #05H, [R1].B
+00000E39 2Err                 B  		BRA L495
+00000E3B                         L494:	; bb11
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1249
+00000E3B 03                      		NOP
+00000E3C                         L495:	; bb12
+00000E3C FB1E078308              		MOV.L #00088307H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1247
+00000E41 5811                    		MOVU.B [R1], R1
+00000E43 6851                    		SHLR #05H, R1
+00000E45 7C01                    		BTST #00H, R1
+00000E47 21rr                    		BNE L494
+00000E49                         L496:	; bb19
+00000E49 FB1EF77008              		MOV.L #000870F7H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1251
+00000E4E F018                    		BCLR #00H, [R1].B
+00000E50                         L497:	; bb19.split
+00000E50 FB1E1F7208              		MOV.L #0008721FH, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1254
+00000E55 F018                    		BCLR #00H, [R1].B
+00000E57                         L498:	; bb19.split2
+00000E57 FB1E078308              		MOV.L #00088307H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1255
+00000E5C F01F                    		BCLR #07H, [R1].B
+00000E5E 2Err                 B  		BRA L500
+00000E60                         L499:	; bb29
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1258
+00000E60 03                      		NOP
+00000E61                         L500:	; bb30
+00000E61 754180                  		MOV.L #00000080H, R1
+00000E64 FB2E078308              		MOV.L #00088307H, R2
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1256
+00000E69 5021                    		AND [R2].UB, R1
+00000E6B 6871                    		SHLR #07H, R1
+00000E6D 6101                    		CMP #00H, R1
+00000E6F 21rr                    		BNE L499
+00000E71                         L501:	; bb37
+00000E71 FB1EF87008              		MOV.L #000870F8H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1260
+00000E76 F018                    		BCLR #00H, [R1].B
+00000E78                         L502:	; bb37.split
+00000E78 FB1E1F7208              		MOV.L #0008721FH, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1263
+00000E7D F019                    		BCLR #01H, [R1].B
+00000E7F                         L503:	; bb37.split3
+00000E7F FB1E078308              		MOV.L #00088307H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1264
+00000E84 F01E                    		BCLR #06H, [R1].B
+00000E86 2Err                 B  		BRA L505
+00000E88                         L504:	; bb47
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1267
+00000E88 03                      		NOP
+00000E89                         L505:	; bb48
+00000E89 FB1E078308              		MOV.L #00088307H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1265
+00000E8E 5811                    		MOVU.B [R1], R1
+00000E90 6861                    		SHLR #06H, R1
+00000E92 7C01                    		BTST #00H, R1
+00000E94 21rr                    		BNE L504
+00000E96                         L506:	; bb56
+00000E96 FB1E098308              		MOV.L #00088309H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1270
+00000E9B F01B                    		BCLR #03H, [R1].B
+00000E9D                         L507:	; bb56.split
+00000E9D FB1E018308              		MOV.L #00088301H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1271
+00000EA2 F013                    		BSET #03H, [R1].B
+00000EA4                         L508:	; bb56.split4
+00000EA4 FB1E138308              		MOV.L #00088313H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1273
+00000EA9 C41007                  		MOV.B [R1], 07H[R0]
+00000EAC                         L509:	; bb64
+00000EAC FB1E078308              		MOV.L #00088307H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1240
+00000EB1 5811                    		MOVU.B [R1], R1
+00000EB3 6841                    		SHLR #04H, R1
+00000EB5 7C01                    		BTST #00H, R1
+00000EB7 20rr                    		BEQ L512
+00000EB9                         L510:	; bb71
+00000EB9 FB1E098308              		MOV.L #00088309H, R1
+00000EBE 5811                    		MOVU.B [R1], R1
+00000EC0 6841                    		SHLR #04H, R1
+00000EC2 7C01                    		BTST #00H, R1
+00000EC4 10                   S  		BEQ L512
+00000EC5                         L511:	; bb78
+00000EC5 F80601                  		MOV.L #00000001H, [R0]
+00000EC8 08                   S  		BRA L513
+00000EC9                         L512:	; bb79
+00000EC9 F80600                  		MOV.L #00000000H, [R0]
+00000ECC                         L513:	; bb80
+00000ECC EC01                    		MOV.L [R0], R1
+00000ECE 6101                    		CMP #00H, R1
+00000ED0 3Brrrr               W  		BNE L491
+00000ED3 2Err                 B  		BRA L523
+00000ED5                         L514:	; bb86
+00000ED5 FB1E098308              		MOV.L #00088309H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1279
+00000EDA F019                    		BCLR #01H, [R1].B
+00000EDC                         L515:	; bb86.split
+00000EDC FB1E1F7208              		MOV.L #0008721FH, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1282
+00000EE1 F019                    		BCLR #01H, [R1].B
+00000EE3                         L516:	; bb86.split5
+00000EE3 FB1E078308              		MOV.L #00088307H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1283
+00000EE8 F01E                    		BCLR #06H, [R1].B
+00000EEA 2Err                 B  		BRA L518
+00000EEC                         L517:	; bb96
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1286
+00000EEC 03                      		NOP
+00000EED                         L518:	; bb97
+00000EED FB1E078308              		MOV.L #00088307H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1284
+00000EF2 5811                    		MOVU.B [R1], R1
+00000EF4 6861                    		SHLR #06H, R1
+00000EF6 7C01                    		BTST #00H, R1
+00000EF8 21rr                    		BNE L517
+00000EFA                         L519:	; bb105
+00000EFA FB1E078308              		MOV.L #00088307H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1290
+00000EFF F015                    		BSET #05H, [R1].B
+00000F01                         L520:	; bb105.split
+00000F01 FB1E1E7208              		MOV.L #0008721EH, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1291
+00000F06 F017                    		BSET #07H, [R1].B
+00000F08                         L521:	; bb105.split6
+00000F08 FB1E078308              		MOV.L #00088307H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1294
+00000F0D F017                    		BSET #07H, [R1].B
+00000F0F                         L522:	; bb105.split7
+00000F0F FB1E1F7208              		MOV.L #0008721FH, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1295
+00000F14 F010                    		BSET #00H, [R1].B
+00000F16                         L523:	; bb118
+00000F16 FB1E078308              		MOV.L #00088307H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1277
+00000F1B 5811                    		MOVU.B [R1], R1
+00000F1D 6811                    		SHLR #01H, R1
+00000F1F 7C01                    		BTST #00H, R1
+00000F21 20rr                    		BEQ L526
+00000F23                         L524:	; bb125
+00000F23 FB1E098308              		MOV.L #00088309H, R1
+00000F28 5811                    		MOVU.B [R1], R1
+00000F2A 6811                    		SHLR #01H, R1
+00000F2C 7C01                    		BTST #00H, R1
+00000F2E 10                   S  		BEQ L526
+00000F2F                         L525:	; bb132
+00000F2F F80601                  		MOV.L #00000001H, [R0]
+00000F32 08                   S  		BRA L527
+00000F33                         L526:	; bb133
+00000F33 F80600                  		MOV.L #00000000H, [R0]
+00000F36                         L527:	; bb134
+00000F36 EC01                    		MOV.L [R0], R1
+00000F38 6101                    		CMP #00H, R1
+00000F3A 21rr                    		BNE L514
+00000F3C 2Err                 B  		BRA L529
+00000F3E                         L528:	; bb140
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1301
+00000F3E 03                      		NOP
+00000F3F                         L529:	; bb141
+00000F3F FB1E078308              		MOV.L #00088307H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1299
+00000F44 F410                    		BTST #00H, [R1].B
+00000F46 20rr                    		BEQ L532
+00000F48                         L530:	; bb148
+00000F48 FB1E098308              		MOV.L #00088309H, R1
+00000F4D F410                    		BTST #00H, [R1].B
+00000F4F 10                   S  		BEQ L532
+00000F50                         L531:	; bb155
+00000F50 F80601                  		MOV.L #00000001H, [R0]
+00000F53 08                   S  		BRA L533
+00000F54                         L532:	; bb156
+00000F54 F80600                  		MOV.L #00000000H, [R0]
+00000F57                         L533:	; bb157
+00000F57 EC01                    		MOV.L [R0], R1
+00000F59 6101                    		CMP #00H, R1
+00000F5B 21rr                    		BNE L528
+00000F5D 2Err                 B  		BRA L549
+00000F5F                         L534:	; bb163
+00000F5F FB1E048308              		MOV.L #00088304H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1307
+00000F64 F01D                    		BCLR #05H, [R1].B
+00000F66                         L535:	; bb163.split
+00000F66 FB1E048308              		MOV.L #00088304H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1308
+00000F6B F01B                    		BCLR #03H, [R1].B
+00000F6D                         L536:	; bb163.split8
+00000F6D FB1E098308              		MOV.L #00088309H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1309
+00000F72 F01C                    		BCLR #04H, [R1].B
+00000F74                         L537:	; bb163.split9
+00000F74 FB1E098308              		MOV.L #00088309H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1310
+00000F79 F01B                    		BCLR #03H, [R1].B
+00000F7B                         L538:	; bb163.split10
+00000F7B FB1E078308              		MOV.L #00088307H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1313
+00000F80 F014                    		BSET #04H, [R1].B
+00000F82                         L539:	; bb163.split11
+00000F82 FB1E1F7208              		MOV.L #0008721FH, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1315
+00000F87 F019                    		BCLR #01H, [R1].B
+00000F89                         L540:	; bb163.split12
+00000F89 FB1E078308              		MOV.L #00088307H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1316
+00000F8E F01E                    		BCLR #06H, [R1].B
+00000F90 2Err                 B  		BRA L542
+00000F92                         L541:	; bb185
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1319
+00000F92 03                      		NOP
+00000F93                         L542:	; bb186
+00000F93 FB1E078308              		MOV.L #00088307H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1317
+00000F98 5811                    		MOVU.B [R1], R1
+00000F9A 6861                    		SHLR #06H, R1
+00000F9C 7C01                    		BTST #00H, R1
+00000F9E 21rr                    		BNE L541
+00000FA0                         L543:	; bb194
+00000FA0 FB1E078308              		MOV.L #00088307H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1323
+00000FA5 F015                    		BSET #05H, [R1].B
+00000FA7                         L544:	; bb194.split
+00000FA7 FB1E1E7208              		MOV.L #0008721EH, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1324
+00000FAC F017                    		BSET #07H, [R1].B
+00000FAE                         L545:	; bb194.split13
+00000FAE FB1E078308              		MOV.L #00088307H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1327
+00000FB3 F017                    		BSET #07H, [R1].B
+00000FB5                         L546:	; bb194.split14
+00000FB5 FB1E1F7208              		MOV.L #0008721FH, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1328
+00000FBA F010                    		BSET #00H, [R1].B
+00000FBC                         L547:	; bb194.split15
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1330
+00000FBC FB12rrrrrrrr            		MOV.L #__gEepromStatus, R1
+00000FC2 F012                    		BSET #02H, [R1].B
+00000FC4                         L548:	; bb194.split16
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1331
+00000FC4 FB12rrrrrrrr            		MOV.L #_gTmEepromWait, R1
+00000FCA F81403                  		MOV.B #03H, [R1]
+00000FCD                         L549:	; bb210
+00000FCD FB1E078308              		MOV.L #00088307H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1305
+00000FD2 5811                    		MOVU.B [R1], R1
+00000FD4 6831                    		SHLR #03H, R1
+00000FD6 7C01                    		BTST #00H, R1
+00000FD8 20rr                    		BEQ L552
+00000FDA                         L550:	; bb217
+00000FDA FB1E098308              		MOV.L #00088309H, R1
+00000FDF 5811                    		MOVU.B [R1], R1
+00000FE1 6831                    		SHLR #03H, R1
+00000FE3 7C01                    		BTST #00H, R1
+00000FE5 10                   S  		BEQ L552
+00000FE6                         L551:	; bb224
+00000FE6 F80601                  		MOV.L #00000001H, [R0]
+00000FE9 08                   S  		BRA L553
+00000FEA                         L552:	; bb225
+00000FEA F80600                  		MOV.L #00000000H, [R0]
+00000FED                         L553:	; bb226
+00000FED EC01                    		MOV.L [R0], R1
+00000FEF 6101                    		CMP #00H, R1
+00000FF1 3Brrrr               W  		BNE L534
+00000FF4                         L554:	; bb231
+00000FF4 FB1EF67008              		MOV.L #000870F6H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1237
+00000FF9 F410                    		BTST #00H, [R1].B
+00000FFB 3Brrrr               W  		BNE L509
+00000FFE                         L555:	; return
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1334
+00000FFE 6280                    		ADD #08H, R0
+00001000 6F12                    		POPM R1-R2
+00001002 7F95                    		RTE
+00001004                         _Excep_RIIC0_RXI0:
+                                 		.STACK	_Excep_RIIC0_RXI0=24
+                                 		.RVECTOR	247,_Excep_RIIC0_RXI0
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1337
+00001004 6E13                    		PUSHM R1-R3
+00001006 6040                    		SUB #04H, R0
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1345
+00001008 FB12rrrrrrrr            		MOV.L #__gEepromStatus, R1
+0000100E F410                    		BTST #00H, [R1].B
+00001010 21rr                    		BNE L564
+00001012                         L557:	; bb2
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1347
+00001012 FB12rrrrrrrr            		MOV.L #__gEepromStatus, R1
+00001018 F010                    		BSET #00H, [R1].B
+0000101A                         L558:	; bb2.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1350
+0000101A FB12rrrrrrrr            		MOV.L #_gEepromReadSize, R1
+00001020 5811                    		MOVU.B [R1], R1
+00001022 6111                    		CMP #01H, R1
+00001024 18                   S  		BNE L560
+00001025                         L559:	; bb6
+00001025 FB1E048308              		MOV.L #00088304H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1352
+0000102A F016                    		BSET #06H, [R1].B
+0000102C                         L560:	; bb14
+0000102C FB1E138308              		MOV.L #00088313H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1355
+00001031 C41003                  		MOV.B [R1], 03H[R0]
+00001034                         L561:	; bb14.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1358
+00001034 FB12rrrrrrrr            		MOV.L #_gEepromReadSize, R1
+0000103A 5811                    		MOVU.B [R1], R1
+0000103C 6111                    		CMP #01H, R1
+0000103E 3Brrrr               W  		BNE L578
+00001041                         L562:	; bb17
+00001041 FB1E048308              		MOV.L #00088304H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1360
+00001046 F015                    		BSET #05H, [R1].B
+00001048                         L563:	; bb17.split
+00001048 FB1E048308              		MOV.L #00088304H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1361
+0000104D F013                    		BSET #03H, [R1].B
+0000104F 6240                    		ADD #04H, R0
+00001051 6F13                    		POPM R1-R3
+00001053 7F95                    		RTE
+00001055                         L564:	; bb31
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1368
+00001055 FB12rrrrrrrr            		MOV.L #_gEepromReadSize, R1
+0000105B 5811                    		MOVU.B [R1], R1
+0000105D 6131                    		CMP #03H, R1
+0000105F 18                   S  		BNE L566
+00001060                         L565:	; bb32
+00001060 FB1E048308              		MOV.L #00088304H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1370
+00001065 F016                    		BSET #06H, [R1].B
+00001067                         L566:	; bb42
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1374
+00001067 FB12rrrrrrrr            		MOV.L #_gEepromReadSize, R1
+0000106D 5811                    		MOVU.B [R1], R1
+0000106F 6121                    		CMP #02H, R1
+00001071 21rr                    		BNE L569
+00001073                         L567:	; bb43
+00001073 FB1E048308              		MOV.L #00088304H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1376
+00001078 F015                    		BSET #05H, [R1].B
+0000107A                         L568:	; bb43.split
+0000107A FB1E048308              		MOV.L #00088304H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1377
+0000107F F013                    		BSET #03H, [R1].B
+00001081                         L569:	; bb56
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1381
+00001081 FB12rrrrrrrr            		MOV.L #_gEepromReadSize, R1
+00001087 5811                    		MOVU.B [R1], R1
+00001089 6111                    		CMP #01H, R1
+0000108B 21rr                    		BNE L572
+0000108D                         L570:	; bb57
+0000108D FB1E098308              		MOV.L #00088309H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1383
+00001092 F01B                    		BCLR #03H, [R1].B
+00001094                         L571:	; bb57.split
+00001094 FB1E018308              		MOV.L #00088301H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1384
+00001099 F013                    		BSET #03H, [R1].B
+0000109B                         L572:	; bb69
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1387
+0000109B FB12rrrrrrrr            		MOV.L #_gEepromRxPtr, R1
+000010A1 5811                    		MOVU.B [R1], R1
+000010A3 FB2E138308              		MOV.L #00088313H, R2
+000010A8 5822                    		MOVU.B [R2], R2
+000010AA FB32rrrrrrrr            		MOV.L #_gEepromRxBuf, R3
+000010B0 FE0312                  		MOV.B R2, [R3,R1]
+000010B3                         L573:	; bb69.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1388
+000010B3 FB12rrrrrrrr            		MOV.L #_gEepromRxPtr, R1
+000010B9 5812                    		MOVU.B [R1], R2
+000010BB 6212                    		ADD #01H, R2
+000010BD C312                    		MOV.B R2, [R1]
+000010BF                         L574:	; bb69.split1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1391
+000010BF FB12rrrrrrrr            		MOV.L #_gEepromReadSize, R1
+000010C5 5812                    		MOVU.B [R1], R2
+000010C7 6012                    		SUB #01H, R2
+000010C9 C312                    		MOV.B R2, [R1]
+000010CB                         L575:	; bb69.split2
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1392
+000010CB FB12rrrrrrrr            		MOV.L #_gEepromReadSize, R1
+000010D1 5811                    		MOVU.B [R1], R1
+000010D3 6101                    		CMP #00H, R1
+000010D5 21rr                    		BNE L578
+000010D7                         L576:	; bb79
+000010D7 FB1E048308              		MOV.L #00088304H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1394
+000010DC F013                    		BSET #03H, [R1].B
+000010DE                         L577:	; bb79.split
+000010DE FB1E048308              		MOV.L #00088304H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1395
+000010E3 F01E                    		BCLR #06H, [R1].B
+000010E5 6240                    		ADD #04H, R0
+000010E7 6F13                    		POPM R1-R3
+000010E9 7F95                    		RTE
+000010EB                         L578:	; return
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1398
+000010EB 6240                    		ADD #04H, R0
+000010ED 6F13                    		POPM R1-R3
+000010EF 7F95                    		RTE
+000010F1                         _Excep_RIIC0_TXI0:
+                                 		.STACK	_Excep_RIIC0_TXI0=16
+                                 		.RVECTOR	248,_Excep_RIIC0_TXI0
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1401
+000010F1 6E12                    		PUSHM R1-R2
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1406
+000010F3 FB12rrrrrrrr            		MOV.L #_gEepromTxPtr, R1
+000010F9 5811                    		MOVU.B [R1], R1
+000010FB FB22rrrrrrrr            		MOV.L #_gEepromTxBuf, R2
+00001101 FEC211                  		MOVU.B [R2,R1], R1
+00001104 FB2E078308              		MOV.L #00088307H, R2
+00001109 82A9                    		MOV.B R1, 0BH[R2]
+0000110B                         L580:	; entry.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1407
+0000110B FB12rrrrrrrr            		MOV.L #_gEepromTxPtr, R1
+00001111 5812                    		MOVU.B [R1], R2
+00001113 6212                    		ADD #01H, R2
+00001115 C312                    		MOV.B R2, [R1]
+00001117                         L581:	; entry.split1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1410
+00001117 FB12rrrrrrrr            		MOV.L #_gEepromSize, R1
+0000111D 5811                    		MOVU.B [R1], R1
+0000111F FB22rrrrrrrr            		MOV.L #_gEepromTxPtr, R2
+00001125 4421                    		CMP [R2].UB, R1
+00001127 21rr                    		BNE L589
+00001129                         L582:	; bb6
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1413
+00001129 FB1E078308              		MOV.L #00088307H, R1
+0000112E F016                    		BSET #06H, [R1].B
+00001130                         L583:	; bb6.split
+00001130 FB1E1F7208              		MOV.L #0008721FH, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1414
+00001135 F011                    		BSET #01H, [R1].B
+00001137                         L584:	; bb6.split2
+00001137 FB1E1F7208              		MOV.L #0008721FH, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1417
+0000113C F018                    		BCLR #00H, [R1].B
+0000113E                         L585:	; bb6.split3
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1418
+0000113E FB1E078308              		MOV.L #00088307H, R1
+00001143 F01F                    		BCLR #07H, [R1].B
+00001145 2Err                 B  		BRA L587
+00001147                         L586:	; bb19
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1421
+00001147 03                      		NOP
+00001148                         L587:	; bb20
+00001148 754180                  		MOV.L #00000080H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1419
+0000114B FB2E078308              		MOV.L #00088307H, R2
+00001150 5021                    		AND [R2].UB, R1
+00001152 6871                    		SHLR #07H, R1
+00001154 6101                    		CMP #00H, R1
+00001156 21rr                    		BNE L586
+00001158                         L588:	; bb26
+00001158 FB1EF87008              		MOV.L #000870F8H, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1423
+0000115D F018                    		BCLR #00H, [R1].B
+0000115F 6F12                    		POPM R1-R2
+00001161 7F95                    		RTE
+00001163                         L589:	; return
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1425
+00001163 6F12                    		POPM R1-R2
+00001165 7F95                    		RTE
+00001167                         _Excep_RIIC0_TEI0:
+                                 		.STACK	_Excep_RIIC0_TEI0=16
+                                 		.RVECTOR	249,_Excep_RIIC0_TEI0
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1428
+00001167 7EA1                    		PUSH.L R1
+00001169 6040                    		SUB #04H, R0
+0000116B 2Err                 B  		BRA L600
+0000116D                         L591:	; bb1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1438
+0000116D FB1E018308              		MOV.L #00088301H, R1
+00001172 F11E08                  		BCLR #06H, 08H[R1].B
+00001175                         L592:	; bb1.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1441
+00001175 FB1EF97008              		MOV.L #000870F9H, R1
+0000117A F2192601                		BCLR #01H, 0126H[R1].B
+0000117E                         L593:	; bb1.split1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1442
+0000117E FB1E018308              		MOV.L #00088301H, R1
+00001183 F11E06                  		BCLR #06H, 06H[R1].B
+00001186 2Err                 B  		BRA L595
+00001188                         L594:	; bb10
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1445
+00001188 03                      		NOP
+00001189                         L595:	; bb11
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1443
+00001189 FB1E018308              		MOV.L #00088301H, R1
+0000118E B191                    		MOVU.B 06H[R1], R1
+00001190 6861                    		SHLR #06H, R1
+00001192 7C01                    		BTST #00H, R1
+00001194 21rr                    		BNE L594
+00001196                         L596:	; bb18
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1448
+00001196 FB12rrrrrrrr            		MOV.L #__gEepromStatus, R1
+0000119C F011                    		BSET #01H, [R1].B
+0000119E                         L597:	; bb18.split
+0000119E FB1E2CC008              		MOV.L #0008C02CH, R1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1451
+000011A3 5811                    		MOVU.B [R1], R1
+000011A5 6841                    		SHLR #04H, R1
+000011A7 7C01                    		BTST #00H, R1
+000011A9 21rr                    		BNE L600
+000011AB                         L598:	; bb23
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1454
+000011AB FB1E018308              		MOV.L #00088301H, R1
+000011B0 F11B08                  		BCLR #03H, 08H[R1].B
+000011B3                         L599:	; bb23.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1455
+000011B3 FB1E018308              		MOV.L #00088301H, R1
+000011B8 F013                    		BSET #03H, [R1].B
+000011BA                         L600:	; bb38
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1436
+000011BA FB1E018308              		MOV.L #00088301H, R1
+000011BF B191                    		MOVU.B 06H[R1], R1
+000011C1 6861                    		SHLR #06H, R1
+000011C3 7C01                    		BTST #00H, R1
+000011C5 20rr                    		BEQ L603
+000011C7                         L601:	; bb45
+000011C7 FB1E018308              		MOV.L #00088301H, R1
+000011CC B211                    		MOVU.B 08H[R1], R1
+000011CE 6861                    		SHLR #06H, R1
+000011D0 7C01                    		BTST #00H, R1
+000011D2 10                   S  		BEQ L603
+000011D3                         L602:	; bb52
+000011D3 F80601                  		MOV.L #00000001H, [R0]
+000011D6 08                   S  		BRA L604
+000011D7                         L603:	; bb53
+000011D7 F80600                  		MOV.L #00000000H, [R0]
+000011DA                         L604:	; bb54
+000011DA EC01                    		MOV.L [R0], R1
+000011DC 6101                    		CMP #00H, R1
+000011DE 21rr                    		BNE L591
+000011E0                         L605:	; bb59
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1434
+000011E0 FB1EF97008              		MOV.L #000870F9H, R1
+000011E5 F410                    		BTST #00H, [R1].B
+000011E7 21rr                    		BNE L600
+000011E9                         L606:	; return
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1459
+000011E9 6240                    		ADD #04H, R0
+000011EB 7EB1                    		POP R1
+000011ED 7F95                    		RTE
+000011EF                         _Excep_SCI11_ERI11:
+                                 		.STACK	_Excep_SCI11_ERI11=8
+                                 		.RVECTOR	250,_Excep_SCI11_ERI11
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1462
+000011EF 7F95                    		RTE
+000011F1                         _Excep_SCI11_RXI11:
+                                 		.STACK	_Excep_SCI11_RXI11=8
+                                 		.RVECTOR	251,_Excep_SCI11_RXI11
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1465
+000011F1 7F95                    		RTE
+000011F3                         _Excep_SCI11_TXI11:
+                                 		.STACK	_Excep_SCI11_TXI11=8
+                                 		.RVECTOR	252,_Excep_SCI11_TXI11
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1468
+000011F3 7F95                    		RTE
+000011F5                         _Excep_SCI11_TEI11:
+                                 		.STACK	_Excep_SCI11_TEI11=8
+                                 		.RVECTOR	253,_Excep_SCI11_TEI11
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\intprg.c",1471
+000011F5 7F95                    		RTE
+                                 		.END
+
+Information List
+
+TOTAL ERROR(S)    00000
+TOTAL WARNING(S)  00000
+TOTAL LINE(S)     03312   LINES
+
+Section List
+
+Attr         Size               Name
+CODE     0000004599(000011F7H)  PIntPRG
+
+Cpu Type
+
+-ISA=RXV2 -NOFPU
+
+Command Parameter
+
+-subcommand=C:\Users\user\AppData\Local\Temp\$ccrx\$ccrx\intprg.src.cmd
+    -nologo
+    -isa=rxv2
+    -nofpu
+    -define=__RXV2=1
+    -fint_register=0
+    -debug
+    -endian=little
+-listfile=C:\work\program\GEX32\GEX32_A1.03\DefaultBuild\intprg.lst
+-output=C:\work\program\GEX32\GEX32_A1.03\DefaultBuild\intprg.obj

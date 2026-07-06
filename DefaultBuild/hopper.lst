@@ -1,0 +1,728 @@
+* RX FAMILY ASSEMBLER V2.03.00.01 [24 Oct 2014] *  SOURCE LIST  Wed Aug 31 16:26:04 2016
+
+LOC.     OBJ.              0XMDA SOURCE STATEMENT
+
+                                 ;RX Family C/C++ Compiler (V2.03.00.03 [04 Dec 2014])  31-Aug-2016 16:26:04
+                                 
+                                 ;*** CPU TYPE ***
+                                 
+                                 ;-ISA=RXV2
+                                 
+                                 ;*** COMMAND PARAMETER ***
+                                 
+                                 ;-output=src=hopper.src
+                                 ;-isa=rxv2
+                                 ;-nofpu
+                                 ;-lang=c
+                                 ;-include=.
+                                 ;-obj_path=DefaultBuild
+                                 ;-debug
+                                 ;-listfile=DefaultBuild
+                                 ;-optimize=0
+                                 ;-nologo
+                                 ;hopper.c
+                                 
+                                 		.glb	_gTmHopper
+                                 		.glb	_gTmHopperOut
+                                 		.glb	_gTmHopperNend
+                                 		.glb	__gInput
+                                 		.glb	__gMainStatus
+                                 		.glb	__gStandbyInput
+                                 		.glb	__gErrStatus
+                                 		.glb	_gMode
+                                 		.glb	_gMoneyDisp
+                                 		.glb	_gHopperCtrl
+                                 		.glb	_gCoinOut
+                                 		.glb	_gCoinOutRam
+                                 		.glb	_gCoinOutRetry
+                                 		.glb	_gCoinNendRetry
+                                 		.glb	__gHopperStatus
+                                 		.glb	__gEepromWriteReq
+                                 		.glb	_gChangeCounter
+                                 		.glb	_gCoin100OutCounter
+                                 		.glb	_mHopper
+                                 		.glb	_pHopperCtrl0
+                                 		.glb	_pHopperCtrl1
+                                 		.glb	_pHopperCtrl2
+                                 		.glb	_pHopperCtrl3
+                                 		.glb	_pHopperCtrl4
+                                 		.glb	_pHopperCtrl5
+                                 		.glb	_pHopperCtrl6
+                                 		.glb	_pHopperCtrl7
+                                 		.glb	_pHopperCtrl8
+                                 		.glb	_pHopperTurn
+                                 		.glb	_pHopperReturn
+                                 		.glb	_pHopperStop
+                                 		.glb	_pHopperBrake
+                                 		.SECTION	P,CODE
+00000000                         _mHopper:
+                                 		.STACK	_mHopper=4
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",17
+00000000 FBE2rrrrrrrr            		MOV.L #_gHopperCtrl, R14
+00000006 ECEE                    		MOV.L [R14], R14
+00000008 610E                    		CMP #00H, R14
+0000000A 20rr                    		BEQ L12
+0000000C                         L11:	; bb1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",19
+0000000C FBE2rrrrrrrr            		MOV.L #_gHopperCtrl, R14
+00000012 ECEE                    		MOV.L [R14], R14
+00000014 7F1E                    		JSR R14
+00000016 02                      		RTS
+00000017                         L12:	; bb3
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",24
+00000017 FBE2rrrrrrrr            		MOV.L #_gCoinOutRam, R14
+0000001D 5CEE                    		MOVU.W [R14], R14
+0000001F 610E                    		CMP #00H, R14
+00000021 2Arr                  * 		BLE L23
+         38rrrr                  
+00000026                         L13:	; bb5
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",27
+00000026 FBE2rrrrrrrr            		MOV.L #__gMainStatus, R14
+0000002C 58EE                    		MOVU.B [R14], R14
+0000002E 684E                    		SHLR #04H, R14
+00000030 641E                    		AND #01H, R14
+00000032 611E                    		CMP #01H, R14
+00000034 21rr                    		BNE L18
+00000036                         L14:	; bb6
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",29
+00000036 FBE2rrrrrrrr            		MOV.L #_gChangeCounter, R14
+0000003C DCEF                    		MOV.W [R14], R15
+0000003E 621F                    		ADD #01H, R15
+00000040 D3EF                    		MOV.W R15, [R14]
+00000042                         L15:	; bb6.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",31
+00000042 FBE2rrrrrrrr            		MOV.L #_gChangeCounter, R14
+00000048 5CEE                    		MOVU.W [R14], R14
+0000004A 760E1027                		CMP #2710H, R14
+0000004E 29rr                    		BLT L17
+00000050                         L16:	; bb10
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",33
+00000050 FBE2rrrrrrrr            		MOV.L #_gChangeCounter, R14
+00000056 5CEF                    		MOVU.W [R14], R15
+00000058 72FFF0D8                		ADD #0FFFFD8F0H, R15
+0000005C D3EF                    		MOV.W R15, [R14]
+0000005E                         L17:	; bb19
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",35
+0000005E FBE2rrrrrrrr            		MOV.L #__gEepromWriteReq, R14
+00000064 F0E0                    		BSET #00H, [R14].B
+00000066                         L18:	; bb30
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",39
+00000066 FBE2rrrrrrrr            		MOV.L #_gCoin100OutCounter, R14
+0000006C 5CEF                    		MOVU.W [R14], R15
+0000006E FB52rrrrrrrr            		MOV.L #_gCoinOutRam, R5
+00000074 06C85F                  		ADD [R5].UW, R15
+00000077 D3EF                    		MOV.W R15, [R14]
+00000079                         L19:	; bb30.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",41
+00000079 FBE2rrrrrrrr            		MOV.L #_gCoin100OutCounter, R14
+0000007F 5CEE                    		MOVU.W [R14], R14
+00000081 760E1027                		CMP #2710H, R14
+00000085 29rr                    		BLT L21
+00000087                         L20:	; bb38
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",43
+00000087 FBE2rrrrrrrr            		MOV.L #_gCoin100OutCounter, R14
+0000008D 5CEF                    		MOVU.W [R14], R15
+0000008F 72FFF0D8                		ADD #0FFFFD8F0H, R15
+00000093 D3EF                    		MOV.W R15, [R14]
+00000095                         L21:	; bb48
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",45
+00000095 FBE2rrrrrrrr            		MOV.L #__gEepromWriteReq, R14
+0000009B F1E101                  		BSET #01H, 01H[R14].B
+0000009E                         L22:	; bb48.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",47
+0000009E FBE2rrrrrrrr            		MOV.L #_gCoinOutRam, R14
+000000A4 F8E500                  		MOV.W #0000H, [R14]
+000000A7                         L23:	; bb57
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",50
+000000A7 FBE2rrrrrrrr            		MOV.L #__gMainStatus, R14
+000000AD F0EC                    		BCLR #04H, [R14].B
+000000AF                         L24:	; bb57.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",52
+000000AF 39rrrr               W  		BSR _pHopperStop
+000000B2                         L25:	; bb57.split1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",54
+000000B2 FBE2rrrrrrrr            		MOV.L #_gCoinOut, R14
+000000B8 F8E500                  		MOV.W #0000H, [R14]
+000000BB                         L26:	; bb57.split2
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",55
+000000BB FBE2rrrrrrrr            		MOV.L #_gCoinOutRetry, R14
+000000C1 F8E400                  		MOV.B #00H, [R14]
+000000C4                         L27:	; bb57.split3
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",56
+000000C4 FBE2rrrrrrrr            		MOV.L #_gCoinNendRetry, R14
+000000CA F8E400                  		MOV.B #00H, [R14]
+000000CD                         L28:	; bb57.split4
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",57
+000000CD FBE2rrrrrrrr            		MOV.L #_gTmHopper, R14
+000000D3 F8E500                  		MOV.W #0000H, [R14]
+000000D6                         L29:	; bb57.split5
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",58
+000000D6 FBE2rrrrrrrr            		MOV.L #_gTmHopperOut, R14
+000000DC F8E500                  		MOV.W #0000H, [R14]
+000000DF                         L30:	; bb57.split6
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",61
+000000DF FB12rrrrrrrr            		MOV.L #__gInput, R1
+000000E5 B019                    		MOVU.B 01H[R1], R1
+000000E7 6821                    		SHLR #02H, R1
+000000E9 6411                    		AND #01H, R1
+000000EB 6111                    		CMP #01H, R1
+000000ED 21rr                    		BNE L33
+000000EF                         L31:	; bb62
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",63
+000000EF FBE2rrrrrrrr            		MOV.L #_gTmHopperNend, R14
+000000F5 F8E464                  		MOV.B #64H, [R14]
+000000F8                         L32:	; bb62.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",64
+000000F8 FBE2rrrrrrrr            		MOV.L #__gErrStatus, R14
+000000FE F1E901                  		BCLR #01H, 01H[R14].B
+00000101 2Err                 B  		BRA L35
+00000103                         L33:	; bb67
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",69
+00000103 FBE2rrrrrrrr            		MOV.L #_gTmHopperNend, R14
+00000109 58EE                    		MOVU.B [R14], R14
+0000010B 610E                    		CMP #00H, R14
+0000010D 18                   S  		BNE L35
+0000010E                         L34:	; bb68
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",71
+0000010E FBE2rrrrrrrr            		MOV.L #__gErrStatus, R14
+00000114 F1E101                  		BSET #01H, 01H[R14].B
+00000117                         L35:	; bb86
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",76
+00000117 FBE2rrrrrrrr            		MOV.L #__gHopperStatus, R14
+0000011D 58EE                    		MOVU.B [R14], R14
+0000011F 641E                    		AND #01H, R14
+00000121 611E                    		CMP #01H, R14
+00000123 21rr                    		BNE L38
+00000125                         L36:	; bb87
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",78
+00000125 FBE2rrrrrrrr            		MOV.L #__gErrStatus, R14
+0000012B F1E901                  		BCLR #01H, 01H[R14].B
+0000012E                         L37:	; bb87.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",79
+0000012E FBE2rrrrrrrr            		MOV.L #__gErrStatus, R14
+00000134 F1EA01                  		BCLR #02H, 01H[R14].B
+00000137 02                      		RTS
+00000138                         L38:	; return
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",82
+00000138 02                      		RTS
+00000139                         _pHopperCtrl0:
+                                 		.STACK	_pHopperCtrl0=4
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",93
+00000139 FBE2rrrrrrrr            		MOV.L #_gTmHopper, R14
+0000013F 5CEE                    		MOVU.W [R14], R14
+00000141 610E                    		CMP #00H, R14
+00000143 21rr                    		BNE L43
+00000145                         L40:	; bb1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",95
+00000145 39rrrr               W  		BSR _pHopperTurn
+00000148                         L41:	; bb1.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",96
+00000148 FBE2rrrrrrrr            		MOV.L #_gTmHopper, R14
+0000014E F8E9DC05                		MOV.W #05DCH, [R14]
+00000152                         L42:	; bb1.split1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",97
+00000152 FBE2rrrrrrrr            		MOV.L #_gHopperCtrl, R14
+00000158 FBF2rrrrrrrr            		MOV.L #_pHopperCtrl1, R15
+0000015E E3EF                    		MOV.L R15, [R14]
+00000160 02                      		RTS
+00000161                         L43:	; return
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",99
+00000161 02                      		RTS
+00000162                         _pHopperCtrl1:
+                                 		.STACK	_pHopperCtrl1=4
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",110
+00000162 FBE2rrrrrrrr            		MOV.L #_gTmHopper, R14
+00000168 5CEE                    		MOVU.W [R14], R14
+0000016A 610E                    		CMP #00H, R14
+0000016C 21rr                    		BNE L48
+0000016E                         L45:	; bb1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",112
+0000016E 39rrrr               W  		BSR _pHopperStop
+00000171                         L46:	; bb1.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",113
+00000171 FB12rrrrrrrr            		MOV.L #_gTmHopper, R1
+00000177 3D1096                  		MOV.W #0096H, 00H[R1]
+0000017A                         L47:	; bb1.split1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",114
+0000017A FBE2rrrrrrrr            		MOV.L #_gHopperCtrl, R14
+00000180 FBF2rrrrrrrr            		MOV.L #_pHopperCtrl4, R15
+00000186 E3EF                    		MOV.L R15, [R14]
+00000188 02                      		RTS
+00000189                         L48:	; bb3
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",119
+00000189 FBE2rrrrrrrr            		MOV.L #_gTmHopperOut, R14
+0000018F 5CEE                    		MOVU.W [R14], R14
+00000191 610E                    		CMP #00H, R14
+00000193 2Brr                    		BLE L50
+00000195                         L49:	; bb4
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",121
+00000195 FBE2rrrrrrrr            		MOV.L #_gHopperCtrl, R14
+0000019B FBF2rrrrrrrr            		MOV.L #_pHopperCtrl2, R15
+000001A1 E3EF                    		MOV.L R15, [R14]
+000001A3 02                      		RTS
+000001A4                         L50:	; return
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",124
+000001A4 02                      		RTS
+000001A5                         _pHopperCtrl2:
+                                 		.STACK	_pHopperCtrl2=8
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",132
+000001A5 6040                    		SUB #04H, R0
+000001A7 FBEE42C008              		MOV.L #0008C042H, R14
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",135
+000001AC 58EE                    		MOVU.B [R14], R14
+000001AE 684E                    		SHLR #04H, R14
+000001B0 7C0E                    		BTST #00H, R14
+000001B2 FBE2rrrrrrrr            		MOV.L #_gTmHopperOut, R14
+000001B8 5CEE                    		MOVU.W [R14], R14
+000001BA 21rr                    		BNE L63
+000001BC                         L52:	; bb2
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",138
+000001BC 614E                    		CMP #04H, R14
+000001BE 2Arr                    		BGT L59
+000001C0 2Err                 B  		BRA L61
+000001C2                         L53:	; bb3
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",140
+000001C2 FBE2rrrrrrrr            		MOV.L #_gTmHopperOut, R14
+000001C8 F8E500                  		MOV.W #0000H, [R14]
+000001CB                         L54:	; bb3.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",141
+000001CB 39rrrr               W  		BSR _pHopperBrake
+000001CE                         L55:	; bb3.split1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",142
+000001CE FBE2rrrrrrrr            		MOV.L #_gTmHopper, R14
+000001D4 F8E50F                  		MOV.W #000FH, [R14]
+000001D7                         L56:	; bb3.split2
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",143
+000001D7 FBE2rrrrrrrr            		MOV.L #_gHopperCtrl, R14
+000001DD FBF2rrrrrrrr            		MOV.L #_pHopperCtrl3, R15
+000001E3 E3EF                    		MOV.L R15, [R14]
+000001E5 6701                    		RTSD #04H
+000001E7                         L57:	; bb4
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",147
+000001E7 FBE2rrrrrrrr            		MOV.L #__gErrStatus, R14
+000001ED F1E201                  		BSET #02H, 01H[R14].B
+000001F0                         L58:	; bb4.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",148
+000001F0 FBE2rrrrrrrr            		MOV.L #_gHopperCtrl, R14
+000001F6 F8E600                  		MOV.L #00000000H, [R14]
+000001F9 6701                    		RTSD #04H
+000001FB                         L59:	; bb11
+000001FB FBE2rrrrrrrr            		MOV.L #_gTmHopperOut, R14
+00000201 5CEE                    		MOVU.W [R14], R14
+00000203 755E23                  		CMP #23H, R14
+00000206 2Arr                    		BGT L61
+00000208                         L60:	; bb16
+00000208 F80601                  		MOV.L #00000001H, [R0]
+0000020B 08                   S  		BRA L62
+0000020C                         L61:	; bb17
+0000020C F80600                  		MOV.L #00000000H, [R0]
+0000020F                         L62:	; bb18
+0000020F EC0E                    		MOV.L [R0], R14
+00000211 610E                    		CMP #00H, R14
+00000213 21rr                    		BNE L53
+00000215 2Err                 B  		BRA L57
+00000217                         L63:	; bb24
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",154
+00000217 755E24                  		CMP #24H, R14
+0000021A 29rr                    		BLT L66
+0000021C                         L64:	; bb25
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",156
+0000021C FBE2rrrrrrrr            		MOV.L #__gErrStatus, R14
+00000222 F1E201                  		BSET #02H, 01H[R14].B
+00000225                         L65:	; bb25.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",157
+00000225 FBE2rrrrrrrr            		MOV.L #_gHopperCtrl, R14
+0000022B F8E600                  		MOV.L #00000000H, [R14]
+0000022E 6701                    		RTSD #04H
+00000230                         L66:	; return
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",160
+00000230 6701                    		RTSD #04H
+00000232                         _pHopperCtrl3:
+                                 		.STACK	_pHopperCtrl3=8
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",168
+00000232 6040                    		SUB #04H, R0
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",171
+00000234 FBE2rrrrrrrr            		MOV.L #_gTmHopper, R14
+0000023A 5CEE                    		MOVU.W [R14], R14
+0000023C 610E                    		CMP #00H, R14
+0000023E 3Brrrr               W  		BNE L93
+00000241                         L68:	; bb1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",173
+00000241 39rrrr               W  		BSR _pHopperStop
+00000244                         L69:	; bb1.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",176
+00000244 FBE2rrrrrrrr            		MOV.L #__gMainStatus, R14
+0000024A F4E0                    		BTST #00H, [R14].B
+0000024C 21rr                    		BNE L71
+0000024E                         L70:	; bb3
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",178
+0000024E FBE2rrrrrrrr            		MOV.L #_gCoinOutRam, R14
+00000254 DCEF                    		MOV.W [R14], R15
+00000256 621F                    		ADD #01H, R15
+00000258 D3EF                    		MOV.W R15, [R14]
+0000025A 2Err                 B  		BRA L77
+0000025C                         L71:	; bb6
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",181
+0000025C FBE2rrrrrrrr            		MOV.L #_gMode, R14
+00000262 58EE                    		MOVU.B [R14], R14
+00000264 616E                    		CMP #06H, R14
+00000266 21rr                    		BNE L77
+00000268                         L72:	; bb7
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",184
+00000268 FBE2rrrrrrrr            		MOV.L #_gMoneyDisp, R14
+0000026E DCEF                    		MOV.W [R14], R15
+00000270 621F                    		ADD #01H, R15
+00000272 D3EF                    		MOV.W R15, [R14]
+00000274                         L73:	; bb7.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",185
+00000274 FBE2rrrrrrrr            		MOV.L #_gMoneyDisp, R14
+0000027A 5CEE                    		MOVU.W [R14], R14
+0000027C 760E1027                		CMP #2710H, R14
+00000280 29rr                    		BLT L75
+00000282                         L74:	; bb11
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",187
+00000282 FBE2rrrrrrrr            		MOV.L #_gMoneyDisp, R14
+00000288 F8E500                  		MOV.W #0000H, [R14]
+0000028B                         L75:	; bb17
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",191
+0000028B FBE2rrrrrrrr            		MOV.L #_gMoneyDisp, R14
+00000291 5CEE                    		MOVU.W [R14], R14
+00000293 EFEF                    		MOV.L R14, R15
+00000295 FD789FE803              		DIVU #03E8H, R15
+0000029A 761FE803                		MUL #03E8H, R15
+0000029E 43FE                    		SUB R15, R14
+000002A0 610E                    		CMP #00H, R14
+000002A2 18                   S  		BNE L77
+000002A3                         L76:	; bb18
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",193
+000002A3 FBE2rrrrrrrr            		MOV.L #__gHopperStatus, R14
+000002A9 F0E1                    		BSET #01H, [R14].B
+000002AB                         L77:	; bb43
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",198
+000002AB FBE2rrrrrrrr            		MOV.L #__gHopperStatus, R14
+000002B1 58EE                    		MOVU.B [R14], R14
+000002B3 681E                    		SHLR #01H, R14
+000002B5 7C0E                    		BTST #00H, R14
+000002B7 21rr                    		BNE L79
+000002B9                         L78:	; bb44
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",200
+000002B9 FBE2rrrrrrrr            		MOV.L #_gCoinOut, R14
+000002BF DCEF                    		MOV.W [R14], R15
+000002C1 601F                    		SUB #01H, R15
+000002C3 D3EF                    		MOV.W R15, [R14]
+000002C5 2Err                 B  		BRA L81
+000002C7                         L79:	; bb47
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",205
+000002C7 FBE2rrrrrrrr            		MOV.L #__gHopperStatus, R14
+000002CD F0E9                    		BCLR #01H, [R14].B
+000002CF                         L80:	; bb47.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",206
+000002CF FBE2rrrrrrrr            		MOV.L #_gCoinOut, R14
+000002D5 F8E500                  		MOV.W #0000H, [R14]
+000002D8                         L81:	; bb59
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",210
+000002D8 FBE2rrrrrrrr            		MOV.L #_gCoinOut, R14
+000002DE 5CEE                    		MOVU.W [R14], R14
+000002E0 610E                    		CMP #00H, R14
+000002E2 2Brr                    		BLE L85
+000002E4                         L82:	; bb60
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",212
+000002E4 FBE2rrrrrrrr            		MOV.L #_gCoinOutRetry, R14
+000002EA F8E400                  		MOV.B #00H, [R14]
+000002ED                         L83:	; bb60.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",213
+000002ED FBE2rrrrrrrr            		MOV.L #_gTmHopper, R14
+000002F3 F8E501                  		MOV.W #0001H, [R14]
+000002F6                         L84:	; bb60.split1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",214
+000002F6 FBE2rrrrrrrr            		MOV.L #_gHopperCtrl, R14
+000002FC FBF2rrrrrrrr            		MOV.L #_pHopperCtrl0, R15
+00000302 E3EF                    		MOV.L R15, [R14]
+00000304 6701                    		RTSD #04H
+00000306                         L85:	; bb62
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",219
+00000306 FBE2rrrrrrrr            		MOV.L #__gStandbyInput, R14
+0000030C 58EE                    		MOVU.B [R14], R14
+0000030E 681E                    		SHLR #01H, R14
+00000310 641E                    		AND #01H, R14
+00000312 611E                    		CMP #01H, R14
+00000314 20rr                    		BEQ L89
+00000316 2Err                 B  		BRA L91
+00000318                         L86:	; bb63
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",222
+00000318 FB12rrrrrrrr            		MOV.L #_gTmHopper, R1
+0000031E 3D10FA                  		MOV.W #00FAH, 00H[R1]
+00000321                         L87:	; bb63.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",223
+00000321 FBE2rrrrrrrr            		MOV.L #_gHopperCtrl, R14
+00000327 FBF2rrrrrrrr            		MOV.L #_pHopperCtrl6, R15
+0000032D E3EF                    		MOV.L R15, [R14]
+0000032F 6701                    		RTSD #04H
+00000331                         L88:	; bb64
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",227
+00000331 FBE2rrrrrrrr            		MOV.L #_gHopperCtrl, R14
+00000337 F8E600                  		MOV.L #00000000H, [R14]
+0000033A 6701                    		RTSD #04H
+0000033C                         L89:	; bb71
+0000033C FBE2rrrrrrrr            		MOV.L #__gMainStatus, R14
+00000342 F4E0                    		BTST #00H, [R14].B
+00000344 18                   S  		BNE L91
+00000345                         L90:	; bb78
+00000345 F80601                  		MOV.L #00000001H, [R0]
+00000348 08                   S  		BRA L92
+00000349                         L91:	; bb79
+00000349 F80600                  		MOV.L #00000000H, [R0]
+0000034C                         L92:	; bb80
+0000034C EC01                    		MOV.L [R0], R1
+0000034E 6101                    		CMP #00H, R1
+00000350 21rr                    		BNE L86
+00000352 2Err                 B  		BRA L88
+00000354                         L93:	; return
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",231
+00000354 6701                    		RTSD #04H
+00000356                         _pHopperCtrl4:
+                                 		.STACK	_pHopperCtrl4=4
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",242
+00000356 FBE2rrrrrrrr            		MOV.L #_gTmHopper, R14
+0000035C 5CEE                    		MOVU.W [R14], R14
+0000035E 610E                    		CMP #00H, R14
+00000360 21rr                    		BNE L102
+00000362                         L95:	; bb1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",244
+00000362 FBE2rrrrrrrr            		MOV.L #_gCoinOutRetry, R14
+00000368 58EF                    		MOVU.B [R14], R15
+0000036A 621F                    		ADD #01H, R15
+0000036C C3EF                    		MOV.B R15, [R14]
+0000036E                         L96:	; bb1.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",247
+0000036E FBE2rrrrrrrr            		MOV.L #_gCoinOutRetry, R14
+00000374 58EE                    		MOVU.B [R14], R14
+00000376 613E                    		CMP #03H, R14
+00000378 29rr                    		BLT L99
+0000037A                         L97:	; bb4
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",249
+0000037A FBE2rrrrrrrr            		MOV.L #__gErrStatus, R14
+00000380 F1E201                  		BSET #02H, 01H[R14].B
+00000383                         L98:	; bb4.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",250
+00000383 FBE2rrrrrrrr            		MOV.L #_gHopperCtrl, R14
+00000389 F8E600                  		MOV.L #00000000H, [R14]
+0000038C 02                      		RTS
+0000038D                         L99:	; bb8
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",254
+0000038D 39rrrr               W  		BSR _pHopperReturn
+00000390                         L100:	; bb8.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",255
+00000390 FBE2rrrrrrrr            		MOV.L #_gTmHopper, R14
+00000396 F8E9F401                		MOV.W #01F4H, [R14]
+0000039A                         L101:	; bb8.split1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",256
+0000039A FBE2rrrrrrrr            		MOV.L #_gHopperCtrl, R14
+000003A0 FBF2rrrrrrrr            		MOV.L #_pHopperCtrl5, R15
+000003A6 E3EF                    		MOV.L R15, [R14]
+000003A8 02                      		RTS
+000003A9                         L102:	; return
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",259
+000003A9 02                      		RTS
+000003AA                         _pHopperCtrl5:
+                                 		.STACK	_pHopperCtrl5=4
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",270
+000003AA FBE2rrrrrrrr            		MOV.L #_gTmHopper, R14
+000003B0 5CEE                    		MOVU.W [R14], R14
+000003B2 610E                    		CMP #00H, R14
+000003B4 21rr                    		BNE L107
+000003B6                         L104:	; bb1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",272
+000003B6 39rrrr               W  		BSR _pHopperStop
+000003B9                         L105:	; bb1.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",273
+000003B9 FB12rrrrrrrr            		MOV.L #_gTmHopper, R1
+000003BF 3D1096                  		MOV.W #0096H, 00H[R1]
+000003C2                         L106:	; bb1.split1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",274
+000003C2 FBE2rrrrrrrr            		MOV.L #_gHopperCtrl, R14
+000003C8 FBF2rrrrrrrr            		MOV.L #_pHopperCtrl0, R15
+000003CE E3EF                    		MOV.L R15, [R14]
+000003D0 02                      		RTS
+000003D1                         L107:	; return
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",276
+000003D1 02                      		RTS
+000003D2                         _pHopperCtrl6:
+                                 		.STACK	_pHopperCtrl6=4
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",287
+000003D2 FBE2rrrrrrrr            		MOV.L #_gTmHopper, R14
+000003D8 5CEE                    		MOVU.W [R14], R14
+000003DA 610E                    		CMP #00H, R14
+000003DC 21rr                    		BNE L114
+000003DE                         L109:	; bb2
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",290
+000003DE FB12rrrrrrrr            		MOV.L #__gInput, R1
+000003E4 B019                    		MOVU.B 01H[R1], R1
+000003E6 6821                    		SHLR #02H, R1
+000003E8 7C01                    		BTST #00H, R1
+000003EA 21rr                    		BNE L113
+000003EC                         L110:	; bb3
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",292
+000003EC 39rrrr               W  		BSR _pHopperReturn
+000003EF                         L111:	; bb3.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",293
+000003EF FB12rrrrrrrr            		MOV.L #_gTmHopper, R1
+000003F5 3D10FA                  		MOV.W #00FAH, 00H[R1]
+000003F8                         L112:	; bb3.split1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",294
+000003F8 FBE2rrrrrrrr            		MOV.L #_gHopperCtrl, R14
+000003FE FBF2rrrrrrrr            		MOV.L #_pHopperCtrl7, R15
+00000404 E3EF                    		MOV.L R15, [R14]
+00000406 02                      		RTS
+00000407                         L113:	; bb4
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",299
+00000407 FBE2rrrrrrrr            		MOV.L #_gHopperCtrl, R14
+0000040D F8E600                  		MOV.L #00000000H, [R14]
+00000410 02                      		RTS
+00000411                         L114:	; return
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",302
+00000411 02                      		RTS
+00000412                         _pHopperCtrl7:
+                                 		.STACK	_pHopperCtrl7=4
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",313
+00000412 FBE2rrrrrrrr            		MOV.L #_gTmHopper, R14
+00000418 5CEE                    		MOVU.W [R14], R14
+0000041A 610E                    		CMP #00H, R14
+0000041C 21rr                    		BNE L119
+0000041E                         L116:	; bb1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",315
+0000041E 39rrrr               W  		BSR _pHopperBrake
+00000421                         L117:	; bb1.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",316
+00000421 FBE2rrrrrrrr            		MOV.L #_gTmHopper, R14
+00000427 F8E50F                  		MOV.W #000FH, [R14]
+0000042A                         L118:	; bb1.split1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",317
+0000042A FBE2rrrrrrrr            		MOV.L #_gHopperCtrl, R14
+00000430 FBF2rrrrrrrr            		MOV.L #_pHopperCtrl8, R15
+00000436 E3EF                    		MOV.L R15, [R14]
+00000438 02                      		RTS
+00000439                         L119:	; return
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",319
+00000439 02                      		RTS
+0000043A                         _pHopperCtrl8:
+                                 		.STACK	_pHopperCtrl8=4
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",330
+0000043A FBE2rrrrrrrr            		MOV.L #_gTmHopper, R14
+00000440 5CEE                    		MOVU.W [R14], R14
+00000442 610E                    		CMP #00H, R14
+00000444 21rr                    		BNE L129
+00000446                         L121:	; bb1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",332
+00000446 39rrrr               W  		BSR _pHopperStop
+00000449                         L122:	; bb1.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",334
+00000449 FBE2rrrrrrrr            		MOV.L #_gCoinNendRetry, R14
+0000044F 58EF                    		MOVU.B [R14], R15
+00000451 621F                    		ADD #01H, R15
+00000453 C3EF                    		MOV.B R15, [R14]
+00000455                         L123:	; bb1.split1
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",337
+00000455 FBE2rrrrrrrr            		MOV.L #_gCoinNendRetry, R14
+0000045B 58EE                    		MOVU.B [R14], R14
+0000045D 613E                    		CMP #03H, R14
+0000045F 29rr                    		BLT L127
+00000461                         L124:	; bb4
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",339
+00000461 FBE2rrrrrrrr            		MOV.L #__gErrStatus, R14
+00000467 F1E101                  		BSET #01H, 01H[R14].B
+0000046A                         L125:	; bb4.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",340
+0000046A FBE2rrrrrrrr            		MOV.L #_gTmHopperNend, R14
+00000470 F8E400                  		MOV.B #00H, [R14]
+00000473                         L126:	; bb4.split2
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",341
+00000473 FBE2rrrrrrrr            		MOV.L #_gHopperCtrl, R14
+00000479 F8E600                  		MOV.L #00000000H, [R14]
+0000047C 02                      		RTS
+0000047D                         L127:	; bb8
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",346
+0000047D FB12rrrrrrrr            		MOV.L #_gTmHopper, R1
+00000483 3D10FA                  		MOV.W #00FAH, 00H[R1]
+00000486                         L128:	; bb8.split
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",347
+00000486 FBE2rrrrrrrr            		MOV.L #_gHopperCtrl, R14
+0000048C FBF2rrrrrrrr            		MOV.L #_pHopperCtrl6, R15
+00000492 E3EF                    		MOV.L R15, [R14]
+00000494 02                      		RTS
+00000495                         L129:	; return
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",350
+00000495 02                      		RTS
+00000496                         _pHopperTurn:
+                                 		.STACK	_pHopperTurn=4
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",358
+00000496 FBEE21C008              		MOV.L #0008C021H, R14
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",360
+0000049B F0E5                    		BSET #05H, [R14].B
+0000049D                         L131:	; entry.split
+0000049D FBEE23C008              		MOV.L #0008C023H, R14
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",361
+000004A2 F0E9                    		BCLR #01H, [R14].B
+000004A4 02                      		RTS
+000004A5                         _pHopperReturn:
+                                 		.STACK	_pHopperReturn=4
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",370
+000004A5 FBEE21C008              		MOV.L #0008C021H, R14
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",372
+000004AA F0ED                    		BCLR #05H, [R14].B
+000004AC                         L133:	; entry.split
+000004AC FBEE23C008              		MOV.L #0008C023H, R14
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",373
+000004B1 F0E1                    		BSET #01H, [R14].B
+000004B3 02                      		RTS
+000004B4                         _pHopperStop:
+                                 		.STACK	_pHopperStop=4
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",382
+000004B4 FBEE21C008              		MOV.L #0008C021H, R14
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",384
+000004B9 F0ED                    		BCLR #05H, [R14].B
+000004BB                         L135:	; entry.split
+000004BB FBEE23C008              		MOV.L #0008C023H, R14
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",385
+000004C0 F0E9                    		BCLR #01H, [R14].B
+000004C2 02                      		RTS
+000004C3                         _pHopperBrake:
+                                 		.STACK	_pHopperBrake=4
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",394
+000004C3 FBEE21C008              		MOV.L #0008C021H, R14
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",396
+000004C8 F0E5                    		BSET #05H, [R14].B
+000004CA                         L137:	; entry.split
+000004CA FBEE23C008              		MOV.L #0008C023H, R14
+                                 		.LINE  "C:\work\program\GEX32\GEX32_A1.03\hopper.c",397
+000004CF F0E1                    		BSET #01H, [R14].B
+000004D1 02                      		RTS
+                                 		.END
+
+Information List
+
+TOTAL ERROR(S)    00000
+TOTAL WARNING(S)  00000
+TOTAL LINE(S)     00695   LINES
+
+Section List
+
+Attr         Size               Name
+CODE     0000001234(000004D2H)  P
+
+Cpu Type
+
+-ISA=RXV2 -NOFPU
+
+Command Parameter
+
+-subcommand=C:\Users\user\AppData\Local\Temp\$ccrx\$ccrx\hopper.src.cmd
+    -nologo
+    -isa=rxv2
+    -nofpu
+    -define=__RXV2=1
+    -fint_register=0
+    -debug
+    -endian=little
+-listfile=C:\work\program\GEX32\GEX32_A1.03\DefaultBuild\hopper.lst
+-output=C:\work\program\GEX32\GEX32_A1.03\DefaultBuild\hopper.obj
